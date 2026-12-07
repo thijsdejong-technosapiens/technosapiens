@@ -3,6 +3,9 @@
 .env.*
 !.env.example
 
+# Agent skills
+.agents/
+
 # macOS
 .DS_Store
 
