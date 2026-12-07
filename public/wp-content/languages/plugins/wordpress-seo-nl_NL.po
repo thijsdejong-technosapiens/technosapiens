@@ -2,7 +2,7 @@
 # This file is distributed under the same license as the Plugins - Yoast SEO &#8211; Advanced SEO with real-time guidance and built-in AI - Stable (latest release) package.
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2026-10-27 06:37:37+0000\n"
+"PO-Revision-Date: 2026-12-02 06:40:28+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -12,57 +12,500 @@ msgstr ""
 "Project-Id-Version: Plugins - Yoast SEO &#8211; Advanced SEO with real-time guidance and built-in AI - Stable (latest release)\n"
 
 #. translators: %s expands to the name of the SEO field, e.g. "SEO title".
-#: src/abilities/user-interface/abilities/update-post-seo-data-ability.php:272
+#: src/abilities/user-interface/abilities/abstract-post-seo-data-ability.php:55
+msgid "The custom %s as stored for the post, which may contain unexpanded snippet variables. Null when no custom value is set; the rendered companion field carries what is actually output."
+msgstr "De aangepaste %s zoals opgeslagen voor het bericht, die mogelijk niet uitgevouwde snippet variabelen bevat. Null wanneer er geen aangepaste waarde is ingesteld; het gerenderde begeleidende veld bevat wat er daadwerkelijk wordt uitgevoerd."
+
+#. translators: %s expands to the name of the analysis, e.g. "SEO analysis".
+#: src/abilities/user-interface/seo-data-output-schema.php:173
+msgid "The result of the %s as calculated at the last save in the editor."
+msgstr "Het resultaat van de %s zoals berekend bij de laatste opslag in de editor."
+
+#: src/abilities/user-interface/seo-data-output-schema.php:45
+msgid "The canonical URL as output on the front end: the custom value when set, otherwise the permalink of the term. Null when nothing is output."
+msgstr "De canonieke URL zoals die op de front-end wordt weergegeven: de aangepaste waarde als die is ingesteld, anders de permalink van de term. Null als er niets wordt weergegeven."
+
+#: src/abilities/user-interface/seo-data-output-schema.php:41
+msgid "The custom canonical URL as stored for the term. Null when no custom value is set; the rendered companion field carries what is actually output."
+msgstr "De aangepaste canonieke URL zoals die voor de term/voorwaarde is opgeslagen. Null als er geen aangepaste waarde is ingesteld; het weergegeven bijbehorende veld bevat wat er daadwerkelijk wordt weergegeven."
+
+#: src/abilities/user-interface/abilities/update-term-seo-data-ability.php:142
+msgid "Whether the term is marked as cornerstone content."
+msgstr "Of de term is gemarkeerd als hoeksteen content."
+
+#: src/abilities/user-interface/abilities/update-term-seo-data-ability.php:82
+msgid "Update the SEO data for a single taxonomy term, such as a category or a tag. Identify the term by term_id or by permalink (URL). Only the fields you provide are changed; a provided empty value clears that field. Only terms the current user is allowed to edit can be updated."
+msgstr "Update de SEO gegevens bij voor één taxonomietermen, zoals een categorie of een tag. Geef de term op via term_id of via de permalink (URL). Alleen de velden die je opgeeft, worden aangepast; als je een lege waarde opgeeft, wordt dat veld gewist. Alleen termen die de huidige gebruiker mag bewerken, kunnen worden geüpdatet."
+
+#: src/abilities/user-interface/abilities/update-term-seo-data-ability.php:146
+msgid "Whether search engines should be told not to index this term archive. true sets noindex (the archive is excluded from search results); false forces the archive to be indexed; null clears the setting and falls back to the taxonomy default."
+msgstr "Geeft aan of zoekmachines moeten worden geïnstrueerd om deze term niet te indexeren. True stelt noindex in (het archief wordt uitgesloten van de zoekresultaten); false zorgt ervoor dat het archief wel wordt geïndexeerd; null wist de instelling en valt terug op de standaardinstelling van de taxonomie."
+
+#: src/abilities/user-interface/abilities/update-term-seo-data-ability.php:127
+msgid "The ID of the term to update."
+msgstr "Het ID van de term die je wilt updaten."
+
+#: src/abilities/user-interface/abilities/update-term-seo-data-ability.php:138
+msgid "The custom canonical URL for the term archive. Use null or an empty string to remove it and fall back to the default canonical."
+msgstr "De aangepaste canonieke URL voor het termarchief. Gebruik null of een lege string om deze te verwijderen en terug te vallen op de standaard canonieke URL."
+
+#. translators: %s expands to the name of the SEO field, e.g. "SEO title".
+#: src/abilities/user-interface/abilities/update-term-seo-data-ability.php:169
+msgid "The %s for the term."
+msgstr "De %s voor deze term/voorwaarde."
+
+#: src/abilities/user-interface/abilities/update-author-seo-data-ability.php:94
+msgid "The permalink (URL) of the author archive to update."
+msgstr "De permalink (URL) van het auteursarchief om te updaten."
+
+#: src/abilities/user-interface/abilities/update-term-seo-data-ability.php:81
+msgid "Update Term SEO Data"
+msgstr "Updaten term SEO gegevens"
+
+#. translators: %s expands to Yoast SEO.
+#: src/abilities/user-interface/abilities/update-author-schema-ability.php:108
+msgid "Update %s's author schema settings of a user, which provide their pronouns, social profiles and, depending on the active add-ons, other details for the user's Person schema. That schema describes the user as the author of their posts, on their author archive, and as the site itself when the site represents this user. Only the settings you provide are changed; a provided empty string clears that setting. Provide only the user ID to read the current settings without changing anything. These settings are published as personal details about the user: only use values you were given, never guessed, inferred (for example pronouns from a name) or found elsewhere, and confirm them before saving."
+msgstr "Om de instellingen van het auteurschema van een gebruiker op %ste updaten. Deze instellingen bevatten de voornaamwoorden, sociale profielen en, afhankelijk van de actieve add-ons, andere details voor het Person-schema van de gebruiker. Dat schema beschrijft de gebruiker als de auteur van zijn of haar berichten, in zijn of haar auteursarchief, en als de site zelf wanneer de site deze gebruiker vertegenwoordigt. Alleen de instellingen die je opgeeft, worden gewijzigd; als je een lege string opgeeft, wordt die instelling gewist. Geef alleen de gebruiker ID op om de huidige instellingen te lezen zonder iets te wijzigen. Deze instellingen worden gepubliceerd als persoonlijke details over de gebruiker: gebruik alleen waarden die je hebt gekregen, nooit geraden, afgeleid (bijvoorbeeld voornaamwoorden op basis van een naam) of elders gevonden, en bevestig ze voordat je ze opslaat."
+
+#: src/abilities/user-interface/abilities/update-author-schema-ability.php:125
+msgid "Only present when a requested setting could not be applied or saved, for example when a social profile is not a valid URL. Meant to be relayed to the user."
+msgstr "Wordt alleen weergegeven als een aangevraagde instelling niet kon worden toegepast of opgeslagen/bespaard, bijvoorbeeld wanneer een social media profiel geen geldige URL is. Bedoeld om aan de gebruiker door te geven."
+
+#: src/abilities/user-interface/abilities/update-author-schema-ability.php:105
+msgid "Update Author Schema"
+msgstr "Auteursschema updaten"
+
+#. translators: %s expands to the name of a target.
+#: src/abilities/user-interface/abilities/update-archive-and-special-page-seo-settings-ability.php:106
+msgid "The post type of the content type whose archive to update. Required for the %s target, ignored for the others."
+msgstr "Het berichttype van het contenttype waarvan het archief moet worden geüpdatet. Vereist voor het doel ‘ %s ’, wordt bij de andere doelen genegeerd."
+
+#: src/abilities/user-interface/abilities/update-archive-and-special-page-seo-settings-ability.php:100
+msgid "The pages to update."
+msgstr "De pagina's die je moet updaten."
+
+#: src/abilities/user-interface/abilities/update-author-schema-ability.php:101
+msgid "The ID of the user whose settings to update or read."
+msgstr "Het ID van de gebruiker wiens instellingen je wilt updaten of bekijken."
+
+#: src/abilities/user-interface/abilities/update-archive-and-special-page-seo-settings-ability.php:83
+msgid "Update SEO Settings for Archives and Special Pages"
+msgstr "SEO instellingen updaten voor archieven en speciale pagina's"
+
+#: src/abilities/user-interface/abilities/update-archive-and-special-page-seo-settings-ability.php:79
+msgid "Only present when some of the provided settings were not saved, or when the pages are disabled so the saved settings have no effect yet. Meant to be relayed to the user."
+msgstr "Deze verschijnt alleen als sommige van de opgegeven instellingen niet zijn opgeslagen, of als de pagina's zijn uitgeschakeld, waardoor de opgeslagen instellingen nog geen effect hebben. Bedoeld om aan de gebruiker door te geven."
+
+#: src/abilities/user-interface/abilities/get-term-seo-data-ability.php:69
+msgid "Get Term SEO Data"
+msgstr "Verkrijg term SEO gegevens"
+
+#. translators: 1: the name of an ability, 2: the name of an ability.
+#: src/abilities/user-interface/abilities/get-archive-and-special-page-seo-settings-ability.php:76
+msgid "Get the SEO settings of the homepage when it shows the latest posts, the archives and the special pages. Category, tag and other taxonomy archives are not included; use the %1$s ability for their individual terms. A static homepage is not included either, as it is a page whose SEO data is read with the %2$s ability. The title and description templates can contain snippet variables, and are returned as stored rather than as shown on the site."
+msgstr "Haal de SEO instellingen op van de homepage wanneer deze de nieuwste berichten, de archieven en de speciale pagina's weergeeft. Archiefpagina's voor categorieën, tags en andere taxonomieën zijn niet inbegrepen; gebruik de ability %1$s voor hun afzonderlijke termen. Een statische homepage is ook niet inbegrepen, aangezien dit een pagina is waarvan de SEO gegevens worden opgehaald met de ability %2$s. De templates voor titel en beschrijving kunnen snippet variabelen bevatten en worden teruggestuurd zoals ze zijn opgeslagen, niet zoals ze op de site worden weergegeven."
+
+#: src/abilities/user-interface/abilities/get-term-seo-data-ability.php:102
+msgid "The ID of the term to retrieve."
+msgstr "Het ID van de term/voorwaarde die je wilt ophalen."
+
+#: src/abilities/user-interface/abilities/get-term-seo-data-ability.php:70
+msgid "Get the SEO data for a single taxonomy term, such as a category or a tag. Identify the term by term_id or by permalink (URL). Only terms the current user is allowed to edit are returned."
+msgstr "Haal de SEO gegevens op voor één taxonomietermen, zoals een categorie of een tag. Geef de term op via term_id of via de permalink (URL). Er worden alleen termen weergegeven die de huidige gebruiker wordt toegestaan om te bewerken."
+
+#: src/abilities/user-interface/abilities/get-author-seo-data-ability.php:94
+msgid "The permalink (URL) of the author archive to retrieve."
+msgstr "De permalink (URL) van het auteursarchief om op te halen."
+
+#: src/abilities/user-interface/abilities/get-archive-and-special-page-seo-settings-ability.php:73
+msgid "Get SEO Settings for Archives and Special Pages"
+msgstr "Verkrijg SEO instellingen voor archieven en speciale pagina's"
+
+#: src/abilities/user-interface/abilities/abstract-archive-and-special-page-seo-settings-ability.php:116
+msgid "Whether these pages are in use on the site. Read-only: it can only be changed in the Yoast SEO settings. The settings of disabled pages can still be changed, but have no effect until they are enabled."
+msgstr "Of deze pagina's op de site worden gebruikt. Alleen-lezen: dit kan alleen worden gewijzigd in de yoast SEO instellingen. De instellingen van uitgeschakelde pagina's kunnen nog steeds worden gewijzigd, maar hebben geen effect totdat ze worden ingeschakeld."
+
+#: src/abilities/infrastructure/indexable-access-checker.php:43
+msgid "Sorry, you are not allowed to edit this term."
+msgstr "Je hebt geen toestemming om deze term te bewerken."
+
+#. translators: %1$s expands to WooCommerce.
+#: src/abilities/infrastructure/global-setting-targets/post-type-archive-target.php:159
+msgid "With %1$s active, the product archive takes its SEO data from the Shop page, but no Shop page is set in the %1$s settings."
+msgstr "Als %1$s is actief, haalt het productarchief zijn SEO gegevens van de winkel pagina, maar er is geen winkel pagina ingesteld in de instellingen van %1$s."
+
+#. translators: 1: WooCommerce, 2: the ID of a page, 3: the name of an ability.
+#: src/abilities/infrastructure/global-setting-targets/post-type-archive-target.php:169
+msgid "With %1$s active, the product archive takes its SEO data from the Shop page (ID %2$d), so it is set on that page with the %3$s ability instead."
+msgstr "Als %1$s is ingeschakeld, haalt het productarchief zijn SEO gegevens van de winkel-pagina (ID %2$d), dus worden ze in plaats daarvan op die pagina ingesteld met de ability %3$s."
+
+#. translators: 1: the ID of a page, 2: the name of an ability.
+#: src/abilities/infrastructure/global-setting-targets/homepage-target.php:67
+msgid "The homepage of this site is a static page (ID %1$d), so its SEO data is set on that page with the %2$s ability instead."
+msgstr "De homepage van deze site is een statische pagina (ID %1$d), dus de SEO gegevens worden in plaats daarvan op die pagina ingesteld met de ability %2$s."
+
+#. translators: %s expands to the name of a target.
+#: src/abilities/user-interface/abilities/abstract-archive-and-special-page-seo-settings-ability.php:99
+msgid "Only present for the %s target: the post type of the content type."
+msgstr "Alleen aanwezig voor het doel %s: het berichttype van het contenttype."
+
+#. translators: %s expands to the name of a target.
+#: src/abilities/user-interface/abilities/abstract-archive-and-special-page-seo-settings-ability.php:107
+msgid "Only present for the %s target: the name of the content type."
+msgstr "Alleen aanwezig voor het doel %s: de naam van het contenttype."
+
+#. translators: 1: the name of a parameter, 2: the name of an ability.
+#: src/abilities/infrastructure/global-setting-targets/post-type-archive-target.php:130
+msgid "No content type archive with SEO data exists for the given %1$s. The %2$s ability lists the ones that do."
+msgstr "Er bestaat geen contenttype archief met SEO gegevens voor de opgegeven %1$s. De functie %2$s geeft een overzicht van de ability lijsten die dat wel hebben."
+
+#: src/abilities/infrastructure/global-setting-field-map.php:162
+msgid "Whether search engines are told not to index these pages. true hides them from search results; false lets them be shown in search results."
+msgstr "Hiermee geef je aan of zoekmachines deze pagina's niet mogen indexeren. Als je 'true' instelt, worden ze verborgen in de zoekresultaten; als je 'false' instelt, worden ze wel weergegeven in de zoekresultaten."
+
+#: src/abilities/user-interface/abilities/abstract-archive-and-special-page-seo-settings-ability.php:93
+msgid "The pages these settings belong to."
+msgstr "De pagina's waar deze instellingen bij horen."
+
+#. translators: %s: the format of a snippet variable.
+#: src/abilities/infrastructure/global-setting-field-map.php:150
+msgid "The meta description template, shown below the title in search results. It can contain snippet variables in the %s format, which are replaced with the values of the page it is shown on. When empty, no meta description is output."
+msgstr "Het template voor de meta description, dat onder de titel in de zoekresultaten wordt weergegeven. Het kan snippetvariabelen bevatten in het format %s , die worden vervangen door de waarden van de pagina waarop het wordt weergegeven. Als het leeg is, wordt er geen meta description weergegeven."
+
+#: src/abilities/infrastructure/global-setting-targets/global-setting-target-repository.php:110
+msgid "The given target is not valid."
+msgstr "Het opgegeven doel is ongeldig."
+
+#. translators: %s expands to the name of a parameter.
+#: src/abilities/infrastructure/global-setting-targets/post-type-archive-target.php:118
+msgid "Provide the %s of the content type whose archive to update."
+msgstr "Geef de %s op van het contenttype waarvan je het archief wilt updaten."
+
+#: src/abilities/infrastructure/term-identifier-resolver.php:51
+msgid "Provide a term_id or a permalink to identify the term."
+msgstr "Geef een term_id of een permalink op om de term te identificeren."
+
+#: src/abilities/infrastructure/term-identifier-resolver.php:107
+msgid "No term could be found for the given identifier."
+msgstr "Er kon geen term/voorwaarde worden gevonden voor de opgegeven identificatie."
+
+#: src/abilities/infrastructure/author-schema-field-map.php:188
+msgid "The X username of the user. A leading @ is removed, and an X profile URL is also accepted and saved as the username. It is also used in the X card meta tags: as the creator of the user's posts, and as the site's X account when the site represents this user."
+msgstr "De X gebruikersnaam van de gebruiker. Een @ aan het begin wordt verwijderd, en een X profiel URL wordt ook geaccepteerd en opgeslagen als gebruikersnaam. Deze wordt ook gebruikt in de meta tags van de X kaart: als maker van de berichten van de gebruiker, en als het X account van de site wanneer de site deze gebruiker vertegenwoordigt."
+
+#. translators: %s: the format of a snippet variable.
+#: src/abilities/infrastructure/global-setting-field-map.php:134
+msgid "The SEO title template. It can contain snippet variables in the %s format, which are replaced with the values of the page it is shown on. When empty, the default title is used."
+msgstr "Het template voor de SEO titel. Het kan snippet variabelen bevatten in het format %s , die worden vervangen door de waarden van de pagina waarop het wordt weergegeven. Als het leeg is, wordt de Standaard titel gebruikt."
+
+#. translators: %s expands to the name of a setting.
+#: src/abilities/infrastructure/author-schema-field-map.php:223
+msgid "The %s setting was not changed, because only users who can edit other users can change it."
+msgstr "De instelling %s is niet gewijzigd, omdat alleen gebruikers die andere gebruikers kunnen bewerken deze instelling kunnen wijzigen."
+
+#: src/abilities/infrastructure/author-schema-field-map.php:196
+msgid "The URL of the Wikipedia page about the user."
+msgstr "De URL van de Wikipedia pagina over de gebruiker."
+
+#: src/abilities/infrastructure/author-schema-field-map.php:192
+msgid "The URL of the user's YouTube channel."
+msgstr "De URL van het YouTube kanaal van de gebruiker."
+
+#: src/abilities/infrastructure/author-schema-field-map.php:239
+msgid "The pronouns of the user, like \"she/her\", \"he/him\" or \"they/them\"."
+msgstr "De voornaamwoorden van de gebruiker, zoals \"zij/haar\", \"hij/hem\" of \"zij/hen\"."
+
+#. translators: %s expands to the name of a setting.
+#: src/abilities/infrastructure/author-schema-field-map.php:214
+msgid "The %s setting was not changed, because author archives are disabled on this site."
+msgstr "De instelling %s is niet gewijzigd, omdat auteursarchieven op deze site/locatie zijn uitgeschakeld."
+
+#: src/abilities/infrastructure/author-schema-field-map.php:246
+msgid "Only users who can edit other users can change them."
+msgstr "Alleen gebruikers die andere gebruikers kunnen bewerken, kunnen deze gegevens wijzigen."
+
+#: src/abilities/infrastructure/author-schema-field-map.php:242
+msgid "Author archives are disabled on this site, so the pronouns cannot be changed."
+msgstr "Auteurarchieven zijn op deze site uitgeschakeld, dus de voornaamwoorden kunnen niet worden gewijzigd."
+
+#: src/abilities/application/archive-and-special-page-seo-settings-updater.php:103
+msgid "Provide at least one setting to change."
+msgstr "Minimaal één instelling aanleveren om te wijzigen."
+
+#: src/abilities/application/term-seo-data-updater.php:116
+msgid "The term SEO data was saved but the indexable could not be rebuilt."
+msgstr "De SEO terms zijn opgeslagen, maar de index kon niet opnieuw worden opgebouwd."
+
+#: src/abilities/application/term-seo-data-updater.php:108
+msgid "The term SEO data could not be saved."
+msgstr "De SEO terms konden niet worden opgeslagen."
+
+#. translators: 1: the name of a setting, 2: the name of a target.
+#: src/abilities/application/archive-and-special-page-seo-settings-updater.php:146
+msgid "The %1$s setting is not available for %2$s, so it was not saved."
+msgstr "De instelling %1$s is niet beschikbaar voor %2$s, dus is deze niet opgeslagen."
+
+#: src/abilities/infrastructure/author-schema-field-map.php:184
+msgid "The URL of the user's Tumblr profile."
+msgstr "De URL van het Tumblr profiel van de gebruiker."
+
+#: src/abilities/infrastructure/author-schema-field-map.php:180
+msgid "The URL of the user's SoundCloud profile."
+msgstr "De URL van het SoundCloud profiel van de gebruiker."
+
+#: src/abilities/infrastructure/author-schema-field-map.php:176
+msgid "The URL of the user's Pinterest profile."
+msgstr "De URL van het Pinterest profiel van de gebruiker."
+
+#: src/abilities/infrastructure/author-schema-field-map.php:172
+msgid "The URL of the user's MySpace profile."
+msgstr "De URL van het MySpace-profiel van de gebruiker."
+
+#: src/abilities/infrastructure/author-schema-field-map.php:168
+msgid "The URL of the user's LinkedIn profile."
+msgstr "De URL van het Linkedin profiel van de gebruiker."
+
+#: src/abilities/infrastructure/author-schema-field-map.php:164
+msgid "The URL of the user's Instagram profile."
+msgstr "De URL van het Instagram profiel van de gebruiker."
+
+#: src/abilities/infrastructure/author-schema-field-map.php:160
+msgid "The URL of the user's Facebook profile. It is also used as the article author in the Open Graph meta tags of the user's posts."
+msgstr "De URL van het Facebook profiel van de gebruiker. Deze wordt ook gebruikt als auteur van het artikel in de Open Graph-metatags van de berichten van de gebruiker."
+
+#: src/abilities/application/archive-and-special-page-seo-settings-updater.php:116
+msgid "The settings were saved, but these pages are disabled on this site, so the settings have no effect until the pages are enabled in the Yoast SEO settings."
+msgstr "De instellingen zijn opgeslagen, maar deze pagina's zijn op deze site uitgeschakeld, dus de instellingen hebben geen effect totdat de pagina's zijn ingeschakeld in de yoast SEO instellingen."
+
+#: src/abilities/application/author-schema-updater.php:98
+msgid "No user exists with the given ID."
+msgstr "Er bestaat geen gebruiker met de opgegeven ID."
+
+#: src/abilities/user-interface/abilities/update-site-representation-ability.php:128
+msgid "Only present when a requested setting could not be applied or saved, for example when Yoast Local SEO requires the site to represent an organization or when the user to represent does not exist. Meant to be relayed to the user."
+msgstr "Alleen aanwezig wanneer een gevraagde instelling niet kon worden toegepast of opgeslagen, bijvoorbeeld wanneer Yoast Local SEO vereist dat de site een organisatie vertegenwoordigt of wanneer de te vertegenwoordigen gebruiker niet bestaat. Bedoeld om aan de gebruiker door te geven."
+
+#. translators: %s expands to Yoast SEO.
+#: src/abilities/user-interface/abilities/update-site-representation-ability.php:111
+msgid "Update %s's site representation settings, which tell search engines whether the site represents an organization or a person, and provide its name, logo, social profiles and, depending on the active add-ons, other details for the site's organization schema. Only the settings you provide are changed; a provided empty value (an empty string, 0 or an empty array) clears that setting, and a provided list replaces the current one. These settings are public facts about who owns the site: only use values the user provided or that come from the site itself, never guessed or found elsewhere, and confirm them with the user before saving."
+msgstr "Update de instellingen voor de siterepresentatie van %s, die zoekmachines vertellen of de site een organisatie of een persoon vertegenwoordigt, en de naam, het logo, sociale profielen en, afhankelijk van de actieve add-ons, andere details voor het organisatieschema van de site opgeven. Alleen de instellingen die je opgeeft worden gewijzigd; een opgegeven lege waarde (een lege string, 0 of een lege array) wist die instelling, en een opgegeven lijst vervangt de huidige. Deze instellingen zijn openbare feiten over wie de site bezit: gebruik alleen waarden die de gebruiker heeft opgegeven of die van de site zelf komen, nooit gegokt of elders gevonden, en bevestig ze met de gebruiker voordat je ze opslaat."
+
+#: src/abilities/user-interface/abilities/set-xml-sitemap-status-ability.php:86
+msgid "Set XML Sitemap Status"
+msgstr "Status XML-sitemap instellen"
+
+#. translators: %s expands to Yoast SEO
+#: src/abilities/user-interface/abilities/set-x-card-status-ability.php:58
+msgid "Enable or disable %s's X card data feature. Enabling it outputs X card meta tags on the site's pages, so X can display a preview with an image and a text excerpt when a link to the site is shared; disabling it stops outputting the tags."
+msgstr "Inschakelen of uitschakelen van de functie voor X kaartgegevens van %s. Door die in te schakelen worden X kaart meta tags uitgevoerd op de pagina's van de site, zodat X een voorbeeld met een afbeelding en een tekst samenvatting kan tonen wanneer een link naar de site wordt gedeeld; door die uit te schakelen wordt het uitvoeren van de tags gestopt."
+
+#. translators: %s expands to Yoast SEO
+#: src/abilities/user-interface/abilities/set-xml-sitemap-status-ability.php:97
+msgid "Enable or disable %s's XML sitemap feature. Enabling it serves the sitemap index at /sitemap_index.xml and its sub-sitemaps, and replaces the WordPress core sitemaps; disabling it stops serving them."
+msgstr "Inschakelen of uitschakelen van de XML sitemap functie van %s. Door die in te schakelen wordt de sitemap index op /sitemap_index.xml en de bijbehorende sub sitemaps aangeboden en worden de WordPress core sitemaps vervangen; door die uit te schakelen worden ze niet meer aangeboden."
+
+#: src/abilities/user-interface/abilities/update-site-representation-ability.php:108
+msgid "Update Site Representation"
+msgstr "Update site representatie"
+
+#: src/abilities/user-interface/abilities/set-x-card-status-ability.php:47
+msgid "Set X Card Data Status"
+msgstr "Status X-kaartgegevens instellen"
+
+#. translators: %s expands to Yoast SEO
+#: src/abilities/user-interface/abilities/set-schema-framework-status-ability.php:58
+msgid "Enable or disable %s's Schema Framework feature. Enabling it outputs a single structured data graph (JSON-LD) on the site's pages, so search engines and language models can consistently read every person, product, organization, and piece of content; disabling it stops outputting the graph."
+msgstr "Inschakelen of uitschakelen van de functie Schema Framework van %s. Door die in te schakelen wordt er op de pagina's van de site één gestructureerde data grafiek (JSON-LD) uitgevoerd, zodat zoekmachines en taalmodellen elke persoon, elk product, elke organisatie en elk stuk content consistent kunnen lezen; door die uit te schakelen wordt het uitvoeren van de grafiek gestopt."
+
+#: src/abilities/user-interface/abilities/set-schema-framework-status-ability.php:47
+msgid "Set Schema Framework Status"
+msgstr "Status Schema Framework instellen"
+
+#. translators: %s expands to Yoast SEO
+#: src/abilities/user-interface/abilities/set-schema-aggregation-status-ability.php:58
+msgid "Enable or disable %s's Schema aggregation endpoint feature. Enabling it serves the site's public structured data as a schema map at /schemamap.xml and through the schema aggregator REST endpoints, so conversational interfaces like NLWeb can query the site's content; disabling it stops serving them."
+msgstr "Schakel de functie schema aggregatie-endpoint van %s in of uit. Inschakelen levert de openbare gestructureerde gegevens van de site als schema map op /schemamap.xml en via de REST endpoints van de schema aggregator, zodat conversationele interfaces zoals NLWeb de content van de site kunnen opvragen; uitschakelen stopt het leveren ervan."
+
+#: src/abilities/user-interface/abilities/set-schema-aggregation-status-ability.php:47
+msgid "Set Schema Aggregation Endpoint Status"
+msgstr "Status schema aggregatie-endpoint instellen"
+
+#. translators: %s expands to Yoast SEO
+#: src/abilities/user-interface/abilities/set-open-graph-status-ability.php:58
+msgid "Enable or disable %s's Open Graph data feature. Enabling it outputs Open Graph meta tags on the site's pages, so Facebook and other social media can display a preview with an image and a text excerpt when a link to the site is shared; disabling it stops outputting the tags."
+msgstr "Schakel de functie Open Graph gegevens van %s in of uit. Inschakelen voegt Open Graph metatags toe aan de pagina's van de site, zodat Facebook en andere sociale media een voorbeeld met een afbeelding en een tekstfragment kunnen tonen wanneer een link naar de site wordt gedeeld; uitschakelen stopt het toevoegen van de tags."
+
+#. translators: %s expands to Yoast SEO
+#: src/abilities/user-interface/abilities/set-llms-txt-status-ability.php:124
+msgid "Enable or disable %s's llms.txt feature. Enabling it generates an llms.txt file for the site and keeps it up to date; disabling it removes the generated file."
+msgstr "Schakel de llms.txt-functie van %s in of uit. Inschakelen genereert een llms.txt-bestand voor de site en houdt het up-to-date; uitschakelen verwijdert het gegenereerde bestand."
+
+#: src/abilities/user-interface/abilities/set-llms-txt-status-ability.php:95
+msgid "Set llms.txt Status"
+msgstr "Status llms.txt instellen"
+
+#. translators: %1$s expands to Yoast SEO, %2$s: the name of the feature.
+#: src/abilities/user-interface/abilities/abstract-set-feature-status-ability.php:151
+msgid "Whether %1$s's %2$s feature is enabled."
+msgstr "Of de functie %2$s van %1$s is ingeschakeld."
+
+#. translators: %1$s expands to Yoast SEO, %2$s: the name of the feature.
+#: src/abilities/user-interface/abilities/abstract-set-feature-status-ability.php:136
+msgid "Whether %1$s's %2$s feature should be enabled. true enables it; false disables it."
+msgstr "Of de functie %2$s van %1$s moet worden ingeschakeld. true schakelt de functie in; false schakelt de functie uit."
+
+#. translators: %s expands to the name of a setting.
+#: src/abilities/infrastructure/site-representation-field-validators.php:158
+msgid "The %s setting was not changed, because it is not the ID of an image in the media library."
+msgstr "De instelling %s is niet gewijzigd, omdat de waarde geen ID is van een afbeelding in de mediabibliotheek."
+
+#: src/abilities/infrastructure/site-representation-field-validators.php:101
+msgid "The user to represent was not changed, because no user that you can select exists with the given ID."
+msgstr "De te vertegenwoordigen gebruiker is niet gewijzigd, omdat er geen gebruiker met het opgegeven ID bestaat die je kunt selecteren."
+
+#. translators: %s expands to Yoast Local SEO.
+#: src/abilities/infrastructure/site-representation-field-validators.php:75
+msgid "The site was not set to represent a person, because %s is active and requires the site to represent an organization."
+msgstr "De site is niet ingesteld om een persoon te vertegenwoordigen, omdat %s actief is en vereist dat de site een organisatie vertegenwoordigt."
+
+#. translators: %s expands to Yoast Local SEO.
+#: src/abilities/infrastructure/site-representation-field-map.php:152
+msgid "%s is active on this site and requires the site to represent an organization, so it always does."
+msgstr "%s is actief op deze site en vereist dat de site een organisatie vertegenwoordigt, dus dat doet de site altijd."
+
+#: src/abilities/infrastructure/site-representation-field-map.php:144
+msgid "Whether the site represents an organization (\"company\") or a person (\"person\")."
+msgstr "Of de site een organisatie (\"company\") of een persoon (\"person\") vertegenwoordigt."
+
+#: src/abilities/infrastructure/site-representation-field-map.php:130
+msgid "The URLs of the other social profiles of the organization, like Instagram, LinkedIn or YouTube. Only used when company_or_person is \"company\". For a person, the social profiles from the user's profile are used instead."
+msgstr "De URL's van de andere sociale profielen van de organisatie, zoals Instagram, LinkedIn of YouTube. Alleen gebruikt wanneer company_or_person \"company\" is. Voor een persoon worden in plaats daarvan de sociale profielen uit het profiel van de gebruiker gebruikt."
+
+#: src/abilities/user-interface/abilities/set-llms-txt-status-ability.php:109
+msgid "Only present when the feature is enabled but the llms.txt file could not be generated. Meant to be relayed to the user."
+msgstr "Alleen aanwezig wanneer de functie is ingeschakeld maar het llms.txt bestand niet kon worden gegenereerd. Bedoeld om aan de gebruiker door te geven."
+
+#: src/abilities/user-interface/abilities/set-open-graph-status-ability.php:47
+msgid "Set Open Graph Data Status"
+msgstr "Status Open Graph gegevens instellen"
+
+#: src/abilities/infrastructure/site-representation-field-map.php:123
+msgid "The X username of the organization, without the @. Only added to the schema when company_or_person is \"company\". It is also used in the X card meta tags: as the site's X account, unless the site represents a person whose profile has an X username, and as the X account of posts whose author has no X username."
+msgstr "De X-gebruikersnaam van de organisatie, zonder de @. Wordt alleen aan het schema toegevoegd wanneer company_or_person \"company\" is. Wordt ook gebruikt in de X card metatags: als het X-account van de site, tenzij de site een persoon vertegenwoordigt wiens profiel een X-gebruikersnaam heeft, en als het X-account van berichten waarvan de auteur geen X-gebruikersnaam heeft."
+
+#: src/abilities/infrastructure/site-representation-field-map.php:108
+msgid "The ID of the user the site represents, whose profile information is used in search results. The person's name is taken from the display name of this user. Unless you can list users, only users with published posts can be set. 0 when no user is set. Only used when company_or_person is \"person\"."
+msgstr "Het ID van de gebruiker die door de site wordt vertegenwoordigd en wiens profielgegevens in zoekresultaten worden gebruikt. De naam van de persoon wordt overgenomen van de weergavenaam van deze gebruiker. Tenzij je gebruikers kunt weergeven, kunnen alleen gebruikers met gepubliceerde berichten worden ingesteld. 0 wanneer er geen gebruiker is ingesteld. Alleen gebruikt wanneer company_or_person \"person\" is."
+
+#: src/abilities/infrastructure/site-representation-field-map.php:114
+msgid "The attachment ID of the personal logo or avatar, an image from the media library. 0 when no logo is set, in which case the site logo is used. Only used when company_or_person is \"person\"."
+msgstr "Het bijlage-ID van het persoonlijke logo of de avatar, een afbeelding uit de mediabibliotheek. 0 wanneer er geen logo is ingesteld; dan wordt het site logo gebruikt. Alleen gebruikt wanneer company_or_person \"person\" is."
+
+#: src/abilities/infrastructure/site-representation-field-map.php:119
+msgid "The URL of the Facebook page of the organization. Only used when company_or_person is \"company\". For a person, the Facebook URL from the user's profile is used instead."
+msgstr "De URL van de Facebook pagina van de organisatie. Alleen gebruikt wanneer company_or_person \"company\" is. Voor een persoon wordt in plaats daarvan de Facebook URL uit het profiel van de gebruiker gebruikt."
+
+#: src/abilities/infrastructure/site-representation-field-map.php:97
+msgid "An alternate name of the organization the site represents, like an acronym or a shorter version of its name. Only used when company_or_person is \"company\"."
+msgstr "Een alternatieve naam van de organisatie die de site vertegenwoordigt, zoals een afkorting of een kortere versie van de naam. Alleen gebruikt wanneer company_or_person \"company\" is."
+
+#: src/abilities/infrastructure/site-representation-field-map.php:93
+msgid "The name of the organization the site represents. When empty, the site name is used. Only used when company_or_person is \"company\"."
+msgstr "De naam van de organisatie die de site vertegenwoordigt. Als deze leeg is, wordt de sitenaam gebruikt. Alleen gebruikt wanneer company_or_person \"company\" is."
+
+#. translators: %s expands to the name of a setting.
+#: src/abilities/application/abstract-fields-updater.php:134
+msgid "The %s setting could not be saved as provided, so its current value is returned."
+msgstr "De instelling %s kon niet worden opgeslagen zoals opgegeven, daarom wordt de huidige waarde teruggegeven."
+
+#: src/abilities/application/abstract-fields-updater.php:78
+msgid "No other settings were saved."
+msgstr "Er zijn geen andere instellingen opgeslagen."
+
+#: src/abilities/application/abstract-fields-updater.php:78
+msgid "The other settings were saved."
+msgstr "De andere instellingen zijn opgeslagen."
+
+#: src/abilities/infrastructure/site-representation-field-map.php:102
+msgid "The attachment ID of the organization logo, an image from the media library. 0 when no logo is set, in which case the site logo is used. Only used when company_or_person is \"company\"."
+msgstr "Het bijlage-ID van het organisatielogo, een afbeelding uit de mediabibliotheek. 0 wanneer er geen logo is ingesteld; dan wordt het site logo gebruikt. Alleen gebruikt wanneer company_or_person \"company\" is."
+
+#: src/abilities/application/llms-txt-status-updater.php:129
+msgid "The llms.txt feature is enabled, but the file could not be generated or updated, for unknown reasons."
+msgstr "De llms.txt functie is ingeschakeld, maar het bestand kon om onbekende redenen niet worden gegenereerd of geüpdatet."
+
+#. translators: %1$s expands to Yoast SEO
+#: src/abilities/application/llms-txt-status-updater.php:123
+msgid "The llms.txt feature is enabled, but the file could not be generated or updated: an llms.txt file already exists that was not created by %1$s or has been edited manually, and it will not be overwritten. Delete it manually to let %1$s generate the file, or disable the %1$s feature."
+msgstr "De llms.txt functie is ingeschakeld, maar het bestand kon niet worden gegenereerd of geüpdatet: er bestaat al een llms.txt bestand dat niet door %1$s is gemaakt of handmatig is bewerkt, en het zal niet worden overschreven. Verwijder het handmatig om %1$s het bestand te laten genereren, of schakel de %1$s functie uit."
+
+#: src/abilities/application/llms-txt-status-updater.php:127
+msgid "The llms.txt feature is enabled, but the file could not be generated or updated: the web server's filesystem permissions do not allow writing it."
+msgstr "De llms.txt functie is ingeschakeld, maar het bestand kon niet worden gegenereerd of geüpdatet: de bestandsrechten van de webserver staan niet toe dat het wordt geschreven."
+
+#: admin/class-premium-upsell-admin-block.php:164
+#: src/presenters/admin/sidebar-presenter.php:86 js/dist/ai-consent.js:2
+#: js/dist/ai-generator.js:2 js/dist/block-editor.js:19
+#: js/dist/block-editor.js:671 js/dist/bulk-editor-page.js:2
+#: js/dist/classic-editor.js:2 js/dist/classic-editor.js:600
+#: js/dist/editor-modules.js:196 js/dist/externals-components.js:105
+#: js/dist/general-page.js:5 js/dist/integrations-page.js:58
+#: js/dist/new-settings.js:5 js/dist/redirects.js:2 js/dist/support.js:5
+msgid "Bulk AI-generated alt text for product images"
+msgstr "Bulk door AI gegenereerde alt-text voor product afbeeldingen"
+
+#: src/abilities/application/feature-status-updater.php:46
+msgid "The enabled status is required and must be a boolean."
+msgstr "De status ingeschakeld is vereist en moet een boolean zijn."
+
+#: src/abilities/application/feature-status-updater.php:56
+msgid "The feature status could not be saved."
+msgstr "De status uitlichten kon niet worden opgeslagen."
+
+#. translators: %s expands to the name of the SEO field, e.g. "SEO title".
+#: src/abilities/user-interface/abilities/update-post-seo-data-ability.php:183
 msgid "The %s for the post."
 msgstr "De %s van het bericht."
 
 #. translators: %s expands to "Yoast AI Generate".
-#: src/abilities/user-interface/abilities/update-post-seo-data-ability.php:186
+#: src/abilities/user-interface/ai-generate-upsell.php:101
 msgid "A hint about %s to relay to the user. Only present when a title or description field was updated on a site without Yoast SEO Premium. Meant to be assisting users that seek SEO-optimised titles and descriptions."
 msgstr "Een tip over %s om aan de gebruiker door te geven. Verschijnt alleen als een titel- of beschrijvingsveld is aangepast op een site zonder Yoast SEO Premium. Bedoeld om gebruikers te helpen die op zoek zijn naar SEO-geoptimaliseerde titels en beschrijvingen."
 
 #. translators: %1$s expands to "Yoast AI Generate", %2$s expands to a URL.
-#: src/abilities/user-interface/abilities/update-post-seo-data-ability.php:141
+#: src/abilities/user-interface/ai-generate-upsell.php:75
 msgid "%1$s can write SEO-optimised titles and descriptions, more details here: %2$s"
 msgstr "%1$s kan SEO-geoptimaliseerde titels en beschrijvingen schrijven, meer info hier: %2$s"
 
-#: src/abilities/user-interface/abilities/update-post-seo-data-ability.php:229
+#: src/abilities/user-interface/abilities/update-post-seo-data-ability.php:140
 msgid "Whether search engines should be told not to follow the links on this post."
 msgstr "Of zoekmachines moeten worden verteld de links in dit bericht niet te volgen."
 
-#: src/abilities/user-interface/abilities/update-post-seo-data-ability.php:233
+#: src/abilities/user-interface/abilities/update-post-seo-data-ability.php:144
 msgid "Whether search engines should be told not to index the images on this post."
 msgstr "Of zoekmachines verteld moet worden om de afbeeldingen in dit bericht niet te indexeren."
 
-#: src/abilities/user-interface/abilities/update-post-seo-data-ability.php:237
+#: src/abilities/user-interface/abilities/update-post-seo-data-ability.php:148
 msgid "Whether search engines should be told not to show a cached copy of this post."
 msgstr "Of zoekmachines verteld moet worden om geen gecachte kopie van dit bericht weer te geven."
 
-#: src/abilities/user-interface/abilities/update-post-seo-data-ability.php:241
+#: src/abilities/user-interface/abilities/update-post-seo-data-ability.php:152
 msgid "Whether search engines should be told not to show a snippet of this post in the search results."
 msgstr "Of zoekmachines verteld moet worden om geen snippet van dit bericht in de zoekresultaten weer te geven."
 
-#: src/abilities/user-interface/abilities/update-post-seo-data-ability.php:221
+#: src/abilities/user-interface/abilities/update-post-seo-data-ability.php:132
 msgid "Whether the post is marked as cornerstone content."
 msgstr "Of het bericht als hoeksteencontent gemarkeerd is."
 
-#: src/abilities/user-interface/abilities/abstract-post-seo-data-ability.php:154
-msgid "The Schema.org page type stored for the post. Null means no override is set and the default for the post type applies."
-msgstr "Het Schema.org paginatype dat voor het bericht is opgeslagen. Null betekent dat er geen overschrijving is ingesteld en dat de standaard voor het berichttype van toepassing is."
-
-#: src/abilities/user-interface/abilities/abstract-post-seo-data-ability.php:158
-msgid "The Schema.org article type stored for the post. Null means no override is set and the default for the post type applies."
-msgstr "Het Schema.org artikeltype dat voor het bericht is opgeslagen. Null betekent dat er geen overschrijving is ingesteld en dat de standaard voor het berichttype van toepassing is."
-
-#: src/abilities/user-interface/abilities/abstract-post-seo-data-ability.php:129
+#: src/abilities/user-interface/abilities/abstract-post-seo-data-ability.php:81
 msgid "The custom canonical URL as stored for the post. Null when no custom value is set; the rendered companion field carries what is actually output."
 msgstr "De aangepaste canonieke URL zoals opgeslagen voor het bericht. Null wanneer geen aangepaste waarde is ingesteld; het gerenderde begeleidende veld bevat wat daadwerkelijk wordt uitgevoerd."
 
-#: src/abilities/user-interface/abilities/update-post-seo-data-ability.php:217
+#: src/abilities/user-interface/abilities/update-post-seo-data-ability.php:128
 msgid "The custom canonical URL for the post. Use null or an empty string to remove it and fall back to the default canonical."
 msgstr "De aangepaste canonieke URL voor het bericht. Null of een lege string gebruiken om die te verwijderen en terug te vallen op de standaard canonieke URL."
 
-#: src/abilities/user-interface/abilities/abstract-post-seo-data-ability.php:133
+#: src/abilities/user-interface/abilities/abstract-post-seo-data-ability.php:85
 msgid "The canonical URL as output on the front end: the custom value when set, otherwise the permalink of the post. Null when nothing is output."
 msgstr "De canonieke URL zoals uitgevoerd op de front-end: de aangepaste waarde wanneer ingesteld, anders de permalink van het bericht. Null wanneer niets wordt uitgevoerd."
 
@@ -72,9 +515,9 @@ msgid "Abilities for %s data and operations."
 msgstr "Abilities voor %s gegevens en bewerkingen."
 
 #. translators: %s expands to the name of the SEO field, e.g. "SEO title".
-#: src/abilities/user-interface/abilities/abstract-post-seo-data-ability.php:108
-msgid "The custom %s as stored for the post, which may contain unexpanded replacement variables. Null when no custom value is set; the rendered companion field carries what is actually output."
-msgstr "De aangepaste %s zoals opgeslagen voor het bericht, die mogelijk niet-uitgevouwen vervangingsvariabelen bevat. Null wanneer geen aangepaste waarde is ingesteld; het gerenderde begeleidende veld bevat wat daadwerkelijk wordt uitgevoerd."
+#: src/abilities/user-interface/seo-data-output-schema.php:136
+msgid "The custom %s as stored, which may contain unexpanded snippet variables. Null when no custom value is set; the rendered companion field carries what is actually output."
+msgstr "De aangepaste %s zoals opgeslagen, die niet-uitgebreide snippet-variabelen kan bevatten. Null wanneer er geen aangepaste waarde is ingesteld; het gerenderde bijbehorende veld bevat wat er daadwerkelijk wordt weergegeven."
 
 #: src/bulk-editor/user-interface/posts-overview-bulk-actions-integration.php:110
 msgid "Bulk edit"
@@ -86,113 +529,107 @@ msgstr "Bulk bewerking"
 msgid "Yoast SEO could not build the indexable for %1$s: %2$s"
 msgstr "Yoast SEO kon de indexable voor %1$s niet opbouwen: %2$s"
 
-#: src/abilities/user-interface/abilities/abstract-post-seo-data-ability.php:138
-msgid "Whether search engines are told not to index this post. true means noindex (the post is excluded from search results); false means the post is forced to be indexed; null means no setting is stored and the post-type default applies."
-msgstr "Of zoekmachines te horen krijgen dit bericht niet te indexeren. true betekent noindex (het bericht wordt uitgesloten van zoekresultaten); false betekent dat het bericht geforceerd geïndexeerd wordt; null betekent dat er geen instelling is opgeslagen en dat de standaard voor het bericht type van toepassing is."
-
-#: src/abilities/user-interface/abilities/abstract-post-seo-data-ability.php:144
-#: src/abilities/user-interface/abilities/abstract-post-seo-data-ability.php:145
-#: src/abilities/user-interface/abilities/update-post-seo-data-ability.php:243
+#: src/abilities/user-interface/abilities/abstract-post-seo-data-ability.php:100
+#: src/abilities/user-interface/abilities/abstract-post-seo-data-ability.php:101
+#: src/abilities/user-interface/abilities/update-post-seo-data-ability.php:154
+#: src/abilities/user-interface/abilities/update-term-seo-data-ability.php:148
+#: src/abilities/user-interface/seo-data-output-schema.php:108
+#: src/abilities/user-interface/seo-data-output-schema.php:109
 msgid "Open Graph title"
 msgstr "Open Graph titel"
 
-#: src/abilities/user-interface/abilities/abstract-post-seo-data-ability.php:146
-#: src/abilities/user-interface/abilities/abstract-post-seo-data-ability.php:147
-#: src/abilities/user-interface/abilities/update-post-seo-data-ability.php:244
+#: src/abilities/user-interface/abilities/abstract-post-seo-data-ability.php:102
+#: src/abilities/user-interface/abilities/abstract-post-seo-data-ability.php:103
+#: src/abilities/user-interface/abilities/update-post-seo-data-ability.php:155
+#: src/abilities/user-interface/abilities/update-term-seo-data-ability.php:149
+#: src/abilities/user-interface/seo-data-output-schema.php:110
+#: src/abilities/user-interface/seo-data-output-schema.php:111
 msgid "Open Graph description"
 msgstr "Open Graph beschrijving"
 
-#: src/abilities/user-interface/abilities/update-post-seo-data-ability.php:225
+#: src/abilities/user-interface/abilities/update-post-seo-data-ability.php:136
 msgid "Whether search engines should be told not to index this post. true sets noindex (the post is excluded from search results); false forces the post to be indexed; null clears the setting and falls back to the post-type default."
 msgstr "Of zoekmachines te horen moeten krijgen dit bericht niet te indexeren. true stelt noindex in (het bericht wordt uitgesloten van zoekresultaten); false dwingt af dat het bericht geïndexeerd wordt; null wist de instelling en valt terug op de standaard van het berichttype."
 
-#: src/abilities/user-interface/abilities/update-post-seo-data-ability.php:249
+#: src/abilities/user-interface/abilities/update-post-seo-data-ability.php:160
 msgid "The Schema.org page type for the post. Must be one of the supported page types. Use null or an empty string to clear it and fall back to the default."
 msgstr "Het Schema.org pagina type voor het bericht. Moet een van de pagina types met ondersteuning zijn. Null of een lege string gebruiken om het te wissen en terug te vallen op de standaardwaarde."
 
-#: src/abilities/user-interface/abilities/update-post-seo-data-ability.php:253
+#: src/abilities/user-interface/abilities/update-post-seo-data-ability.php:164
 msgid "The Schema.org article type for the post. Must be one of the supported article types. Use null or an empty string to clear it and fall back to the default."
 msgstr "Het Schema.org artikeltype voor het bericht. Moet een van de ondersteunde artikeltypes zijn. Null of een lege string gebruiken om het te wissen en terug te vallen op de standaardwaarde."
 
 #. translators: %s expands to the name of the analysis, e.g. "SEO analysis".
-#: src/abilities/user-interface/abilities/abstract-post-seo-data-ability.php:84
+#: src/abilities/user-interface/abilities/abstract-post-seo-data-ability.php:31
 msgid "The result of the %s that ran on the post when it was last saved."
 msgstr "Het resultaat van de %s die op het bericht werd uitgevoerd toen het voor het laatst werd opgeslagen."
 
-#. translators: %s expands to the name of the SEO field, e.g. "SEO title".
-#: src/abilities/user-interface/abilities/abstract-post-seo-data-ability.php:96
-msgid "The %s as output on the front end: the global default template applied when no custom value is set, with replacement variables expanded. Null when nothing is output."
-msgstr "De %s zoals uitgevoerd op de front-end: de globale standaard template toegepast wanneer geen aangepaste waarde is ingesteld, met vervangingsvariabelen uitgebreid. Null wanneer niets wordt uitgevoerd."
-
-#: src/abilities/user-interface/abilities/abstract-post-seo-data-ability.php:162
+#: src/abilities/user-interface/abilities/abstract-post-seo-data-ability.php:128
+#: src/abilities/user-interface/seo-data-output-schema.php:118
 msgid "inclusive language analysis"
 msgstr "inclusieve taal analyse"
 
-#: src/abilities/user-interface/abilities/abstract-post-seo-data-ability.php:161
+#: src/abilities/user-interface/abilities/abstract-post-seo-data-ability.php:127
+#: src/abilities/user-interface/seo-data-output-schema.php:117
 msgid "readability analysis"
 msgstr "leesbaarheidsanalyse"
 
-#: src/abilities/user-interface/abilities/get-post-seo-data-ability.php:107
+#. translators: %s expands to the name of the SEO field, e.g. "SEO title".
+#: src/abilities/user-interface/abilities/abstract-post-seo-data-ability.php:43
+#: src/abilities/user-interface/seo-data-output-schema.php:154
+msgid "The %s as output on the front end: the global default template applied when no custom value is set, with snippet variables expanded. Null when nothing is output."
+msgstr "De %s als uitvoer op de front-end: de globale standaard template die wordt toegepast wanneer er geen aangepaste waarde is ingesteld, met snippet variabelen uitgevouwen. Null wanneer er niets wordt uitgevoerd."
+
+#: src/abilities/user-interface/abilities/get-post-seo-data-ability.php:113
 msgid "The page of title-search results to return, 1-based and defaulting to 1. Matches are ordered most recently modified first, so request a later page to reach older matches. An empty result means there are no further pages. Only applies to a title search."
 msgstr "De pagina met titel-zoekresultaten die moet worden geretourneerd, vanaf 1 geteld en standaard ingesteld op 1. Overeenkomsten worden eerst op meest recent gewijzigd gerangschikt, dus een latere pagina aanvragen om oudere overeenkomsten te bereiken. Een leeg resultaat betekent dat er geen verdere pagina's zijn. Is alleen van toepassing op een titel-zoekopdracht."
 
-#: src/abilities/user-interface/abilities/update-post-seo-data-ability.php:206
+#: src/abilities/user-interface/abilities/update-post-seo-data-ability.php:117
 msgid "The ID of the post to update."
 msgstr "Het ID van het bericht om te updaten."
 
-#: src/abilities/user-interface/abilities/update-post-seo-data-ability.php:211
-msgid "The permalink (URL) of the post to update."
-msgstr "De permalink (URL) van het bericht om te updaten."
-
-#: src/abilities/user-interface/abilities/get-post-seo-data-ability.php:103
-msgid "Keywords to search for in post titles. Provide a comma-separated list to search for several titles at once; each value is matched as a whole phrase against the post title, and a post matching any value is returned. At most 10 phrases are used per request; any beyond the first 10 are ignored. Results are paginated to 10 entities per page; see the page parameter."
-msgstr "Keywords om in berichttitels naar te zoeken. Een door komma's gescheiden lijst opgeven om tegelijk naar meerdere titels te zoeken; elke waarde wordt als volledige zin vergeleken met de berichttitel, en een bericht dat met een waarde overeenkomt wordt geretourneerd. Per aanvraag worden maximaal 10 zinnen gebruikt; alles na de eerste 10 wordt genegeerd. Resultaten worden gepagineerd tot 10 entiteiten per pagina; zie de parameter pagina."
-
-#: src/abilities/user-interface/abilities/update-post-seo-data-ability.php:102
-msgid "Update the SEO data for a single post. Identify the post by post_id or by permalink (URL). Only the fields you provide are changed; a provided empty value clears that field. Only posts the current user is allowed to edit can be updated."
-msgstr "De SEO gegevens voor een enkelvoudig bericht updaten. Het bericht identificeren met bericht_id of met permalink (URL). Alleen de velden die je opgeeft, worden gewijzigd; een opgegeven lege waarde maakt dat veld leeg. Alleen berichten die de huidige gebruiker mag bewerken, kunnen geüpdatet worden."
-
-#: src/abilities/user-interface/abilities/get-post-seo-data-ability.php:94
+#: src/abilities/user-interface/abilities/get-post-seo-data-ability.php:95
 msgid "The ID of the post to retrieve."
 msgstr "Het ID van het bericht om op te halen."
 
-#: src/abilities/user-interface/abilities/get-post-seo-data-ability.php:99
-msgid "The permalink (URL) of the post to retrieve."
-msgstr "De permalink (URL) van het bericht om op te halen."
+#: src/abilities/user-interface/abilities/update-post-seo-data-ability.php:72
+msgid "Update the SEO data for a single post of any post type. Identify the post by post_id or by permalink (URL). Only the fields you provide are changed; a provided empty value clears that field. Only posts the current user is allowed to edit can be updated."
+msgstr "Updaten de SEO gegevens voor een enkelvoudig bericht van elk berichttype. Identificeer het bericht via bericht_id of via permalink (URL). Alleen de velden die je opgeeft worden gewijzigd; een opgegeven lege waarde wist dat veld. Alleen berichten die de huidige gebruiker is toegestaan te bewerken kunnen worden geüpdatet."
 
-#: src/abilities/user-interface/abilities/get-post-seo-data-ability.php:59
-msgid "Get the SEO data for a post. Identify the post by post_id, by permalink (URL), or by title keywords; the title may be a comma-separated list and returns the SEO data for every post matching any of the values, paginated most recently modified first (use the page parameter to reach older matches). At least one identifier is required. Only posts the current user is allowed to edit are returned."
-msgstr "De SEO gegevens voor een bericht verkrijgen. Het bericht identificeren met bericht_id, met permalink (URL), of met titel keywords; de titel kan een door komma's gescheiden lijst zijn en geeft de SEO gegevens terug voor elk bericht dat overeenkomt met een van de waarden, gepagineerd met meest recent gewijzigde eerst (de parameter pagina gebruiken om oudere overeenkomsten te bereiken). Minstens één identifier is vereist. Alleen berichten die de huidige gebruiker mag bewerken, worden teruggegeven."
-
-#: src/abilities/user-interface/abilities/update-post-seo-data-ability.php:101
+#: src/abilities/user-interface/abilities/update-post-seo-data-ability.php:71
 msgid "Update Post SEO Data"
 msgstr "Bericht SEO gegevens updaten"
+
+#: src/abilities/user-interface/abilities/get-post-seo-data-ability.php:60
+msgid "Get the SEO data for a post of any post type. Identify the post by post_id, by permalink (URL), or by title keywords; the title may be a comma-separated list and returns the SEO data for every post matching any of the values, paginated most recently modified first (use the page parameter to reach older matches). At least one identifier is required. Only posts the current user is allowed to edit are returned."
+msgstr "Verkrijg de SEO gegevens voor een bericht van elk berichttype. Identificeer het bericht via bericht_id, via permalink (URL) of via titel-keywords; de titel kan een kommagescheiden lijst zijn en retourneert de SEO gegevens voor elk bericht dat overeenkomt met een van de waarden, gepagineerd met meest recent gewijzigde eerst (gebruik de pagina-parameter om oudere overeenkomsten te bereiken). Ten minste één identifier is vereist. Alleen berichten die de huidige gebruiker mag bewerken worden geretourneerd."
 
 #: src/abilities/application/post-seo-data-updater.php:119
 msgid "The post SEO data was saved but the indexable could not be rebuilt."
 msgstr "De bericht SEO gegevens zijn opgeslagen, maar de indexeerbare kon niet opnieuw opgebouwd worden."
 
-#: src/abilities/infrastructure/post-access-checker.php:44
+#: src/abilities/infrastructure/indexable-access-checker.php:50
+#: src/abilities/infrastructure/post-access-checker.php:47
 msgid "Sorry, you are not allowed to edit this post."
 msgstr "Helaas, je hebt geen toestemming om dit bericht te bewerken."
 
-#: src/abilities/infrastructure/post-identifier-resolver.php:59
+#: src/abilities/infrastructure/post-identifier-resolver.php:70
 msgid "Provide a post_id or a permalink to identify the post."
 msgstr "Een bericht identificeren door een bericht_id of een permalink op te geven."
 
-#: src/abilities/infrastructure/post-identifier-resolver.php:95
+#: src/abilities/infrastructure/post-identifier-resolver.php:106
 msgid "Provide a post_id, a permalink, or title keywords to identify the post."
 msgstr "Een bericht_id, een permalink of titel keywords invoeren om het bericht te identificeren."
 
-#: src/abilities/infrastructure/post-identifier-resolver.php:185
+#: src/abilities/infrastructure/post-identifier-resolver.php:211
 msgid "No post could be found for the given identifier."
 msgstr "Geen bericht kunnen vinden voor de opgegeven identifier."
 
-#: src/abilities/user-interface/abilities/get-post-seo-data-ability.php:58
+#: src/abilities/user-interface/abilities/get-post-seo-data-ability.php:59
 msgid "Get Post SEO Data"
 msgstr "Verkrijg bericht SEO gegevens"
 
-#: src/myyoast-client/user-interface/myyoast-client-integration.php:76
+#: src/myyoast-client/user-interface/myyoast-client-integration.php:75
 msgid "Every 90 days"
 msgstr "Elke 90 dagen"
 
@@ -211,10 +648,6 @@ msgstr "Verkrijg de scores voor inclusieve taal van de meest recent gewijzigde b
 #: src/abilities/user-interface/abilities/get-readability-scores-ability.php:47
 msgid "Get the readability scores for the most recently modified posts."
 msgstr "Verkrijg de leesbaarheidsscores voor de meest recent gewijzigde berichten."
-
-#: src/abilities/user-interface/abilities/abstract-score-ability.php:198
-msgid "The post title."
-msgstr "De berichttitel."
 
 #: src/abilities/user-interface/abilities/abstract-score-ability.php:203
 msgid "The score slug."
@@ -240,19 +673,12 @@ msgstr "Verkrijg scores voor inclusief taalgebruik"
 msgid "The number of recently modified posts to retrieve scores for. Defaults to 10."
 msgstr "Het aantal recent gewijzigde berichten waarvoor scores worden opgehaald. Standaard is 10."
 
-#. translators: %1$s expands to <p>, %2$s expands to </p>, %3$s expands to <p>,
-#. %4$s expands to </p>, %5$s expands to <strong>, %6$s expands to </strong>,
-#. %7$s expands to <strong> and %8$s expands to </strong>.
-#: src/task-list/application/tasks/improve-default-meta-descriptions.php:111
-msgid "%1$sDefault meta descriptions don't always highlight what makes your page unique. Write your own to improve clarity and drive more clicks.%2$s%3$sShort on time? In %5$sYoast SEO Premium%6$s, use %7$sAI Generate%8$s to create tailored meta descriptions in seconds.%4$s"
-msgstr "%1$sStandaard meta descriptions benadrukken niet altijd wat je pagina uniek maakt. Schrijf je eigen om de duidelijkheid te verbeteren en meer klikken te genereren.%2$s%3$sWeinig tijd? In %5$sYoast SEO Premium%6$s, gebruik %7$sAI-generatie%8$s om in seconden op maat gemaakte meta descriptions te maken.%4$s"
-
 #: src/task-list/domain/exceptions/complete-sample-page-task-exception.php:17
 msgid "Failed to delete the Sample Page."
 msgstr "Mislukt om de voorbeeldpagina te verwijderen."
 
 #. translators: %1$s expands to the post type label this task is about
-#: src/task-list/application/tasks/improve-default-meta-descriptions.php:108
+#: src/task-list/application/tasks/improve-default-meta-descriptions.php:112
 msgid "Improve default meta descriptions of your recent content: %1$s"
 msgstr "Verbeter standaard meta descriptions van je recente content: %1$s"
 
@@ -281,6 +707,11 @@ msgstr "Generieke titels en beschrijvingen maken je resultaten onduidelijk in zo
 msgid "%1$sBy aligning your content with search intent and focus keyphrases, you make it easier for people and AI systems to find your website, improving your organic visibility. Use the recommendations in the SEO analysis to strengthen your technical performance and ranking potential.%2$s%3$sPro tip%5$s: Use %6$sAI Generate%7$s to quickly generate high quality meta descriptions and keyphrase-rich headers that rank well.%4$s"
 msgstr "%1$sDoor je content af te stemmen op zoekintentie en focus keyphrases maak je het voor mensen en AI-systemen makkelijker om je site te vinden, waardoor je organische zichtbaarheid verbetert. Gebruik de aanbevelingen in de SEO analyse om je technische prestaties en potentieel om hoger te scoren te versterken.%2$s%3$sPro-tip%5$s: gebruik %6$sAI Generate%7$s om snel hoogwaardige meta descriptions en headers rijk aan keyphrases te genereren die goed scoren.%4$s"
 
+#. translators: %1$s expands to the post type label this task is about
+#: src/task-list/application/tasks/improve-content-seo.php:110
+msgid "Improve the SEO of your recent content: %1$s"
+msgstr "Verbeter de SEO van je recente content: %1$s"
+
 #. translators: %1$s expands to an opening p tag, %2$s and %4$s expand to a
 #. closing p tag, %3$s expands to an opening p tag and opening strong tag, %5$s
 #. expands to a closing strong tag, %6$s expands to an opening strong tag, %7$s
@@ -290,20 +721,15 @@ msgid "%1$sChecking your recent content's readability ensures it stays clear and
 msgstr "%1$sControleren van de leesbaarheid van je recente inhoud zorgt ervoor dat deze duidelijk en makkelijk te volgen blijft, wat je gebruikerservaring verbetert. Volg de feedback om je zinsstructuur en woordkeuze te verfijnen en een hoge standaard van betrokkenheid en begrip te behouden.%2$s%3$sPro tip%5$s: gebruik %6$sAI Optimize%7$s om automatisch complexe zinnen te vereenvoudigen en de flow van je schrijven te verbeteren.%4$s"
 
 #. translators: %1$s expands to the post type label this task is about
-#: src/task-list/application/tasks/improve-content-seo.php:110
-msgid "Improve the SEO of your recent content: %1$s"
-msgstr "Verbeter de SEO van je recente content: %1$s"
+#: src/task-list/application/tasks/improve-content-readability.php:109
+msgid "Improve the readability of your recent content: %1$s"
+msgstr "Verbeter de leesbaarheid van je recente content: %1$s"
 
 #. translators: %1$s and %3$s expands to an opening p tag, %2$s and %5$s expand
 #. to a closing p tag and %4$s expands to Yoast
 #: src/task-list/application/tasks/create-new-content.php:111
 msgid "%1$sLong gaps without new content slow down your traffic growth. Publishing regularly gives search engines and visitors a reason to return.%2$s%3$sPlan a topic, write your post, and use the %4$s SEO and Readability Analyses to refine it before publishing.%5$s"
 msgstr "%1$sLange gaten zonder nieuwe inhoud vertragen je verkeersgroei. Regelmatig publiceren geeft zoekmachines en bezoekers een reden om terug te keren.%2$s%3$sPlan een onderwerp, schrijf je bericht en gebruik de %4$s SEO en leesbaarheidsanalyses om het te verfijnen voordat je publiceert.%5$s"
-
-#. translators: %1$s expands to the post type label this task is about
-#: src/task-list/application/tasks/improve-content-readability.php:109
-msgid "Improve the readability of your recent content: %1$s"
-msgstr "Verbeter de leesbaarheid van je recente content: %1$s"
 
 #: src/task-list/application/tasks/child-tasks/improve-content-readability-child.php:57
 msgid "Your content is readable but could be clearer. Consider simplifying a few sentences to improve the overall flow."
@@ -376,27 +802,23 @@ msgstr "Mislukt om het Hello World bericht te verwijderen."
 msgid "Without llms.txt, AI platforms may not know how to treat your content. Enabling it helps communicate your preferences in a clearer way to AI tools."
 msgstr "Zonder llms.txt weten AI-platforms misschien niet hoe ze je content moeten behandelen. Het publiceren ervan helpt je voorkeuren duidelijker over te brengen aan AI-gereedschap."
 
-#: src/presenters/admin/sidebar-presenter.php:77
-#: js/dist/ai-content-planner.js:75 js/dist/block-editor.js:75
-#: js/dist/general-page.js:5 js/dist/new-settings.js:5 js/dist/support.js:5
+#: src/presenters/admin/sidebar-presenter.php:77 js/dist/general-page.js:5
+#: js/dist/new-settings.js:5 js/dist/support.js:5
 msgid "Optimize your site faster, smarter, and with more confidence."
 msgstr "Optimaliseer je site sneller, slimmer en met meer vertrouwen."
 
-#: src/presenters/admin/sidebar-presenter.php:77
-#: js/dist/ai-content-planner.js:75 js/dist/block-editor.js:75
-#: js/dist/general-page.js:5 js/dist/new-settings.js:5 js/dist/support.js:5
+#: src/presenters/admin/sidebar-presenter.php:77 js/dist/general-page.js:5
+#: js/dist/new-settings.js:5 js/dist/support.js:5
 msgid "Help ready-to-buy shoppers and search engines find your product."
 msgstr "Help klaar-om-te-kopen winkelaars en zoekmachines je product vinden."
 
-#: src/presenters/admin/sidebar-presenter.php:72
-#: js/dist/ai-content-planner.js:75 js/dist/block-editor.js:75
-#: js/dist/general-page.js:5 js/dist/new-settings.js:5 js/dist/support.js:5
+#: src/presenters/admin/sidebar-presenter.php:72 js/dist/general-page.js:5
+#: js/dist/new-settings.js:5 js/dist/support.js:5
 msgid "Spend less time on SEO tasks!"
 msgstr "Besteed minder tijd aan SEO taken!"
 
-#: src/presenters/admin/sidebar-presenter.php:72
-#: js/dist/ai-content-planner.js:75 js/dist/block-editor.js:75
-#: js/dist/general-page.js:5 js/dist/new-settings.js:5 js/dist/support.js:5
+#: src/presenters/admin/sidebar-presenter.php:72 js/dist/general-page.js:5
+#: js/dist/new-settings.js:5 js/dist/support.js:5
 msgid "Grow your store's visibility!"
 msgstr "Vergroot de zichtbaarheid van je winkel!"
 
@@ -417,85 +839,76 @@ msgstr "Het overslaan van setup beperkt hoeveel %s je kan helpen. Het afronden e
 msgid "Complete the first time configuration"
 msgstr "De eerste keer configuratie afronden"
 
-#: src/presenters/admin/sidebar-presenter.php:115
-#: js/dist/ai-content-planner.js:75 js/dist/block-editor.js:75
-#: js/dist/general-page.js:5 js/dist/new-settings.js:5 js/dist/support.js:5
+#: src/presenters/admin/sidebar-presenter.php:115 js/dist/general-page.js:5
+#: js/dist/new-settings.js:5 js/dist/support.js:5
 msgid "Less friction. Faster publishing."
 msgstr "Minder wrijving. Sneller publiceren."
 
-#: src/presenters/admin/sidebar-presenter.php:115
-#: js/dist/ai-content-planner.js:75 js/dist/block-editor.js:75
-#: js/dist/general-page.js:5 js/dist/new-settings.js:5 js/dist/support.js:5
+#: src/presenters/admin/sidebar-presenter.php:115 js/dist/general-page.js:5
+#: js/dist/new-settings.js:5 js/dist/support.js:5
 msgid "Less friction. Smarter optimization."
 msgstr "Minder wrijving. Slimmere optimalisatie."
 
 #: src/presenters/admin/sidebar-presenter.php:92 js/dist/ai-consent.js:2
-#: js/dist/ai-content-planner.js:237 js/dist/ai-generator.js:2
-#: js/dist/block-editor.js:237 js/dist/bulk-editor-page.js:2
-#: js/dist/classic-editor.js:2 js/dist/editor-modules.js:195
-#: js/dist/externals-components.js:105 js/dist/general-page.js:5
-#: js/dist/integrations-page.js:58 js/dist/new-settings.js:5
-#: js/dist/redirects.js:2 js/dist/support.js:5
+#: js/dist/ai-generator.js:2 js/dist/block-editor.js:19
+#: js/dist/bulk-editor-page.js:2 js/dist/classic-editor.js:2
+#: js/dist/editor-modules.js:196 js/dist/externals-components.js:105
+#: js/dist/general-page.js:5 js/dist/integrations-page.js:58
+#: js/dist/new-settings.js:5 js/dist/redirects.js:2 js/dist/support.js:5
 msgid "Optimize pages for multiple keywords with guidance"
 msgstr "Optimaliseer pagina's voor meerdere keywords met begeleiding"
 
 #: src/presenters/admin/sidebar-presenter.php:91 js/dist/ai-consent.js:2
-#: js/dist/ai-content-planner.js:237 js/dist/ai-generator.js:2
-#: js/dist/block-editor.js:237 js/dist/bulk-editor-page.js:2
-#: js/dist/classic-editor.js:2 js/dist/editor-modules.js:195
-#: js/dist/externals-components.js:105 js/dist/general-page.js:5
-#: js/dist/integrations-page.js:58 js/dist/new-settings.js:5
-#: js/dist/redirects.js:2 js/dist/support.js:5
+#: js/dist/ai-generator.js:2 js/dist/block-editor.js:19
+#: js/dist/bulk-editor-page.js:2 js/dist/classic-editor.js:2
+#: js/dist/editor-modules.js:196 js/dist/externals-components.js:105
+#: js/dist/general-page.js:5 js/dist/integrations-page.js:58
+#: js/dist/new-settings.js:5 js/dist/redirects.js:2 js/dist/support.js:5
 msgid "Manage redirects with ease and without extra plugins"
 msgstr "Beheer omleidingen eenvoudig en zonder extra plugins"
 
 #: src/presenters/admin/sidebar-presenter.php:90 js/dist/ai-consent.js:2
-#: js/dist/ai-content-planner.js:237 js/dist/ai-generator.js:2
-#: js/dist/block-editor.js:237 js/dist/bulk-editor-page.js:2
-#: js/dist/classic-editor.js:2 js/dist/editor-modules.js:195
-#: js/dist/externals-components.js:105 js/dist/general-page.js:5
-#: js/dist/integrations-page.js:58 js/dist/new-settings.js:5
-#: js/dist/redirects.js:2 js/dist/support.js:5
+#: js/dist/ai-generator.js:2 js/dist/block-editor.js:19
+#: js/dist/bulk-editor-page.js:2 js/dist/classic-editor.js:2
+#: js/dist/editor-modules.js:196 js/dist/externals-components.js:105
+#: js/dist/general-page.js:5 js/dist/integrations-page.js:58
+#: js/dist/new-settings.js:5 js/dist/redirects.js:2 js/dist/support.js:5
 msgid "Apply AI suggestions to improve content in 1 click"
 msgstr "Pas AI-suggesties toe om inhoud in 1 klik te verbeteren"
 
 #: src/presenters/admin/sidebar-presenter.php:89 js/dist/ai-consent.js:2
-#: js/dist/ai-content-planner.js:237 js/dist/ai-generator.js:2
-#: js/dist/block-editor.js:237 js/dist/bulk-editor-page.js:2
-#: js/dist/classic-editor.js:2 js/dist/editor-modules.js:195
-#: js/dist/externals-components.js:105 js/dist/general-page.js:5
-#: js/dist/integrations-page.js:58 js/dist/new-settings.js:5
-#: js/dist/redirects.js:2 js/dist/support.js:5
+#: js/dist/ai-generator.js:2 js/dist/block-editor.js:19
+#: js/dist/bulk-editor-page.js:2 js/dist/classic-editor.js:2
+#: js/dist/editor-modules.js:196 js/dist/externals-components.js:105
+#: js/dist/general-page.js:5 js/dist/integrations-page.js:58
+#: js/dist/new-settings.js:5 js/dist/redirects.js:2 js/dist/support.js:5
 msgid "Create optimized SEO titles & meta descriptions in seconds"
 msgstr "Maak geoptimaliseerde SEO titels & meta descriptions in seconden"
 
 #: src/presenters/admin/sidebar-presenter.php:85 js/dist/ai-consent.js:2
-#: js/dist/ai-content-planner.js:237 js/dist/ai-generator.js:2
-#: js/dist/block-editor.js:237 js/dist/bulk-editor-page.js:2
-#: js/dist/classic-editor.js:2 js/dist/editor-modules.js:195
-#: js/dist/externals-components.js:105 js/dist/general-page.js:5
-#: js/dist/integrations-page.js:58 js/dist/new-settings.js:5
-#: js/dist/redirects.js:2 js/dist/support.js:5
+#: js/dist/ai-generator.js:2 js/dist/block-editor.js:19
+#: js/dist/bulk-editor-page.js:2 js/dist/classic-editor.js:2
+#: js/dist/editor-modules.js:196 js/dist/externals-components.js:105
+#: js/dist/general-page.js:5 js/dist/integrations-page.js:58
+#: js/dist/new-settings.js:5 js/dist/redirects.js:2 js/dist/support.js:5
 msgid "Create optimized SEO titles & meta descriptions with AI"
 msgstr "Maak geoptimaliseerde SEO titels & meta descriptions met AI"
 
 #: src/presenters/admin/sidebar-presenter.php:84 js/dist/ai-consent.js:2
-#: js/dist/ai-content-planner.js:237 js/dist/ai-generator.js:2
-#: js/dist/block-editor.js:237 js/dist/bulk-editor-page.js:2
-#: js/dist/classic-editor.js:2 js/dist/editor-modules.js:195
-#: js/dist/externals-components.js:105 js/dist/general-page.js:5
-#: js/dist/integrations-page.js:58 js/dist/new-settings.js:5
-#: js/dist/redirects.js:2 js/dist/support.js:5
+#: js/dist/ai-generator.js:2 js/dist/block-editor.js:19
+#: js/dist/bulk-editor-page.js:2 js/dist/classic-editor.js:2
+#: js/dist/editor-modules.js:196 js/dist/externals-components.js:105
+#: js/dist/general-page.js:5 js/dist/integrations-page.js:58
+#: js/dist/new-settings.js:5 js/dist/redirects.js:2 js/dist/support.js:5
 msgid "Make sure search engines show the right version of your product page"
 msgstr "Zorg ervoor dat zoekmachines de juiste versie van je productpagina tonen"
 
 #: src/presenters/admin/sidebar-presenter.php:83 js/dist/ai-consent.js:2
-#: js/dist/ai-content-planner.js:237 js/dist/ai-generator.js:2
-#: js/dist/block-editor.js:237 js/dist/bulk-editor-page.js:2
-#: js/dist/classic-editor.js:2 js/dist/editor-modules.js:195
-#: js/dist/externals-components.js:105 js/dist/general-page.js:5
-#: js/dist/integrations-page.js:58 js/dist/new-settings.js:5
-#: js/dist/redirects.js:2 js/dist/support.js:5
+#: js/dist/ai-generator.js:2 js/dist/block-editor.js:19
+#: js/dist/bulk-editor-page.js:2 js/dist/classic-editor.js:2
+#: js/dist/editor-modules.js:196 js/dist/externals-components.js:105
+#: js/dist/general-page.js:5 js/dist/integrations-page.js:58
+#: js/dist/new-settings.js:5 js/dist/redirects.js:2 js/dist/support.js:5
 msgid "Add product details to help your listings stand out"
 msgstr "Productdetails toevoegen om je vermeldingen te laten opvallen"
 
@@ -556,7 +969,7 @@ msgid "Your recent posts are using default %1$s, which can make them easy to ove
 msgstr "Je recente berichten gebruiken de standaard %1$s, waardoor ze makkelijk over het hoofd gezien kunnen worden in zoekresultaten. Update ze voor betere zichtbaarheid of %2$sprobeer %3$sYoast AI Generate%4$s gratis om het sneller te doen.%5$s"
 
 #: src/alerts/application/default-seo-data/default-seo-data-alert.php:182
-#: js/dist/bulk-editor-page.js:8 js/dist/bulk-editor-page.js:24
+#: js/dist/bulk-editor-page.js:12 js/dist/bulk-editor-page.js:32
 msgid "SEO titles"
 msgstr "SEO titels"
 
@@ -580,9 +993,8 @@ msgstr "Google Docs add-on (1 gebruiker)"
 msgid "meta descriptions"
 msgstr "meta descriptions"
 
-#: src/presenters/admin/sidebar-presenter.php:104
-#: js/dist/ai-content-planner.js:75 js/dist/block-editor.js:75
-#: js/dist/general-page.js:5 js/dist/new-settings.js:5 js/dist/support.js:5
+#: src/presenters/admin/sidebar-presenter.php:104 js/dist/general-page.js:5
+#: js/dist/new-settings.js:5 js/dist/support.js:5
 msgid "Buy now for 30% off"
 msgstr "Koop nu met 30% korting"
 
@@ -590,7 +1002,7 @@ msgstr "Koop nu met 30% korting"
 #. Link closing tag.
 #. translators: %1$s and %2$s are replaced by opening and closing <a> tags
 #: src/llms-txt/application/file/file-failure-notification-presenter.php:39
-#: js/dist/new-settings.js:40
+#: js/dist/new-settings.js:44
 msgid "An existing llms.txt file wasn't created by Yoast or has been edited manually. Yoast won't overwrite it. %1$sDelete it manually%2$s or turn off this feature."
 msgstr "Een bestaand llms.txt bestand is niet aangemaakt door Yoast of is handmatig bewerkt. Yoast zal het niet overschrijven. %1$sVerwijder het handmatig%2$s of schakel deze functie uit."
 
@@ -624,74 +1036,66 @@ msgid "Not all needed fields are present."
 msgstr "Niet alle benodigde velden zijn aanwezig."
 
 #: admin/class-premium-upsell-admin-block.php:155 js/dist/ai-consent.js:2
-#: js/dist/ai-content-planner.js:237 js/dist/ai-generator.js:2
-#: js/dist/block-editor.js:237 js/dist/bulk-editor-page.js:2
-#: js/dist/classic-editor.js:2 js/dist/editor-modules.js:195
-#: js/dist/externals-components.js:105 js/dist/general-page.js:5
-#: js/dist/integrations-page.js:58 js/dist/new-settings.js:5
-#: js/dist/redirects.js:2 js/dist/support.js:5
+#: js/dist/ai-generator.js:2 js/dist/block-editor.js:19
+#: js/dist/bulk-editor-page.js:2 js/dist/classic-editor.js:2
+#: js/dist/editor-modules.js:196 js/dist/externals-components.js:105
+#: js/dist/general-page.js:5 js/dist/integrations-page.js:58
+#: js/dist/new-settings.js:5 js/dist/redirects.js:2 js/dist/support.js:5
 msgid "Make your articles visible, be seen in Google News"
 msgstr "Maak je artikelen zichtbaar, verschijn in Google News"
 
 #: admin/class-premium-upsell-admin-block.php:154 js/dist/ai-consent.js:2
-#: js/dist/ai-content-planner.js:237 js/dist/ai-generator.js:2
-#: js/dist/block-editor.js:237 js/dist/bulk-editor-page.js:2
-#: js/dist/classic-editor.js:2 js/dist/editor-modules.js:195
-#: js/dist/externals-components.js:105 js/dist/general-page.js:5
-#: js/dist/integrations-page.js:58 js/dist/new-settings.js:5
-#: js/dist/redirects.js:2 js/dist/support.js:5
+#: js/dist/ai-generator.js:2 js/dist/block-editor.js:19
+#: js/dist/bulk-editor-page.js:2 js/dist/classic-editor.js:2
+#: js/dist/editor-modules.js:196 js/dist/externals-components.js:105
+#: js/dist/general-page.js:5 js/dist/integrations-page.js:58
+#: js/dist/new-settings.js:5 js/dist/redirects.js:2 js/dist/support.js:5
 msgid "Generate SEO optimized metadata in seconds with AI"
 msgstr "Genereer in seconden SEO geoptimaliseerde metagegevens met AI"
 
 #: admin/class-premium-upsell-admin-block.php:158 js/dist/ai-consent.js:2
-#: js/dist/ai-content-planner.js:237 js/dist/ai-generator.js:2
-#: js/dist/block-editor.js:237 js/dist/bulk-editor-page.js:2
-#: js/dist/classic-editor.js:2 js/dist/editor-modules.js:195
-#: js/dist/externals-components.js:105 js/dist/general-page.js:5
-#: js/dist/integrations-page.js:58 js/dist/new-settings.js:5
-#: js/dist/redirects.js:2 js/dist/support.js:5
+#: js/dist/ai-generator.js:2 js/dist/block-editor.js:19
+#: js/dist/bulk-editor-page.js:2 js/dist/classic-editor.js:2
+#: js/dist/editor-modules.js:196 js/dist/externals-components.js:105
+#: js/dist/general-page.js:5 js/dist/integrations-page.js:58
+#: js/dist/new-settings.js:5 js/dist/redirects.js:2 js/dist/support.js:5
 msgid "Internal links and redirect management, easy"
 msgstr "Interne links en omleidingsbeheer, makkelijk"
 
 #: admin/class-premium-upsell-admin-block.php:157 js/dist/ai-consent.js:2
-#: js/dist/ai-content-planner.js:237 js/dist/ai-generator.js:2
-#: js/dist/block-editor.js:237 js/dist/bulk-editor-page.js:2
-#: js/dist/classic-editor.js:2 js/dist/editor-modules.js:195
-#: js/dist/externals-components.js:105 js/dist/general-page.js:5
-#: js/dist/integrations-page.js:58 js/dist/new-settings.js:5
-#: js/dist/redirects.js:2 js/dist/support.js:5
+#: js/dist/ai-generator.js:2 js/dist/block-editor.js:19
+#: js/dist/bulk-editor-page.js:2 js/dist/classic-editor.js:2
+#: js/dist/editor-modules.js:196 js/dist/externals-components.js:105
+#: js/dist/general-page.js:5 js/dist/integrations-page.js:58
+#: js/dist/new-settings.js:5 js/dist/redirects.js:2 js/dist/support.js:5
 msgid "Easy Local SEO. Show up in Google Maps results"
 msgstr "Makkelijke lokale SEO. Verschijn in Google Maps resultaten"
 
-#: admin/class-premium-upsell-admin-block.php:163
-#: js/dist/ai-content-planner.js:237 js/dist/block-editor.js:237
-#: js/dist/general-page.js:5 js/dist/new-settings.js:5 js/dist/support.js:5
+#: admin/class-premium-upsell-admin-block.php:163 js/dist/general-page.js:5
+#: js/dist/new-settings.js:5 js/dist/support.js:5
 msgid "Boost visibility for your products, from 10 or 10,000+"
 msgstr "Boost de zichtbaarheid van je producten, van 10 tot 10.000+"
 
 #: admin/class-premium-upsell-admin-block.php:156 js/dist/ai-consent.js:2
-#: js/dist/ai-content-planner.js:237 js/dist/ai-generator.js:2
-#: js/dist/block-editor.js:237 js/dist/bulk-editor-page.js:2
-#: js/dist/classic-editor.js:2 js/dist/editor-modules.js:195
-#: js/dist/externals-components.js:105 js/dist/general-page.js:5
-#: js/dist/integrations-page.js:58 js/dist/new-settings.js:5
-#: js/dist/redirects.js:2 js/dist/support.js:5
+#: js/dist/ai-generator.js:2 js/dist/block-editor.js:19
+#: js/dist/bulk-editor-page.js:2 js/dist/classic-editor.js:2
+#: js/dist/editor-modules.js:196 js/dist/externals-components.js:105
+#: js/dist/general-page.js:5 js/dist/integrations-page.js:58
+#: js/dist/new-settings.js:5 js/dist/redirects.js:2 js/dist/support.js:5
 msgid "Built to get found by search, AI, and real users"
 msgstr "Gebouwd om gevonden te worden door zoekmachines, AI en echte gebruikers"
 
 #: admin/class-premium-upsell-admin-block.php:159 js/dist/ai-consent.js:2
-#: js/dist/ai-content-planner.js:237 js/dist/ai-generator.js:2
-#: js/dist/block-editor.js:237 js/dist/bulk-editor-page.js:2
-#: js/dist/classic-editor.js:2 js/dist/editor-modules.js:195
-#: js/dist/externals-components.js:105 js/dist/general-page.js:5
-#: js/dist/integrations-page.js:58 js/dist/new-settings.js:5
-#: js/dist/redirects.js:2 js/dist/support.js:5
+#: js/dist/ai-generator.js:2 js/dist/block-editor.js:19
+#: js/dist/bulk-editor-page.js:2 js/dist/classic-editor.js:2
+#: js/dist/editor-modules.js:196 js/dist/externals-components.js:105
+#: js/dist/general-page.js:5 js/dist/integrations-page.js:58
+#: js/dist/new-settings.js:5 js/dist/redirects.js:2 js/dist/support.js:5
 msgid "Access to friendly help when you need it, day or night"
 msgstr "Toegang tot vriendelijke hulp wanneer je die nodig hebt, dag en nacht"
 
-#: src/presenters/admin/sidebar-presenter.php:122
-#: js/dist/ai-content-planner.js:75 js/dist/block-editor.js:75
-#: js/dist/general-page.js:5 js/dist/new-settings.js:5 js/dist/support.js:5
+#: src/presenters/admin/sidebar-presenter.php:122 js/dist/general-page.js:5
+#: js/dist/new-settings.js:5 js/dist/support.js:5
 msgid "30-day money back guarantee"
 msgstr "30 dagen geld-terug-garantie"
 
@@ -712,7 +1116,7 @@ msgid "Now includes:"
 msgstr "Nu inclusief:"
 
 #: src/llms-txt/application/file/file-failure-notification-presenter.php:46
-#: js/dist/new-settings.js:40
+#: js/dist/new-settings.js:44
 msgid "You have activated the Yoast llms.txt feature, but we couldn't generate an llms.txt file. It looks like there aren't sufficient permissions on the web server's filesystem."
 msgstr "Je hebt de Yoast llms.txt functie geactiveerd, maar we konden geen llms.txt bestand genereren. Het lijkt erop dat er onvoldoende rechten zijn op het bestandssysteem van de webserver."
 
@@ -780,9 +1184,8 @@ msgstr "%s activatie mislukt"
 msgid "%s is unable to create database tables"
 msgstr "%s kan geen databasetabellen aanmaken"
 
-#: src/presenters/admin/sidebar-presenter.php:107
-#: js/dist/ai-content-planner.js:75 js/dist/block-editor.js:75
-#: js/dist/general-page.js:5 js/dist/new-settings.js:5 js/dist/support.js:5
+#: src/presenters/admin/sidebar-presenter.php:107 js/dist/general-page.js:5
+#: js/dist/new-settings.js:5 js/dist/support.js:5
 msgid "Buy now"
 msgstr "Koop nu"
 
@@ -887,9 +1290,12 @@ msgstr "How to"
 msgid "X username (without @)"
 msgstr "X gebruikersnaam (zonder @)"
 
-#: src/abilities/user-interface/abilities/abstract-post-seo-data-ability.php:148
-#: src/abilities/user-interface/abilities/abstract-post-seo-data-ability.php:149
-#: src/abilities/user-interface/abilities/update-post-seo-data-ability.php:245
+#: src/abilities/user-interface/abilities/abstract-post-seo-data-ability.php:104
+#: src/abilities/user-interface/abilities/abstract-post-seo-data-ability.php:105
+#: src/abilities/user-interface/abilities/update-post-seo-data-ability.php:156
+#: src/abilities/user-interface/abilities/update-term-seo-data-ability.php:150
+#: src/abilities/user-interface/seo-data-output-schema.php:112
+#: src/abilities/user-interface/seo-data-output-schema.php:113
 #: js/dist/externals/socialMetadataForms.js:23
 msgid "X title"
 msgstr "X titel"
@@ -923,14 +1329,14 @@ msgstr "De %1$s interface is nu niet beschikbaar in de bèta WooCommerce product
 msgid "Compatibility issue: Yoast SEO is incompatible with the beta WooCommerce product editor."
 msgstr "Compatibiliteit probleem: Yoast SEO is niet compatibel met de bèta WooCommerce product editor."
 
-#: admin/class-premium-upsell-admin-block.php:89 js/dist/block-editor.js:696
-#: js/dist/classic-editor.js:596 js/dist/general-page.js:8
+#: admin/class-premium-upsell-admin-block.php:89 js/dist/block-editor.js:670
+#: js/dist/classic-editor.js:599 js/dist/general-page.js:8
 #: js/dist/new-settings.js:8
 msgid "BLACK FRIDAY"
 msgstr "BLACK FRIDAY"
 
-#: admin/class-premium-upsell-admin-block.php:90 js/dist/block-editor.js:696
-#: js/dist/classic-editor.js:596 js/dist/general-page.js:8
+#: admin/class-premium-upsell-admin-block.php:90 js/dist/block-editor.js:671
+#: js/dist/classic-editor.js:600 js/dist/general-page.js:8
 #: js/dist/new-settings.js:8
 msgid "30% OFF"
 msgstr "30% KORTING"
@@ -939,22 +1345,22 @@ msgstr "30% KORTING"
 msgid "Use the power of Yoast AI to automatically generate compelling titles and descriptions for your posts and pages."
 msgstr "Gebruik de kracht van Yoast AI om automatisch aansprekende titels en beschrijvingen te genereren voor je berichten en pagina's."
 
-#: admin/views/class-yoast-feature-toggles.php:202 js/dist/new-settings.js:28
-#: js/dist/new-settings.js:524
+#: admin/views/class-yoast-feature-toggles.php:202 js/dist/new-settings.js:29
+#: js/dist/new-settings.js:529
 msgid "AI title & description generator"
 msgstr "AI titel & beschrijving generator"
 
 #. translators: %s expands to a unit of time (e.g. 1 day).
 #. translators: %1$s and %2$s expand to units of time (e.g. 1 day).
 #: src/integrations/blocks/structured-data-blocks.php:172
-#: js/dist/how-to-block.js:5 js/dist/how-to-block.js:11
+#: js/dist/how-to-block.js:5 js/dist/how-to-block.js:13
 msgid "%1$s and %2$s"
 msgstr "%1$s en %2$s"
 
 #. translators: %s expands to a unit of time (e.g. 1 day).
 #. translators: %1$s, %2$s and %3$s expand to units of time (e.g. 1 day).
 #: src/integrations/blocks/structured-data-blocks.php:178
-#: js/dist/how-to-block.js:6 js/dist/how-to-block.js:12
+#: js/dist/how-to-block.js:6 js/dist/how-to-block.js:14
 msgid "%1$s, %2$s and %3$s"
 msgstr "%1$s, %2$s en %3$s"
 
@@ -993,7 +1399,7 @@ msgid "Support"
 msgstr "Ondersteuning"
 
 #: src/integrations/admin/crawl-settings-integration.php:163
-#: js/dist/new-settings.js:28 js/dist/new-settings.js:269
+#: js/dist/new-settings.js:29 js/dist/new-settings.js:273
 msgid "Prevent Google AdsBot from crawling"
 msgstr "Voorkom dat Google AdsBot crawlt"
 
@@ -1059,9 +1465,9 @@ msgid "It looks like you've enabled media pages. We recommend that you help us t
 msgstr "Het lijkt erop dat je mediapagina's hebt ingeschakeld. Wij raden je aan ons te helpen je site opnieuw te analyseren door de SEO gegevens optimalisatie uit te voeren."
 
 #: inc/class-wpseo-rank.php:156 inc/class-wpseo-rank.php:245
-#: js/dist/block-editor.js:697 js/dist/editor-modules.js:194
-#: js/dist/editor-modules.js:477 js/dist/externals-components.js:163
-#: js/dist/externals-components.js:463
+#: js/dist/block-editor.js:672 js/dist/editor-modules.js:195
+#: js/dist/editor-modules.js:481 js/dist/externals-components.js:166
+#: js/dist/externals-components.js:466
 #: js/dist/frontend-inspector-resources.js:1
 msgid "Potentially non-inclusive"
 msgstr "Potentieel niet inclusief"
@@ -1171,25 +1577,22 @@ msgstr "We moeten enkele van je SEO gegevens opnieuw analyseren vanwege een vera
 msgid "We need to re-analyze some of your SEO data because of a change in the visibility of your post types. Please help us do that by running the SEO data optimization."
 msgstr "We moeten enkele van je SEO gegevens opnieuw analyseren vanwege een verandering in de zichtbaarheid van je berichttypes. Help ons daarbij door de SEO gegevens optimalisatie uit te voeren."
 
-#: src/presenters/admin/sidebar-presenter.php:21
-#: js/dist/ai-content-planner.js:75 js/dist/block-editor.js:75
-#: js/dist/block-editor.js:620 js/dist/classic-editor.js:310
-#: js/dist/editor-modules.js:190 js/dist/externals-components.js:159
-#: js/dist/general-page.js:5 js/dist/new-settings.js:5 js/dist/support.js:5
+#: src/presenters/admin/sidebar-presenter.php:21 js/dist/block-editor.js:383
+#: js/dist/classic-editor.js:312 js/dist/editor-modules.js:190
+#: js/dist/externals-components.js:161 js/dist/general-page.js:5
+#: js/dist/new-settings.js:5 js/dist/support.js:5
 msgid "BLACK FRIDAY | 30% OFF"
 msgstr "BLACK FRIDAY | 30% KORTING"
 
-#: admin/views/class-yoast-feature-toggles.php:206
-#: js/dist/ai-content-planner.js:97 js/dist/ai-content-planner.js:275
-#: js/dist/ai-content-planner.js:296 js/dist/ai-generator.js:55
-#: js/dist/block-editor.js:97 js/dist/block-editor.js:244
-#: js/dist/block-editor.js:265 js/dist/bulk-editor-page.js:5
-#: js/dist/editor-modules.js:245 js/dist/externals-components.js:155
-#: js/dist/general-page.js:8 js/dist/general-page.js:21
+#: admin/views/class-yoast-feature-toggles.php:206 js/dist/ai-generator.js:56
+#: js/dist/block-editor.js:70 js/dist/block-editor.js:729
+#: js/dist/block-editor.js:758 js/dist/bulk-editor-page.js:7
+#: js/dist/editor-modules.js:248 js/dist/externals-components.js:156
+#: js/dist/general-page.js:10 js/dist/general-page.js:23
 #: js/dist/integrations-page.js:2 js/dist/integrations-page.js:52
-#: js/dist/integrations-page.js:58 js/dist/integrations-page.js:63
-#: js/dist/integrations-page.js:71 js/dist/introductions.js:10
-#: js/dist/new-settings.js:53 js/dist/plans.js:3 js/dist/plans.js:7
+#: js/dist/integrations-page.js:60 js/dist/integrations-page.js:65
+#: js/dist/integrations-page.js:73 js/dist/introductions.js:10
+#: js/dist/new-settings.js:57 js/dist/plans.js:3 js/dist/plans.js:7
 msgid "Learn more"
 msgstr "Meer informatie"
 
@@ -1215,7 +1618,7 @@ msgid "%1$s attempted to load the class %2$s but it could not be found."
 msgstr "%1$s probeerde de klasse %2$s te laden, maar die kon niet worden gevonden."
 
 #: src/integrations/admin/crawl-settings-integration.php:189
-#: js/dist/new-settings.js:269
+#: js/dist/new-settings.js:273
 msgid "Remove unused resources"
 msgstr "Verwijder ongebruikte bronnen"
 
@@ -1228,7 +1631,7 @@ msgid "Prevent search engines from crawling site search URLs"
 msgstr "Voorkom dat zoekmachines URL's van interne zoekopdrachten crawlen"
 
 #: admin/metabox/class-metabox-section-inclusive-language.php:30
-#: js/dist/externals-components.js:465
+#: js/dist/externals-components.js:468
 msgid "Inclusive language"
 msgstr "Inclusieve taal"
 
@@ -1248,8 +1651,8 @@ msgstr "Inclusieve taal analyse uitschakelen"
 msgid "Removes the inclusive language analysis section from the metabox and disables all inclusive language-related suggestions."
 msgstr "Verwijdert de inclusieve taalanalyse sectie uit de metabox en schakelt alle inclusieve taalgerelateerde suggesties uit."
 
-#: admin/views/class-yoast-feature-toggles.php:87 js/dist/new-settings.js:28
-#: js/dist/new-settings.js:524
+#: admin/views/class-yoast-feature-toggles.php:87 js/dist/new-settings.js:29
+#: js/dist/new-settings.js:529
 msgid "Inclusive language analysis"
 msgstr "Analyse van inclusieve taal"
 
@@ -1262,33 +1665,33 @@ msgid "Unlock with Premium!"
 msgstr "Ontgrendel met Premium!"
 
 #. translators: 1: Yoast SEO Premium
-#: src/integrations/admin/deactivated-premium-integration.php:99
+#: src/integrations/admin/deactivated-premium-integration.php:105
 msgid "Activate %1$s!"
 msgstr "Activeer %1$s!"
 
-#: admin/views/class-yoast-feature-toggles.php:191 js/dist/new-settings.js:28
-#: js/dist/new-settings.js:527
+#: admin/views/class-yoast-feature-toggles.php:191 js/dist/new-settings.js:29
+#: js/dist/new-settings.js:532
 msgid "IndexNow"
 msgstr "IndexNow"
 
 #: src/integrations/admin/crawl-settings-integration.php:153
-#: js/dist/new-settings.js:28 js/dist/new-settings.js:270
+#: js/dist/new-settings.js:29 js/dist/new-settings.js:274
 msgid "Filter search terms"
 msgstr "Zoektermen filteren"
 
 #: src/integrations/admin/crawl-settings-integration.php:154
-#: js/dist/new-settings.js:28 js/dist/new-settings.js:270
+#: js/dist/new-settings.js:29 js/dist/new-settings.js:274
 msgid "Filter searches with emojis and other special characters"
 msgstr "Filter zoekopdrachten met emojis en andere speciale tekens"
 
 #: src/integrations/admin/crawl-settings-integration.php:155
-#: js/dist/new-settings.js:28 js/dist/new-settings.js:270
+#: js/dist/new-settings.js:29 js/dist/new-settings.js:274
 msgid "Filter searches with common spam patterns"
 msgstr "Filter zoekopdrachten met veelvoorkomende spampatronen"
 
 #. translators: 1: Yoast SEO Premium 2: Link start tag to activate premium, 3:
 #. Link closing tag.
-#: src/integrations/admin/deactivated-premium-integration.php:86
+#: src/integrations/admin/deactivated-premium-integration.php:92
 msgid "You've installed %1$s but it's not activated yet. %2$sActivate %1$s now!%3$s"
 msgstr "Je hebt %1$s geïnstalleerd maar het is nog niet geactiveerd. %2$sActiveer %1$s nu!%3$s"
 
@@ -1308,7 +1711,7 @@ msgstr "Permalink opruim instellingen"
 msgid "Find out how IndexNow can help your site."
 msgstr "Ontdek hoe IndexNow je site kan helpen."
 
-#: admin/views/class-yoast-feature-toggles.php:194 js/dist/new-settings.js:527
+#: admin/views/class-yoast-feature-toggles.php:194 js/dist/new-settings.js:532
 msgid "Automatically ping search engines like Bing and Yandex whenever you publish, update or delete a post."
 msgstr "Automatisch zoekmachines zoals Bing en Yandex pingen wanneer je een bericht publiceert, update of verwijdert."
 
@@ -1341,7 +1744,7 @@ msgid "Powered by HTTP header"
 msgstr "Aangedreven door HTTP header"
 
 #: src/integrations/admin/crawl-settings-integration.php:143
-#: js/dist/new-settings.js:28 js/dist/new-settings.js:269
+#: js/dist/new-settings.js:29 js/dist/new-settings.js:273
 msgid "Pingback HTTP header"
 msgstr "Pingback HTTP header"
 
@@ -1399,7 +1802,7 @@ msgstr "RSD/WLW links"
 
 #. translators: 1: Link start tag to the first-time configuration, 2: Link
 #. closing tag.
-#: src/integrations/admin/first-time-configuration-notice-integration.php:119
+#: src/integrations/admin/first-time-configuration-notice-integration.php:129
 msgid "We noticed that you haven't fully configured Yoast SEO yet. Optimize your SEO settings even further by using our improved %1$s First-time configuration%2$s."
 msgstr "We hebben gemerkt dat je Yoast SEO nog niet volledig geconfigureerd hebt. Optimaliseer je SEO instellingen nog verder door onze verbeterde %1$s eerste configuratie%2$s te gebruiken."
 
@@ -1418,7 +1821,7 @@ msgid "Crawl settings"
 msgstr "Crawl instellingen"
 
 #: src/integrations/admin/first-time-configuration-integration.php:128
-#: js/dist/general-page.js:59 js/dist/general-page.js:62
+#: js/dist/general-page.js:62 js/dist/general-page.js:66
 msgid "First-time configuration"
 msgstr "Eerste configuratie"
 
@@ -1525,7 +1928,7 @@ msgstr "Blogbericht"
 #. translators: 1: Yoast WooCommerce SEO
 #. translators: %s: Yoast WooCommerce SEO
 #: src/integrations/admin/workouts-integration.php:315
-#: js/dist/integrations-page.js:23 js/dist/new-settings.js:50
+#: js/dist/integrations-page.js:23 js/dist/new-settings.js:54
 msgid "Activate %s"
 msgstr "%s activeren"
 
@@ -1581,7 +1984,7 @@ msgstr "Verleng je abonnement op %s"
 
 #. translators: 1: Link start tag to the first-time configuration, 2: Yoast
 #. SEO, 3: Link closing tag.
-#: src/integrations/admin/first-time-configuration-notice-integration.php:110
+#: src/integrations/admin/first-time-configuration-notice-integration.php:120
 msgid "Get started quickly with the %1$s%2$s First-time configuration%3$s and configure Yoast SEO with the optimal SEO settings for your site!"
 msgstr "Ga snel aan de slag met de %1$s%2$s eerste configuratie%3$s en configureer Yoast SEO met de optimale SEO instellingen voor je site!"
 
@@ -1691,8 +2094,8 @@ msgstr "Lees meer over hoe je interne links gebruikt om je sitestructuur te verb
 msgid "Get relevant internal linking suggestions — while you’re writing! The link suggestions metabox shows a list of posts on your blog with similar content that might be interesting to link to. "
 msgstr "Ontvang relevante interne link suggesties — terwijl je aan het schrijven bent! De metabox met link suggesties toont een lijst met berichten op je blog met vergelijkbare inhoud die interessant kan zijn om naar te linken "
 
-#: admin/views/class-yoast-feature-toggles.php:121 js/dist/new-settings.js:28
-#: js/dist/new-settings.js:524
+#: admin/views/class-yoast-feature-toggles.php:121 js/dist/new-settings.js:29
+#: js/dist/new-settings.js:529
 msgid "Link suggestions"
 msgstr "Link suggesties"
 
@@ -1704,9 +2107,9 @@ msgstr "Ontdek hoe inzichten je kunnen helpen om je inhoud te verbeteren."
 msgid "Find relevant data about your content right in the Insights section in the Yoast SEO metabox. You’ll see what words you use most often and if they’re a match with your keywords! "
 msgstr "Vind relevante gegevens over je inhoud rechtstreeks in het inzichten gedeelte in de Yoast SEO metabox. Je ziet welk woord je het meest gebruikt en of dit overeen komt met je keywords! "
 
-#: admin/views/class-yoast-feature-toggles.php:112 js/dist/block-editor.js:620
-#: js/dist/block-editor.js:713 js/dist/classic-editor.js:310
-#: js/dist/new-settings.js:28 js/dist/new-settings.js:524
+#: admin/views/class-yoast-feature-toggles.php:112 js/dist/block-editor.js:383
+#: js/dist/block-editor.js:688 js/dist/classic-editor.js:312
+#: js/dist/new-settings.js:29 js/dist/new-settings.js:529
 msgid "Insights"
 msgstr "Inzichten"
 
@@ -1779,9 +2182,9 @@ msgstr "Auto-updates zijn ingeschakeld op basis van deze instelling voor %1$s."
 
 #: src/presenters/admin/badge-presenter.php:80
 #: src/presenters/admin/badge-presenter.php:87
-#: js/dist/externals-components.js:465 js/dist/externals/componentsNew.js:563
-#: js/dist/integrations-page.js:2 js/dist/integrations-page.js:63
-#: js/dist/integrations-page.js:71 js/dist/new-settings.js:590
+#: js/dist/externals-components.js:468 js/dist/externals/componentsNew.js:565
+#: js/dist/integrations-page.js:2 js/dist/integrations-page.js:65
+#: js/dist/integrations-page.js:73 js/dist/new-settings.js:596
 msgid "New"
 msgstr "Nieuw"
 
@@ -1798,7 +2201,7 @@ msgstr "Het bericht kon niet gevonden worden."
 msgid "The term could not be found."
 msgstr "De term kon niet gevonden worden."
 
-#: admin/class-yoast-form.php:1009 js/dist/general-page.js:55
+#: admin/class-yoast-form.php:1009 js/dist/general-page.js:58
 msgid "This feature has been disabled since subsites never send tracking data."
 msgstr "Deze functie is uitgeschakeld omdat subsites nooit volg gegevens verzenden."
 
@@ -1816,7 +2219,7 @@ msgstr "Vanwege een wijziging in de instellingen van de categorie URL, moeten so
 msgid "Find out how a rich snippet can improve visibility and click-through-rate."
 msgstr "Ontdek hoe een rich snippet de zichtbaarheid en klikfrequentie kan verbeteren."
 
-#: admin/views/class-yoast-feature-toggles.php:185 js/dist/new-settings.js:527
+#: admin/views/class-yoast-feature-toggles.php:185 js/dist/new-settings.js:532
 msgid "This adds an author byline and reading time estimate to the article’s snippet when shared on Slack."
 msgstr "Dit voegt de auteursnaam en een schatting van de leestijd toe aan de samenvatting van het artikel wanneer het wordt gedeeld op Slack."
 
@@ -1884,7 +2287,7 @@ msgid "You can speed up your site and get insight into your internal linking str
 msgstr "Je kan je site versnellen en inzicht krijgen in je interne linkstructuur door ons een paar optimalisaties te laten uitvoeren in de manier waarop SEO-data worden opgeslagen. Als je veel content hebt kan het even duren, maar vertrouw ons, het is het wachten waard."
 
 #: src/presenters/admin/indexing-notification-presenter.php:59
-#: js/dist/general-page.js:45 js/dist/indexation.js:1
+#: js/dist/general-page.js:48 js/dist/indexation.js:1
 msgid "Start SEO data optimization"
 msgstr "SEO-data optimaliseren"
 
@@ -1989,8 +2392,8 @@ msgstr "FAQ pagina"
 msgid "About Page"
 msgstr "Over pagina"
 
-#: src/config/schema-types.php:64 js/dist/block-editor.js:691
-#: js/dist/classic-editor.js:591
+#: src/config/schema-types.php:64 js/dist/block-editor.js:665
+#: js/dist/classic-editor.js:594
 msgid "Item Page"
 msgstr "Itempagina"
 
@@ -2024,8 +2427,8 @@ msgid "Allow us to track some data about your site to improve our plugin."
 msgstr "Sta ons toe wat gegevens over je site bij te houden om onze plugin te verbeteren."
 
 #: admin/views/class-yoast-feature-toggles.php:161
-#: admin/views/class-yoast-feature-toggles.php:162 js/dist/new-settings.js:28
-#: js/dist/new-settings.js:523
+#: admin/views/class-yoast-feature-toggles.php:162 js/dist/new-settings.js:29
+#: js/dist/new-settings.js:528
 msgid "Usage tracking"
 msgstr "Gebruik volgen"
 
@@ -2235,29 +2638,25 @@ msgstr "%s instellingen om te importeren:"
 
 #. translators: %1$s expands to Yoast SEO academy
 #. translators: %1$s expands to "Yoast SEO academy".
-#: src/presenters/admin/sidebar-presenter.php:154
-#: js/dist/ai-content-planner.js:135 js/dist/block-editor.js:135
-#: js/dist/general-page.js:3 js/dist/new-settings.js:3 js/dist/support.js:3
+#: src/presenters/admin/sidebar-presenter.php:154 js/dist/general-page.js:3
+#: js/dist/new-settings.js:3 js/dist/support.js:3
 msgid "Check out %1$s"
 msgstr "Bekijk %1$s"
 
-#: src/presenters/admin/sidebar-presenter.php:137
-#: js/dist/ai-content-planner.js:134 js/dist/block-editor.js:134
-#: js/dist/general-page.js:2 js/dist/new-settings.js:2 js/dist/support.js:2
+#: src/presenters/admin/sidebar-presenter.php:137 js/dist/general-page.js:2
+#: js/dist/new-settings.js:2 js/dist/support.js:2
 msgid "Learn SEO"
 msgstr "Leer SEO"
 
-#: src/presenters/admin/sidebar-presenter.php:147
-#: js/dist/ai-content-planner.js:134 js/dist/block-editor.js:134
-#: js/dist/general-page.js:2 js/dist/new-settings.js:2 js/dist/support.js:2
+#: src/presenters/admin/sidebar-presenter.php:147 js/dist/general-page.js:2
+#: js/dist/new-settings.js:2 js/dist/support.js:2
 msgid "We have both free and premium online courses to learn everything you need to know about SEO."
 msgstr "We hebben zowel gratis als betaalde online cursussen om je alles te leren over SEO."
 
 #. translators: %1$s expands to Yoast SEO academy, which is a clickable link.
 #. translators: %1$s expands to "Yoast SEO" academy, which is a clickable link.
-#: src/presenters/admin/sidebar-presenter.php:145
-#: js/dist/ai-content-planner.js:134 js/dist/block-editor.js:134
-#: js/dist/general-page.js:2 js/dist/new-settings.js:2 js/dist/support.js:2
+#: src/presenters/admin/sidebar-presenter.php:145 js/dist/general-page.js:2
+#: js/dist/new-settings.js:2 js/dist/support.js:2
 msgid "Want to learn SEO from Team Yoast? Check out our %1$s!"
 msgstr "Wil je SEO leren van team Yoast? Bekijk onze %1$s!"
 
@@ -2266,10 +2665,10 @@ msgstr "Wil je SEO leren van team Yoast? Bekijk onze %1$s!"
 msgid "Import settings from another %1$s installation by pasting them here and clicking \"%2$s\"."
 msgstr "Importeer instellingen van een andere %1$s installatie door ze hier te plakken en te klikken op %2$s\"."
 
-#: admin/metabox/class-metabox.php:383 js/dist/block-editor.js:738
-#: js/dist/new-settings.js:21 js/dist/new-settings.js:31
-#: js/dist/new-settings.js:35 js/dist/new-settings.js:40
-#: js/dist/new-settings.js:92 js/dist/new-settings.js:410
+#: admin/metabox/class-metabox.php:415 js/dist/block-editor.js:713
+#: js/dist/new-settings.js:22 js/dist/new-settings.js:32
+#: js/dist/new-settings.js:36 js/dist/new-settings.js:44
+#: js/dist/new-settings.js:96 js/dist/new-settings.js:415
 msgid "Schema"
 msgstr "Schema"
 
@@ -2347,7 +2746,7 @@ msgstr "Google heeft haar Crawl Errors API stopgezet. Het is daarom niet meer mo
 
 #: src/integrations/admin/first-time-configuration-integration.php:480
 #: src/integrations/admin/first-time-configuration-integration.php:493
-#: js/dist/new-settings.js:540
+#: js/dist/new-settings.js:545
 msgid "Organization"
 msgstr "Organisatie"
 
@@ -2411,8 +2810,8 @@ msgstr "Interne links ontvangen"
 msgid "Outgoing internal links"
 msgstr "Uitgaande interne links"
 
-#: admin/class-meta-columns.php:132 js/dist/block-editor.js:399
-#: js/dist/classic-editor.js:89 js/dist/wincher-dashboard-widget.js:130
+#: admin/class-meta-columns.php:132 js/dist/block-editor.js:160
+#: js/dist/classic-editor.js:89 js/dist/wincher-dashboard-widget.js:131
 msgid "Keyphrase"
 msgstr "Keyphrase"
 
@@ -2520,7 +2919,7 @@ msgstr "Deze tab laat je selectief bepaalde %s functionaliteit uitzetten voor al
 msgid "%s is a required feature toggle argument."
 msgstr "%s is een vereiste functie-schakel mogelijkheid."
 
-#: admin/class-yoast-form.php:1005 js/dist/general-page.js:55
+#: admin/class-yoast-form.php:1005 js/dist/general-page.js:58
 msgid "This feature has been disabled by the network admin."
 msgstr "Deze optie is uitgeschakeld door de netwerk admin."
 
@@ -2533,8 +2932,8 @@ msgstr "Focus keyphrase niet ingesteld."
 #. translators: %s expands to Yoast WooCommerce SEO.
 #. translators: WooCommerce SEO
 #: admin/class-premium-popup.php:81
-#: admin/watchers/class-slug-change-watcher.php:228 js/dist/block-editor.js:697
-#: js/dist/classic-editor.js:597 js/dist/externals-components.js:438
+#: admin/watchers/class-slug-change-watcher.php:228 js/dist/block-editor.js:672
+#: js/dist/classic-editor.js:601 js/dist/externals-components.js:441
 msgid "Get %s"
 msgstr "Koop %s"
 
@@ -2557,7 +2956,7 @@ msgstr "Zowel %1$s als %2$s beheren de SEO van je site. Het tegelijkertijd draai
 #. translators: %d expands to the number of minute/minutes.
 #. translators: %d expands to the number of minutes.
 #: src/integrations/blocks/structured-data-blocks.php:146
-#: js/dist/how-to-block.js:4 js/dist/how-to-block.js:10
+#: js/dist/how-to-block.js:4 js/dist/how-to-block.js:12
 msgid "%d minute"
 msgid_plural "%d minutes"
 msgstr[0] "%d minuut"
@@ -2566,7 +2965,7 @@ msgstr[1] "%d minuten"
 #. translators: %d expands to the number of hour/hours.
 #. translators: %d expands to the number of hours.
 #: src/integrations/blocks/structured-data-blocks.php:139
-#: js/dist/how-to-block.js:3 js/dist/how-to-block.js:9
+#: js/dist/how-to-block.js:3 js/dist/how-to-block.js:11
 msgid "%d hour"
 msgid_plural "%d hours"
 msgstr[0] "%d uur"
@@ -2575,9 +2974,9 @@ msgstr[1] "%d uren"
 #. translators: %d expands to the number of day/days.
 #. translators: %d expands to the number of days.
 #: src/integrations/blocks/structured-data-blocks.php:132
-#: js/dist/block-editor.js:378 js/dist/classic-editor.js:68
-#: js/dist/how-to-block.js:2 js/dist/how-to-block.js:8
-#: js/dist/wincher-dashboard-widget.js:72
+#: js/dist/block-editor.js:139 js/dist/classic-editor.js:68
+#: js/dist/how-to-block.js:2 js/dist/how-to-block.js:10
+#: js/dist/wincher-dashboard-widget.js:73
 msgid "%d day"
 msgid_plural "%d days"
 msgstr[0] "%d dag"
@@ -2594,7 +2993,7 @@ msgid "Create a How-to guide in an SEO-friendly way. You can only use one How-to
 msgstr "Maak een How-to gids op een SEO vriendelijke manier. Je kan slechts één How-to blok per bericht gebruiken."
 
 #: src/integrations/blocks/structured-data-blocks.php:197
-#: js/dist/how-to-block.js:1 js/dist/how-to-block.js:12
+#: js/dist/how-to-block.js:1 js/dist/how-to-block.js:14
 msgid "Time needed:"
 msgstr "Benodigde tijd:"
 
@@ -2687,7 +3086,7 @@ msgid "Post type (singular)"
 msgstr "Berichttype (enkelvoud)"
 
 #: inc/class-wpseo-replace-vars.php:1487 js/dist/externals-redux.js:1
-#: js/dist/new-settings.js:31
+#: js/dist/new-settings.js:32
 msgid "Separator"
 msgstr "Scheidingsteken"
 
@@ -2772,7 +3171,7 @@ msgid "Parent title"
 msgstr "Bovenliggende titel"
 
 #: inc/class-wpseo-replace-vars.php:1475 js/dist/externals-redux.js:1
-#: js/dist/new-settings.js:28 js/dist/new-settings.js:520
+#: js/dist/new-settings.js:29 js/dist/new-settings.js:525
 msgid "Tagline"
 msgstr "Slogan"
 
@@ -2908,12 +3307,12 @@ msgstr "Stap 3: Controleer je gegevens"
 
 #: admin/class-yoast-form.php:902 admin/class-yoast-form.php:942
 #: admin/views/class-yoast-feature-toggles.php:156
-#: js/dist/externals/componentsNew.js:532
+#: js/dist/externals/componentsNew.js:534
 msgid "Off"
 msgstr "Uit"
 
 #: admin/class-yoast-form.php:901 admin/class-yoast-form.php:941
-#: js/dist/externals/componentsNew.js:532
+#: js/dist/externals/componentsNew.js:534
 msgid "On"
 msgstr "Aan"
 
@@ -2961,10 +3360,11 @@ msgid "%s integration"
 msgstr "%s integratie"
 
 #: admin/views/class-yoast-feature-toggles.php:71
-#: src/abilities/user-interface/abilities/abstract-post-seo-data-ability.php:160
+#: src/abilities/user-interface/abilities/abstract-post-seo-data-ability.php:126
+#: src/abilities/user-interface/seo-data-output-schema.php:116
 #: src/task-list/application/tasks/child-tasks/improve-content-seo-child.php:64
-#: js/dist/externals-components.js:445 js/dist/new-settings.js:28
-#: js/dist/new-settings.js:524
+#: js/dist/externals-components.js:448 js/dist/new-settings.js:29
+#: js/dist/new-settings.js:529
 msgid "SEO analysis"
 msgstr "SEO-analyse"
 
@@ -2984,7 +3384,7 @@ msgstr "Ontdek waarom leesbaarheid belangrijk is voor SEO."
 msgid "Find out how the text link counter can enhance your SEO."
 msgstr "Leer hoe de tekstlinkteller je SEO kan verbeteren."
 
-#: admin/views/class-yoast-feature-toggles.php:81 js/dist/new-settings.js:524
+#: admin/views/class-yoast-feature-toggles.php:81 js/dist/new-settings.js:529
 msgid "The readability analysis offers suggestions to improve the structure and style of your text."
 msgstr "De leesbaarheidsanalyse geeft suggesties om de structuur en stijl van je tekst te verbeteren."
 
@@ -3074,41 +3474,40 @@ msgstr "Oude configuratiewizard"
 #: src/integrations/admin/workouts-integration.php:245
 #: src/presenters/admin/help-link-presenter.php:76
 #: src/presenters/admin/sidebar-presenter.php:159 js/dist/academy.js:12
-#: js/dist/ai-consent.js:2 js/dist/ai-content-planner.js:85
-#: js/dist/ai-content-planner.js:97 js/dist/ai-content-planner.js:136
-#: js/dist/ai-content-planner.js:275 js/dist/ai-content-planner.js:280
-#: js/dist/ai-content-planner.js:292 js/dist/ai-generator.js:2
-#: js/dist/ai-generator.js:55 js/dist/ai-generator.js:67
-#: js/dist/ai-generator.js:282 js/dist/block-editor.js:85
-#: js/dist/block-editor.js:97 js/dist/block-editor.js:136
-#: js/dist/block-editor.js:244 js/dist/block-editor.js:249
-#: js/dist/block-editor.js:261 js/dist/block-editor.js:698
-#: js/dist/block-editor.js:699 js/dist/bulk-editor-page.js:2
-#: js/dist/bulk-editor-page.js:5 js/dist/bulk-editor-page.js:6
-#: js/dist/bulk-editor-page.js:15 js/dist/bulk-editor-page.js:22
-#: js/dist/bulk-editor-page.js:23 js/dist/classic-editor.js:2
-#: js/dist/editor-modules.js:195 js/dist/editor-modules.js:245
-#: js/dist/editor-modules.js:260 js/dist/editor-modules.js:475
-#: js/dist/externals-components.js:100 js/dist/externals-components.js:104
-#: js/dist/externals-components.js:105 js/dist/externals-components.js:155
-#: js/dist/externals-components.js:203 js/dist/externals-components.js:418
-#: js/dist/externals/componentsNew.js:675 js/dist/externals/helpers.js:11
-#: js/dist/externals/relatedKeyphraseSuggestions.js:3
-#: js/dist/externals/relatedKeyphraseSuggestions.js:7 js/dist/general-page.js:4
-#: js/dist/general-page.js:5 js/dist/general-page.js:8
-#: js/dist/general-page.js:22 js/dist/general-page.js:59
-#: js/dist/installation-success.js:5 js/dist/integrations-page.js:2
-#: js/dist/integrations-page.js:3 js/dist/integrations-page.js:5
-#: js/dist/integrations-page.js:25 js/dist/integrations-page.js:53
-#: js/dist/integrations-page.js:58 js/dist/integrations-page.js:63
-#: js/dist/integrations-page.js:64 js/dist/integrations-page.js:65
-#: js/dist/integrations-page.js:71 js/dist/integrations-page.js:72
-#: js/dist/integrations-page.js:73 js/dist/introductions.js:5
-#: js/dist/introductions.js:10 js/dist/introductions.js:11
-#: js/dist/new-settings.js:4 js/dist/new-settings.js:5
-#: js/dist/new-settings.js:8 js/dist/plans.js:2 js/dist/redirects.js:2
-#: js/dist/redirects.js:7 js/dist/support.js:4 js/dist/support.js:5
-#: js/dist/support.js:7
+#: js/dist/ai-consent.js:2 js/dist/ai-generator.js:2 js/dist/ai-generator.js:56
+#: js/dist/ai-generator.js:57 js/dist/ai-generator.js:69
+#: js/dist/ai-generator.js:284 js/dist/block-editor.js:19
+#: js/dist/block-editor.js:70 js/dist/block-editor.js:71
+#: js/dist/block-editor.js:673 js/dist/block-editor.js:674
+#: js/dist/block-editor.js:729 js/dist/block-editor.js:736
+#: js/dist/block-editor.js:748 js/dist/bulk-editor-page.js:2
+#: js/dist/bulk-editor-page.js:7 js/dist/bulk-editor-page.js:9
+#: js/dist/bulk-editor-page.js:20 js/dist/bulk-editor-page.js:29
+#: js/dist/bulk-editor-page.js:31 js/dist/classic-editor.js:2
+#: js/dist/editor-modules.js:196 js/dist/editor-modules.js:248
+#: js/dist/editor-modules.js:249 js/dist/editor-modules.js:264
+#: js/dist/editor-modules.js:479 js/dist/externals-components.js:100
+#: js/dist/externals-components.js:104 js/dist/externals-components.js:105
+#: js/dist/externals-components.js:156 js/dist/externals-components.js:157
+#: js/dist/externals-components.js:206 js/dist/externals-components.js:421
+#: js/dist/externals/componentsNew.js:678 js/dist/externals/helpers.js:11
+#: js/dist/externals/relatedKeyphraseSuggestions.js:5
+#: js/dist/externals/relatedKeyphraseSuggestions.js:10
+#: js/dist/externals/relatedKeyphraseSuggestions.js:11
+#: js/dist/general-page.js:4 js/dist/general-page.js:5
+#: js/dist/general-page.js:8 js/dist/general-page.js:24
+#: js/dist/general-page.js:62 js/dist/installation-success.js:5
+#: js/dist/integrations-page.js:2 js/dist/integrations-page.js:3
+#: js/dist/integrations-page.js:5 js/dist/integrations-page.js:25
+#: js/dist/integrations-page.js:53 js/dist/integrations-page.js:58
+#: js/dist/integrations-page.js:65 js/dist/integrations-page.js:66
+#: js/dist/integrations-page.js:67 js/dist/integrations-page.js:73
+#: js/dist/integrations-page.js:74 js/dist/integrations-page.js:75
+#: js/dist/introductions.js:5 js/dist/introductions.js:10
+#: js/dist/introductions.js:11 js/dist/new-settings.js:4
+#: js/dist/new-settings.js:5 js/dist/new-settings.js:8 js/dist/plans.js:2
+#: js/dist/redirects.js:2 js/dist/redirects.js:7 js/dist/support.js:4
+#: js/dist/support.js:5 js/dist/support.js:7
 msgid "(Opens in a new browser tab)"
 msgstr "(Opent in een nieuwe browsertab)"
 
@@ -3161,8 +3560,8 @@ msgstr "Leesbaarheid: %s"
 msgid "Request method %1$s is not valid."
 msgstr "Request method %1$s is niet geldig."
 
-#: admin/views/class-yoast-feature-toggles.php:104 js/dist/new-settings.js:28
-#: js/dist/new-settings.js:524
+#: admin/views/class-yoast-feature-toggles.php:104 js/dist/new-settings.js:29
+#: js/dist/new-settings.js:529
 msgid "Text link counter"
 msgstr "Tekstlinkteller"
 
@@ -3179,20 +3578,19 @@ msgstr "%s kolommen"
 
 #: admin/filters/class-cornerstone-filter.php:87
 #: admin/views/class-yoast-feature-toggles.php:96
-#: js/dist/externals-components.js:99 js/dist/new-settings.js:28
-#: js/dist/new-settings.js:524
+#: js/dist/externals-components.js:99 js/dist/new-settings.js:29
+#: js/dist/new-settings.js:529
 msgid "Cornerstone content"
 msgstr "Cornerstone content"
 
-#: src/presenters/admin/sidebar-presenter.php:127
-#: js/dist/ai-content-planner.js:75 js/dist/block-editor.js:75
-#: js/dist/general-page.js:5 js/dist/new-settings.js:5 js/dist/support.js:5
+#: src/presenters/admin/sidebar-presenter.php:127 js/dist/general-page.js:5
+#: js/dist/new-settings.js:5 js/dist/support.js:5
 msgid "24/7 support"
 msgstr "24/7-ondersteuning"
 
 #: admin/class-yoast-form.php:149 admin/class-yoast-form.php:154
-#: js/dist/bulk-editor-page.js:23 js/dist/general-page.js:45
-#: js/dist/new-settings.js:9
+#: js/dist/bulk-editor-page.js:31 js/dist/general-page.js:48
+#: js/dist/new-settings.js:10
 msgid "Save changes"
 msgstr "Wijzigingen opslaan"
 
@@ -3211,11 +3609,11 @@ msgstr "De plugin %2$s past de uitvoer van gegevens op je site aan waardoor een 
 msgid "Scroll to see the table content."
 msgstr "Scroll om de inhoud van de tabel te zien."
 
-#: admin/class-bulk-editor-list-table.php:926 js/dist/bulk-editor-page.js:20
+#: admin/class-bulk-editor-list-table.php:926 js/dist/bulk-editor-page.js:25
 msgid "Save"
 msgstr "Opslaan"
 
-#: admin/views/partial-notifications-warnings.php:22 js/dist/general-page.js:29
+#: admin/views/partial-notifications-warnings.php:22 js/dist/general-page.js:32
 msgid "No new notifications."
 msgstr "Geen nieuwe meldingen."
 
@@ -3228,7 +3626,7 @@ msgstr "Alles opslaan"
 msgid "%1$s, Author at %2$s"
 msgstr "%1$s, auteur op %2$s"
 
-#: inc/class-wpseo-replace-vars.php:1518 js/dist/general-page.js:46
+#: inc/class-wpseo-replace-vars.php:1518 js/dist/general-page.js:49
 msgid "Name"
 msgstr "Naam"
 
@@ -3277,23 +3675,28 @@ msgstr "Wist je dat er ook een %1$sPremium plugin%2$s is? Deze biedt geavanceerd
 msgid "The %1$s admin bar menu contains useful links to third-party tools for analyzing pages and makes it easy to see if you have new notifications."
 msgstr "Het %1$s-toolbarmenu bevat handige links naar gereedschappen van derden, waarmee je je pagina's kan analyseren. Ook kan je er eenvoudig zien of je nieuwe meldingen hebt."
 
-#: admin/views/class-yoast-feature-toggles.php:143 js/dist/new-settings.js:28
-#: js/dist/new-settings.js:527 js/dist/new-settings.js:530
+#: admin/views/class-yoast-feature-toggles.php:143 js/dist/new-settings.js:29
+#: js/dist/new-settings.js:532 js/dist/new-settings.js:535
 msgid "Admin bar menu"
 msgstr "Toolbar-menu"
 
-#: src/abilities/user-interface/abilities/abstract-post-seo-data-ability.php:122
-#: src/abilities/user-interface/abilities/abstract-post-seo-data-ability.php:123
-#: src/abilities/user-interface/abilities/update-post-seo-data-ability.php:213
-#: js/dist/bulk-editor-page.js:24
+#: src/abilities/user-interface/abilities/abstract-post-seo-data-ability.php:74
+#: src/abilities/user-interface/abilities/abstract-post-seo-data-ability.php:75
+#: src/abilities/user-interface/abilities/update-post-seo-data-ability.php:124
+#: src/abilities/user-interface/abilities/update-term-seo-data-ability.php:134
+#: src/abilities/user-interface/seo-data-output-schema.php:76
+#: src/abilities/user-interface/seo-data-output-schema.php:77
+#: src/abilities/user-interface/seo-data-output-schema.php:102
+#: src/abilities/user-interface/seo-data-output-schema.php:103
+#: js/dist/bulk-editor-page.js:32
 #: js/dist/externals/replacementVariableEditor.js:71
-#: js/dist/externals/searchMetadataPreviews.js:102 js/dist/new-settings.js:18
-#: js/dist/new-settings.js:24 js/dist/new-settings.js:28
-#: js/dist/new-settings.js:31 js/dist/new-settings.js:35
-#: js/dist/new-settings.js:88 js/dist/new-settings.js:108
-#: js/dist/new-settings.js:157 js/dist/new-settings.js:204
-#: js/dist/new-settings.js:310 js/dist/new-settings.js:337
-#: js/dist/new-settings.js:352 js/dist/new-settings.js:410
+#: js/dist/externals/searchMetadataPreviews.js:102 js/dist/new-settings.js:19
+#: js/dist/new-settings.js:25 js/dist/new-settings.js:29
+#: js/dist/new-settings.js:32 js/dist/new-settings.js:36
+#: js/dist/new-settings.js:92 js/dist/new-settings.js:112
+#: js/dist/new-settings.js:161 js/dist/new-settings.js:208
+#: js/dist/new-settings.js:314 js/dist/new-settings.js:341
+#: js/dist/new-settings.js:356 js/dist/new-settings.js:415
 msgid "SEO title"
 msgstr "SEO-titel"
 
@@ -3367,7 +3770,7 @@ msgid "Get Premium"
 msgstr "Verkrijg Premium"
 
 #: admin/views/partial-notifications-warnings.php:20
-#: inc/class-wpseo-admin-bar-menu.php:396 js/dist/general-page.js:29
+#: inc/class-wpseo-admin-bar-menu.php:396 js/dist/general-page.js:32
 msgid "Notifications"
 msgstr "Meldingen"
 
@@ -3385,7 +3788,7 @@ msgstr "Primair maken"
 
 #. translators: Hidden accessibility text; %s: number of notifications.
 #: admin/menu/class-admin-menu.php:118 inc/class-wpseo-admin-bar-menu.php:937
-#: js/dist/general-page.js:63
+#: js/dist/general-page.js:67
 msgid "%s notification"
 msgid_plural "%s notifications"
 msgstr[0] "%s melding"
@@ -3397,22 +3800,23 @@ msgstr[1] "%s meldingen"
 msgid "Readability"
 msgstr "Leesbaarheid"
 
+#. translators: Hidden accessibility text.
 #: admin/statistics/class-statistics-service.php:217
 #: inc/class-wpseo-rank.php:140 inc/class-wpseo-rank.php:176
 #: inc/class-wpseo-rank.php:208 inc/class-wpseo-rank.php:240
 #: src/task-list/application/tasks/child-tasks/improve-content-readability-child.php:52
 #: src/task-list/application/tasks/child-tasks/improve-content-seo-child.php:52
-#: js/dist/block-editor.js:697 js/dist/bulk-editor-page.js:8
-#: js/dist/editor-modules.js:194 js/dist/editor-modules.js:477
-#: js/dist/externals-components.js:163 js/dist/externals/analysis.js:410
-#: js/dist/externals/dashboardFrontend.js:4
+#: js/dist/block-editor.js:672 js/dist/bulk-editor-page.js:12
+#: js/dist/editor-modules.js:195 js/dist/editor-modules.js:481
+#: js/dist/externals-components.js:166 js/dist/externals/analysis.js:483
+#: js/dist/externals/analysis.js:484 js/dist/externals/dashboardFrontend.js:4
 #: js/dist/frontend-inspector-resources.js:1
 msgid "Needs improvement"
 msgstr "Heeft verbetering nodig"
 
 #: admin/views/class-yoast-feature-toggles.php:79
-#: js/dist/externals-components.js:437 js/dist/new-settings.js:28
-#: js/dist/new-settings.js:524
+#: js/dist/externals-components.js:440 js/dist/new-settings.js:29
+#: js/dist/new-settings.js:529
 msgid "Readability analysis"
 msgstr "Leesbaarheidsanalyse"
 
@@ -3425,20 +3829,20 @@ msgid "Removes the readability analysis section from the metabox and disables al
 msgstr "Verwijdert de leesbaarheidsanalyse-sectie uit de metabox en schakelt alle suggesties met betrekking tot leesbaarheid uit."
 
 #: admin/views/partial-notifications-errors.php:20
-#: js/dist/editor-modules.js:194 js/dist/externals-components.js:163
-#: js/dist/externals/analysisReport.js:38 js/dist/general-page.js:29
+#: js/dist/editor-modules.js:195 js/dist/externals-components.js:166
+#: js/dist/externals/analysisReport.js:38 js/dist/general-page.js:32
 msgid "Problems"
 msgstr "Problemen"
 
 #: inc/class-wpseo-rank.php:138
 #: src/abilities/application/score-retriever.php:140
-#: js/dist/block-editor.js:697 js/dist/editor-modules.js:194
-#: js/dist/editor-modules.js:477 js/dist/externals-components.js:163
+#: js/dist/block-editor.js:672 js/dist/editor-modules.js:195
+#: js/dist/editor-modules.js:481 js/dist/externals-components.js:166
 #: js/dist/frontend-inspector-resources.js:1
 msgid "Not available"
 msgstr "Niet beschikbaar"
 
-#: admin/menu/class-admin-menu.php:56 js/dist/general-page.js:62
+#: admin/menu/class-admin-menu.php:56 js/dist/general-page.js:66
 msgid "Dashboard"
 msgstr "Dashboard"
 
@@ -3453,11 +3857,11 @@ msgstr "Op SEO-score filteren"
 msgid "You can fix this on the %1$sPermalink settings page%2$s."
 msgstr "Je kan dit verhelpen op de %1$sPermalink-instellingenpagina%2$s."
 
-#: admin/views/partial-notifications-errors.php:22 js/dist/general-page.js:29
+#: admin/views/partial-notifications-errors.php:22 js/dist/general-page.js:32
 msgid "Good job! We could detect no serious SEO problems."
 msgstr "Goed gedaan! We konden geen serieuze SEO-problemen vinden."
 
-#: admin/views/partial-notifications-errors.php:21 js/dist/general-page.js:29
+#: admin/views/partial-notifications-errors.php:21 js/dist/general-page.js:32
 msgid "We have detected the following issues that affect the SEO of your site."
 msgstr "We hebben de volgende problemen ontdekt die invloed hebben op de SEO van je site."
 
@@ -3498,13 +3902,13 @@ msgid "Keep"
 msgstr "Behouden"
 
 #: src/integrations/admin/crawl-settings-integration.php:242
-#: js/dist/externals/relatedKeyphraseSuggestions.js:1
+#: js/dist/externals/relatedKeyphraseSuggestions.js:2
 msgid "Remove"
 msgstr "Verwijderen"
 
 #: admin/pages/network.php:20 admin/views/tabs/network/integrations.php:22
 #: src/integrations/admin/integrations-page.php:156
-#: js/dist/integrations-page.js:79
+#: js/dist/integrations-page.js:81
 msgid "Integrations"
 msgstr "Integraties"
 
@@ -3532,9 +3936,10 @@ msgstr "Term is ingesteld op noindex."
 msgid "Enabled"
 msgstr "Ingeschakeld"
 
+#. translators: Hidden accessibility text.
 #: src/integrations/admin/crawl-settings-integration.php:194
 #: src/presenters/admin/light-switch-presenter.php:120
-#: js/dist/externals/dashboardFrontend.js:4
+#: js/dist/externals/dashboardFrontend.js:5
 msgid "Disabled"
 msgstr "Uitgeschakeld"
 
@@ -3551,7 +3956,7 @@ msgstr "Het scheidingsteken zoals gedefinieerd in de %s-tag van het thema."
 #: admin/taxonomy/class-taxonomy-columns.php:87
 #: admin/taxonomy/class-taxonomy-columns.php:88
 #: inc/class-wpseo-admin-bar-menu.php:240
-#: js/dist/externals/dashboardFrontend.js:4
+#: js/dist/externals/dashboardFrontend.js:5
 msgid "SEO score"
 msgstr "SEO score"
 
@@ -3571,14 +3976,15 @@ msgstr "404-fout: pagina niet gevonden"
 msgid "Facebook Debugger"
 msgstr "Facebook-foutopsporing"
 
+#. translators: Hidden accessibility text.
 #: admin/statistics/class-statistics-service.php:227
 #: inc/class-wpseo-rank.php:142 inc/class-wpseo-rank.php:186
 #: inc/class-wpseo-rank.php:218 inc/class-wpseo-rank.php:250
 #: src/task-list/application/tasks/child-tasks/improve-content-readability-child.php:50
 #: src/task-list/application/tasks/child-tasks/improve-content-seo-child.php:50
-#: js/dist/block-editor.js:697 js/dist/editor-modules.js:194
-#: js/dist/editor-modules.js:477 js/dist/externals-components.js:163
-#: js/dist/externals/analysis.js:410 js/dist/externals/dashboardFrontend.js:4
+#: js/dist/block-editor.js:672 js/dist/editor-modules.js:195
+#: js/dist/editor-modules.js:481 js/dist/externals-components.js:166
+#: js/dist/externals/analysis.js:488 js/dist/externals/dashboardFrontend.js:4
 #: js/dist/frontend-inspector-resources.js:1
 msgid "Good"
 msgstr "Goed"
@@ -3616,7 +4022,7 @@ msgstr "Dit moet een bestaand blog zijn. Blog %s bestaat niet of is gemarkeerd a
 
 #. Plugin Name of the plugin
 #: wp-seo.php admin/capabilities/class-capability-manager-integration.php:74
-#: src/presenters/meta-description-presenter.php:36 js/dist/block-editor.js:746
+#: src/presenters/meta-description-presenter.php:36 js/dist/block-editor.js:758
 msgid "Yoast SEO"
 msgstr "Yoast SEO"
 
@@ -3896,7 +4302,7 @@ msgstr "Importeren en exporteren"
 
 #: admin/pages/tools.php:42
 #: src/bulk-editor/user-interface/bulk-editor-integration.php:269
-#: js/dist/bulk-editor-page.js:25
+#: js/dist/bulk-editor-page.js:33
 msgid "Bulk editor"
 msgstr "Bulkeditor"
 
@@ -3949,7 +4355,7 @@ msgid "New sites in the network inherit their SEO settings from this site"
 msgstr "Nieuwe sites in het netwerk overerven de SEO-instellingen van deze site"
 
 #: src/integrations/admin/first-time-configuration-integration.php:485
-#: js/dist/new-settings.js:540
+#: js/dist/new-settings.js:545
 msgid "Person"
 msgstr "Persoon"
 
@@ -3966,9 +4372,8 @@ msgstr "Site-ID"
 msgid "Super Admins only"
 msgstr "Alleen superbeheerders"
 
-#: inc/class-wpseo-replace-vars.php:1471 js/dist/ai-content-planner.js:276
-#: js/dist/ai-content-planner.js:277 js/dist/block-editor.js:245
-#: js/dist/block-editor.js:246 js/dist/bulk-editor-page.js:20
+#: inc/class-wpseo-replace-vars.php:1471 js/dist/block-editor.js:730
+#: js/dist/block-editor.js:732 js/dist/bulk-editor-page.js:26
 #: js/dist/externals-redux.js:1
 msgid "Title"
 msgstr "Titel"
@@ -4055,14 +4460,15 @@ msgstr "Alle SEO-scores"
 msgid "Deactivate %s"
 msgstr "%s deactiveren"
 
+#. translators: Hidden accessibility text.
 #: admin/statistics/class-statistics-service.php:222
 #: inc/class-wpseo-rank.php:141 inc/class-wpseo-rank.php:181
 #: inc/class-wpseo-rank.php:213
 #: src/task-list/application/tasks/child-tasks/improve-content-readability-child.php:51
 #: src/task-list/application/tasks/child-tasks/improve-content-seo-child.php:51
-#: js/dist/block-editor.js:697 js/dist/editor-modules.js:194
-#: js/dist/editor-modules.js:477 js/dist/externals-components.js:163
-#: js/dist/externals/analysis.js:410 js/dist/externals/dashboardFrontend.js:4
+#: js/dist/block-editor.js:672 js/dist/editor-modules.js:195
+#: js/dist/editor-modules.js:481 js/dist/externals-components.js:166
+#: js/dist/externals/analysis.js:486 js/dist/externals/dashboardFrontend.js:4
 #: js/dist/frontend-inspector-resources.js:1
 msgid "OK"
 msgstr "OK"
@@ -4093,9 +4499,12 @@ msgstr "Zowel %1$s als %2$s kunnen XML-sitemaps creëren. Het hebben van twee XM
 msgid "Meta Desc."
 msgstr "Meta beschrijving."
 
-#: src/abilities/user-interface/abilities/abstract-post-seo-data-ability.php:150
-#: src/abilities/user-interface/abilities/abstract-post-seo-data-ability.php:151
-#: src/abilities/user-interface/abilities/update-post-seo-data-ability.php:246
+#: src/abilities/user-interface/abilities/abstract-post-seo-data-ability.php:106
+#: src/abilities/user-interface/abilities/abstract-post-seo-data-ability.php:107
+#: src/abilities/user-interface/abilities/update-post-seo-data-ability.php:157
+#: src/abilities/user-interface/abilities/update-term-seo-data-ability.php:151
+#: src/abilities/user-interface/seo-data-output-schema.php:114
+#: src/abilities/user-interface/seo-data-output-schema.php:115
 #: js/dist/externals/socialMetadataForms.js:23
 msgid "X description"
 msgstr "X beschrijving"
@@ -4130,9 +4539,9 @@ msgstr[1] "Prullenbak <span class=\"count\">(%s)</span>"
 msgid "Action"
 msgstr "Actie"
 
-#: admin/class-bulk-editor-list-table.php:849 js/dist/bulk-editor-page.js:20
-#: js/dist/bulk-editor-page.js:22 js/dist/externals/dashboardFrontend.js:4
-#: js/dist/general-page.js:44 js/dist/general-page.js:59
+#: admin/class-bulk-editor-list-table.php:849 js/dist/bulk-editor-page.js:25
+#: js/dist/bulk-editor-page.js:28 js/dist/externals/dashboardFrontend.js:5
+#: js/dist/general-page.js:47 js/dist/general-page.js:62
 msgid "Edit"
 msgstr "Bewerken"
 
@@ -4140,7 +4549,7 @@ msgstr "Bewerken"
 msgid "Edit Files"
 msgstr "Bestanden bewerken"
 
-#: admin/class-admin.php:217 js/dist/externals-components.js:465
+#: admin/class-admin.php:217 js/dist/externals-components.js:468
 msgid "FAQ"
 msgstr "FAQ"
 
@@ -4150,13 +4559,13 @@ msgstr "Facebookprofiel-URL"
 
 #: admin/menu/class-network-admin-menu.php:56 admin/pages/network.php:18
 #: src/general/user-interface/general-page-integration.php:213
-#: js/dist/new-settings.js:590
+#: js/dist/new-settings.js:596
 msgid "General"
 msgstr "Algemeen"
 
 #: admin/class-yoast-network-admin.php:43 src/config/schema-types.php:163
-#: src/integrations/settings-integration.php:647 js/dist/new-settings.js:9
-#: js/dist/new-settings.js:592
+#: src/integrations/settings-integration.php:647 js/dist/new-settings.js:10
+#: js/dist/new-settings.js:599
 msgid "None"
 msgstr "Geen"
 
@@ -4198,7 +4607,7 @@ msgstr "Voorbeeld &#8220;%s&#8221;"
 msgid "Publication date"
 msgstr "Publicatiedatum"
 
-#: admin/metabox/class-metabox.php:366
+#: admin/metabox/class-metabox.php:398
 #: admin/taxonomy/class-taxonomy-metabox.php:141
 #: inc/class-wpseo-admin-bar-menu.php:790
 #: src/services/health-check/report-builder.php:168
@@ -4206,7 +4615,7 @@ msgid "SEO"
 msgstr "SEO"
 
 #: admin/class-admin.php:212 src/integrations/settings-integration.php:382
-#: src/presenters/meta-description-presenter.php:37 js/dist/how-to-block.js:7
+#: src/presenters/meta-description-presenter.php:37 js/dist/how-to-block.js:9
 msgid "Settings"
 msgstr "Instellingen"
 
@@ -4214,14 +4623,14 @@ msgstr "Instellingen"
 msgid "Settings could not be imported:"
 msgstr "Instellingen konden niet geïmporteerd worden:"
 
-#: admin/metabox/class-metabox.php:391
-#: admin/taxonomy/class-taxonomy-metabox.php:159 js/dist/new-settings.js:35
+#: admin/metabox/class-metabox.php:423
+#: admin/taxonomy/class-taxonomy-metabox.php:159 js/dist/new-settings.js:36
 msgid "Social"
 msgstr "Sociaal"
 
-#: admin/class-bulk-editor-list-table.php:871 js/dist/block-editor.js:378
-#: js/dist/classic-editor.js:68 js/dist/externals/dashboardFrontend.js:5
-#: js/dist/wincher-dashboard-widget.js:125
+#: admin/class-bulk-editor-list-table.php:871 js/dist/block-editor.js:139
+#: js/dist/classic-editor.js:68 js/dist/externals/dashboardFrontend.js:7
+#: js/dist/wincher-dashboard-widget.js:126
 msgid "View"
 msgstr "Bekijken"
 
@@ -4254,8 +4663,8 @@ msgstr "De instellingen zijn met succes geïmporteerd."
 msgid "Filter"
 msgstr "Filteren"
 
-#: admin/views/class-yoast-feature-toggles.php:132 js/dist/new-settings.js:28
-#: js/dist/new-settings.js:524 js/dist/new-settings.js:527
+#: admin/views/class-yoast-feature-toggles.php:132 js/dist/new-settings.js:29
+#: js/dist/new-settings.js:529 js/dist/new-settings.js:532
 msgid "XML sitemaps"
 msgstr "XML-sitemaps"
 
@@ -4283,10 +4692,15 @@ msgstr "Je kan geen %s bewerken die niet van jou zijn."
 msgid "View &#8220;%s&#8221;"
 msgstr "Bekijk &#8220;%s&#8221;"
 
-#: src/abilities/user-interface/abilities/abstract-post-seo-data-ability.php:124
-#: src/abilities/user-interface/abilities/abstract-post-seo-data-ability.php:125
-#: src/abilities/user-interface/abilities/update-post-seo-data-ability.php:214
-#: js/dist/new-settings.js:28
+#: src/abilities/user-interface/abilities/abstract-post-seo-data-ability.php:76
+#: src/abilities/user-interface/abilities/abstract-post-seo-data-ability.php:77
+#: src/abilities/user-interface/abilities/update-post-seo-data-ability.php:125
+#: src/abilities/user-interface/abilities/update-term-seo-data-ability.php:135
+#: src/abilities/user-interface/seo-data-output-schema.php:78
+#: src/abilities/user-interface/seo-data-output-schema.php:79
+#: src/abilities/user-interface/seo-data-output-schema.php:104
+#: src/abilities/user-interface/seo-data-output-schema.php:105
+#: js/dist/new-settings.js:29
 msgid "meta description"
 msgstr "meta description"
 
@@ -4298,6 +4712,6 @@ msgstr "Bestaande Yoast meta description"
 msgid "New Yoast Meta Description"
 msgstr "Nieuwe Yoast meta description"
 
-#: admin/menu/class-admin-menu.php:96 js/dist/new-settings.js:530
+#: admin/menu/class-admin-menu.php:96 js/dist/new-settings.js:535
 msgid "Tools"
 msgstr "Tools"
