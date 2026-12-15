@@ -1,0 +1,193 @@
+@use "../util/util-mixins" as mixins;
+
+.floating-hexagons {
+    display: none;
+    position: fixed;
+    inset: 0;
+    // Above page content, below .ts-header (z-index: 1000)
+    z-index: 999;
+    overflow: visible;
+    pointer-events: none;
+
+    @include mixins.mq-up(lg) {
+        display: block;
+    }
+}
+
+.floating-hexagon {
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform-origin: center center;
+    will-change: transform;
+    pointer-events: none;
+
+    &--glitching {
+        .floating-hexagon__spin {
+            animation-name: floating-hexagon-spin, floating-hexagon-glitch-shake;
+            animation-duration: var(--floating-hexagon-idle-duration, 40s), 0.2s;
+            animation-timing-function: linear, steps(2, end);
+            animation-iteration-count: infinite, 1;
+            animation-direction: var(--floating-hexagon-idle-direction, normal), normal;
+        }
+
+        .floating-hexagon__shape {
+            animation: floating-hexagon-glitch-flash 0.2s steps(2, end) 1;
+        }
+
+        .floating-hexagon__glitch {
+            opacity: 0.85;
+        }
+
+        .floating-hexagon__glitch--a {
+            animation: floating-hexagon-glitch-channel-a 0.2s steps(2, end) 1;
+        }
+
+        .floating-hexagon__glitch--b {
+            animation: floating-hexagon-glitch-channel-b 0.2s steps(2, end) 1;
+        }
+    }
+}
+
+.floating-hexagon__spin {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-origin: center center;
+    // Regular pointy-top hex (box aspect must be √3/2 — set in JS)
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    animation: floating-hexagon-spin var(--floating-hexagon-idle-duration, 40s) linear infinite;
+    animation-direction: var(--floating-hexagon-idle-direction, normal);
+}
+
+.floating-hexagon__shape,
+.floating-hexagon__glitch {
+    position: absolute;
+    inset: 0;
+
+    &--primary {
+        background-color: var(--ts-color-primary, purple);
+    }
+
+    &--secondary {
+        background-color: var(--ts-color-secondary, pink);
+    }
+}
+
+.floating-hexagon__glitch {
+    opacity: 0;
+    pointer-events: none;
+    mix-blend-mode: screen;
+}
+
+@keyframes floating-hexagon-spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+// Hard stepped position hits — reads as digital corruption on solids
+@keyframes floating-hexagon-glitch-shake {
+    0%,
+    100% {
+        translate: 0 0;
+        filter: none;
+    }
+
+    15% {
+        translate: -0.3rem 0.08rem;
+        filter: contrast(1.2) brightness(1.08);
+    }
+
+    35% {
+        translate: 0.35rem -0.12rem;
+        filter: contrast(1.25) saturate(1.2);
+    }
+
+    55% {
+        translate: -0.22rem 0.15rem;
+        filter: brightness(1.1);
+    }
+
+    75% {
+        translate: 0.25rem 0.06rem;
+        filter: contrast(1.2);
+    }
+}
+
+@keyframes floating-hexagon-glitch-flash {
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    20%,
+    60% {
+        opacity: 0.55;
+    }
+
+    40% {
+        opacity: 1;
+    }
+}
+
+// Chromatic channel split — opposite brand colors tear apart briefly
+@keyframes floating-hexagon-glitch-channel-a {
+    0%,
+    100% {
+        transform: translate(0, 0);
+        opacity: 0;
+    }
+
+    10%,
+    70% {
+        opacity: 0.9;
+    }
+
+    25% {
+        transform: translate(-0.4rem, 0.06rem);
+    }
+
+    50% {
+        transform: translate(-0.28rem, -0.12rem);
+    }
+
+    75% {
+        transform: translate(-0.45rem, 0.1rem);
+    }
+}
+
+@keyframes floating-hexagon-glitch-channel-b {
+    0%,
+    100% {
+        transform: translate(0, 0);
+        opacity: 0;
+    }
+
+    10%,
+    70% {
+        opacity: 0.9;
+    }
+
+    25% {
+        transform: translate(0.4rem, -0.06rem);
+    }
+
+    50% {
+        transform: translate(0.32rem, 0.14rem);
+    }
+
+    75% {
+        transform: translate(0.45rem, -0.08rem);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .floating-hexagons {
+        display: none !important;
+    }
+}

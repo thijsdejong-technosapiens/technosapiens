@@ -221,7 +221,7 @@
         outline-offset: -2px;
 
         &:focus-visible {
-            outline: 2px solid var(--ts-color-primary, blue);
+            outline: var(--ts-outline-light, 2px dotted white);
         }
     }
 

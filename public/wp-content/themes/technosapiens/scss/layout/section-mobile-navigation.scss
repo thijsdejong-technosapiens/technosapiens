@@ -87,7 +87,7 @@ html {
                 background-color: var(--ts-color-primary, purple);
 
                 &:focus-visible {
-                    outline-color: var(--ts-font-color-cream, ivory);
+                    outline-color: var(--ts-font-color-white, white);
                 }
             }
         }
@@ -107,7 +107,7 @@ html {
 
     // the scroll container clips anything outside it, so focus rings are drawn inside the element
     :focus-visible {
-        outline: var(--ts-stroke-thin, 2px) solid var(--ts-color-text, purple);
+        outline: var(--ts-outline-light, 2px dotted white);
         outline-offset: -0.25rem;
     }
 }

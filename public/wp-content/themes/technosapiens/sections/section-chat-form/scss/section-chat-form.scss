@@ -279,7 +279,7 @@
         }
 
         &:focus-visible {
-            outline: var(--ts-stroke-thin, 2px) solid var(--ts-color-action-secondary, deeppink);
+            outline: var(--ts-outline-light, 2px dotted white);
             outline-offset: 0.125rem;
         }
 
@@ -387,7 +387,7 @@
 
                 &:focus,
                 &:focus-visible {
-                    outline: var(--ts-stroke-thin, 2px) solid var(--ts-color-action-secondary, deeppink) !important;
+                    outline: var(--ts-outline-light, 2px dotted white) !important;
                     outline-offset: 0.125rem;
                 }
             }
@@ -428,7 +428,7 @@
 
                 &:focus,
                 &:focus-visible {
-                    outline: var(--ts-stroke-thin, 2px) solid var(--ts-color-action-secondary, deeppink) !important;
+                    outline: var(--ts-outline-light, 2px dotted white) !important;
                     outline-offset: 0.125rem;
                     border: 0 !important;
                     box-shadow: none !important;
@@ -489,7 +489,7 @@
             }
 
             &:focus-visible {
-                outline: var(--ts-stroke-thin, 2px) solid var(--ts-color-action-secondary, deeppink) !important;
+                outline: var(--ts-outline-light, 2px dotted white) !important;
                 outline-offset: 0.125rem;
             }
 
@@ -549,7 +549,7 @@
         }
 
         &:focus-visible {
-            outline: var(--ts-stroke-thin, 2px) solid var(--ts-color-action-secondary, deeppink);
+            outline: var(--ts-outline-light, 2px dotted white);
             outline-offset: 0.125rem;
         }
 
@@ -686,7 +686,7 @@
         }
 
         &:focus-visible {
-            outline: var(--ts-stroke-thin, 2px) solid var(--ts-color-action-secondary, deeppink);
+            outline: var(--ts-outline-light, 2px dotted white);
             outline-offset: 0.125rem;
         }
 

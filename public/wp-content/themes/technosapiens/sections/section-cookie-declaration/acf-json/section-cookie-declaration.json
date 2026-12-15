@@ -1,0 +1,49 @@
+{
+    "key": "group_7c0d1e2f3a4b5",
+    "title": "Section - Cookie declaration",
+    "fields": [
+        {
+            "key": "field_7c0d1e2f3a4b6",
+            "label": "CookieBot domain group ID",
+            "name": "cookiebot_id",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Paste your domain group ID here. You can find it within the domain group overview, which you can get to by clicking the \"Manage your domain groups\" link under the \"Domains & Aliases\" section within the CookieBot admin panel. Example value: <code>x01234xx-56x7-8901-x23x-4567x8901xxx</code>",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 1,
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "acf\/section-section-cookie-declaration"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "",
+    "show_in_rest": 0,
+    "display_title": "",
+    "allow_ai_access": false,
+    "ai_description": "",
+    "modified": 1765833000
+}

@@ -48,6 +48,33 @@
             margin: 0;
         }
 
+        ul,
+        ol {
+            padding-left: 1.5rem;
+        }
+
+        ul {
+            list-style: disc outside;
+        }
+
+        ol {
+            list-style: decimal outside;
+        }
+
+        li {
+            padding-left: 0.25rem;
+            color: var(--ts-font-color-cream, whitesmoke);
+
+            &::marker {
+                font-size: 1em;
+                color: inherit;
+            }
+
+            + li {
+                margin-top: 0.75rem;
+            }
+        }
+
         @include mixins.mq-up(lg) {
             @for $i from 1 through 3 {
                 &--indent-#{$i} {

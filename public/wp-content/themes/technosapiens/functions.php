@@ -247,6 +247,7 @@ class Theme extends Singleton {
         SectionChatForm::getInstance();
         SectionFaq::getInstance();
         SectionStaticSection::getInstance();
+        SectionCookieDeclaration::getInstance();
     }
 }
 

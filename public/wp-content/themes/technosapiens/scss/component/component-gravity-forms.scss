@@ -332,10 +332,10 @@
 
             //WCAG 2.1 AA - add focus on the active checkbox / radio
             &:focus-visible + label {
-                outline: var(--ts-outline, 2px solid currentColor);
+                outline: var(--ts-outline, 2px dotted white);
 
                 .ts-has-dark-background & {
-                    outline: var(--ts-outline-light, 2px solid currentColor);
+                    outline: var(--ts-outline-light, 2px dotted white);
                 }
             }
         }

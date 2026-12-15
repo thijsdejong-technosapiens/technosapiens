@@ -32,6 +32,7 @@ class Frontend {
         this.initMobileNavigation()
         this.initGradientBands()
         this.initTextColorScrub()
+        this.initFloatingHexagons()
 
         //init static methods
         Frontend.initGravityForms()
@@ -65,6 +66,34 @@ class Frontend {
         import(/* webpackChunkName: "text-color-scrub" */ "./lib/TextColorScrub").then(({default: TextColorScrub}) => {
             new TextColorScrub($targets)
         }).catch((error) => console.log("Something went wrong while importing the text-color-scrub chunk..", error))
+    }
+
+    /**
+     * Init site-wide floating hexagon parallax (desktop only)
+     */
+    initFloatingHexagons() {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
+        const desktopMq = window.matchMedia('(min-width: 1025px)')
+        const load = () => {
+            if (this.floatingHexagons) return
+
+            import(/* webpackChunkName: "floating-hexagons" */ "./lib/FloatingHexagons").then(({default: FloatingHexagons}) => {
+                this.floatingHexagons = new FloatingHexagons()
+            }).catch((error) => console.log("Something went wrong while importing the floating-hexagons chunk..", error))
+        }
+
+        if (desktopMq.matches) load()
+
+        if (desktopMq.addEventListener) {
+            desktopMq.addEventListener('change', (event) => {
+                if (event.matches) load()
+            })
+        } else {
+            desktopMq.addListener((event) => {
+                if (event.matches) load()
+            })
+        }
     }
 
     /**

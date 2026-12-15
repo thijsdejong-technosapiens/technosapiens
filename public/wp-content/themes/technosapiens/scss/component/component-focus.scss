@@ -1,14 +1,17 @@
 :root {
-    --ts-outline: var(--ts-stroke-thin, 2px) solid var(--ts-font-color-primary, currentColor);
-    --ts-outline-light: var(--ts-stroke-thin, 2px) solid var(--ts-color-focus-ring, white);
+    --ts-outline: var(--ts-stroke-thin, 2px) dotted var(--ts-font-color-white, white);
+    --ts-outline-light: var(--ts-stroke-thin, 2px) dotted var(--ts-font-color-white, white);
+    --ts-focus-ring: var(--ts-outline);
+    --ts-focus-ring-inverse: var(--ts-outline-light);
+    --ts-focus-ring-offset: 0.125rem;
 }
 
 //add some outline styling so you can see which element is focused
 *:not(.ts-no-outline):focus-visible {
-    outline: var(--ts-outline, 2px solid currentColor);
-    outline-offset: 0.125rem;
+    outline: var(--ts-outline, 2px dotted white);
+    outline-offset: var(--ts-focus-ring-offset, 0.125rem);
 
     .ts-has-dark-background & {
-        outline: var(--ts-outline-light, 2px solid currentColor);
+        outline: var(--ts-outline-light, 2px dotted white);
     }
 }

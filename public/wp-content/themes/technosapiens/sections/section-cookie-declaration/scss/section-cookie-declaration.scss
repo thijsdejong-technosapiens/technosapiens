@@ -1,0 +1,13 @@
+@use "../../../scss/util/util-mixins" as mixins;
+@use "../../../scss/util/util-variables" as vars;
+
+.section-cookie-declaration {
+    $self: &;
+
+    &__container {
+        z-index: 2;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+    }
+}

@@ -61,11 +61,11 @@ $self: '.ts-button';
     }
 
     &:focus-visible {
-        outline: var(--ts-stroke-thin, 2px) solid currentColor;
-        outline-offset: 0.125rem;
+        outline: var(--ts-outline, 2px dotted white);
+        outline-offset: var(--ts-focus-ring-offset, 0.125rem);
 
         .ts-has-dark-background & {
-            outline: var(--ts-stroke-thin, 2px) solid var(--ts-color-focus-ring, white);
+            outline: var(--ts-outline-light, 2px dotted white);
         }
     }
 
