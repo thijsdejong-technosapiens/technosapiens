@@ -1,3 +1,5 @@
+@use "../../../scss/util/util-mixins" as mixins;
+
 .section-content-banner {
     &__title {
         margin: 0 0 6rem 0;
@@ -41,6 +43,12 @@
         gap: calc(var(--ts-space-8, 2rem) / 2);
         text-align: center;
         width: 100%;
+
+        @include mixins.mq-up(lg) {
+            p {
+                font-size: 1.5rem;
+            }
+        }
     }
 
     &__card-action {

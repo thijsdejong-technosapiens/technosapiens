@@ -210,6 +210,7 @@ class Theme extends Singleton {
             GravityFormsComponent::getInstance();
             GravityFormMailComponent::getInstance();
             GravityFormsTrackingComponent::getInstance();
+            GravityFormsEntryNameComponent::getInstance();
         }
 
         //handle Polylang customization

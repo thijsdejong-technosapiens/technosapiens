@@ -28,14 +28,17 @@ class Page404Component extends Singleton {
 
             if ($this->staticBlockPost) {
 
-                //store the post in $otherPosts
-                add_action('template_redirect', function () {
-                    if (!is_admin() && is_404()) {
-                        global $otherPosts;
-                        if (!$otherPosts) $otherPosts = [];
-                        $otherPosts[] = $this->staticBlockPost;
-                    }
-                });
+                // Expose the 404 content post before section asset enqueue (priority 1),
+                // matching archive/search static-block handling.
+                if (!is_admin()) {
+                    add_action('wp_enqueue_scripts', function () {
+                        if (!is_404()) {
+                            return;
+                        }
+
+                        StaticBlockPostType::addPostToOtherPosts($this->staticBlockPost);
+                    }, 1);
+                }
 
                 //set noindex meta tag for configured 404 page in theme settings
                 add_filter('wpseo_robots', function ($robotsString, $context) {

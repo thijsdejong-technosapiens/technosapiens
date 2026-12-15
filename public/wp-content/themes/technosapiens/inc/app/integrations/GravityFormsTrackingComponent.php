@@ -30,6 +30,18 @@ class GravityFormsTrackingComponent extends Singleton {
     const TRACKING_TOKEN_PARAM = 'ts-form-entry-token';
 
     /**
+     * Verified redirect entry for the current request, or null when missing/invalid.
+     * @var array|null
+     */
+    private static ?array $verifiedRedirectEntry = null;
+
+    /**
+     * Whether the verified redirect entry has already been resolved this request.
+     * @var bool
+     */
+    private static bool $verifiedRedirectEntryResolved = false;
+
+    /**
      * GravityFormsTrackingComponent constructor.
      */
     protected function __construct() {
@@ -47,6 +59,42 @@ class GravityFormsTrackingComponent extends Singleton {
                 add_action('wp_footer', [$this, 'handleGravityFormRedirectTracking']);
             }
         }
+    }
+
+    /**
+     * Load the Gravity Forms entry from redirect query params when the HMAC token is valid.
+     * Cached per request so tracking and personalisation share one lookup.
+     * @return array|null
+     */
+    public static function getVerifiedRedirectEntry(): ?array {
+        if (self::$verifiedRedirectEntryResolved) {
+            return self::$verifiedRedirectEntry;
+        }
+
+        self::$verifiedRedirectEntryResolved = true;
+        self::$verifiedRedirectEntry = null;
+
+        if (
+            !isset($_GET[self::TRACKING_QUERY_PARAM], $_GET[self::TRACKING_TOKEN_PARAM])
+            || !is_numeric($_GET[self::TRACKING_QUERY_PARAM])
+        ) {
+            return null;
+        }
+
+        $entryId = (int)$_GET[self::TRACKING_QUERY_PARAM];
+        $token = sanitize_text_field(wp_unslash($_GET[self::TRACKING_TOKEN_PARAM]));
+
+        if (!self::verifyTrackingToken($entryId, $token)) {
+            return null;
+        }
+
+        $entry = \GFAPI::get_entry($entryId);
+        if (is_wp_error($entry) || !is_array($entry)) {
+            return null;
+        }
+
+        self::$verifiedRedirectEntry = $entry;
+        return self::$verifiedRedirectEntry;
     }
 
     /**
@@ -176,22 +224,15 @@ class GravityFormsTrackingComponent extends Singleton {
      * @return void
      */
     public static function handleGravityFormRedirectTracking(): void {
-        $entryId = (int)$_GET[self::TRACKING_QUERY_PARAM];
-        $token = isset($_GET[self::TRACKING_TOKEN_PARAM])
-            ? sanitize_text_field(wp_unslash($_GET[self::TRACKING_TOKEN_PARAM]))
-            : '';
-
-        if (!self::verifyTrackingToken($entryId, $token)) {
+        $entry = self::getVerifiedRedirectEntry();
+        if (!$entry) {
             return;
         }
 
-        $entry = \GFAPI::get_entry($entryId);
-        if (!is_wp_error($entry)) {
-            $form = \GFAPI::get_form($entry['form_id']);
-            if ($form) {
-                $confirmation = self::filterGravityFormConfirmation('', $form, $entry, false);
-                if ($confirmation) echo $confirmation;
-            }
+        $form = \GFAPI::get_form($entry['form_id']);
+        if ($form) {
+            $confirmation = self::filterGravityFormConfirmation('', $form, $entry, false);
+            if ($confirmation) echo $confirmation;
         }
     }
 }

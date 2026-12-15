@@ -90,6 +90,27 @@
             "save_options": 0
         },
         {
+            "key": "field_6b8c4a7f01a0b",
+            "label": "Greeting",
+            "name": "greeting",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "Intro text shown next to the AI stars inside the chat card.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "rows": 3,
+            "placeholder": "Goedemiddag, ik ben benieuwd waar ik je mee kan helpen.\nIk ben Thijs, hoe mag ik jou aanspreken?",
+            "new_lines": "br"
+        },
+        {
             "key": "field_6b8c4a7f01a05",
             "label": "Gravity Form",
             "name": "gravity_form_id",
@@ -121,7 +142,7 @@
             "name": "topics",
             "aria-label": "",
             "type": "repeater",
-            "instructions": "Optional topic pills. Slug must be URL-safe (a-z, 0-9, hyphens) for ?topic= matching.",
+            "instructions": "Suggestion pills under the chat card. Slug must be URL-safe (a-z, 0-9, hyphens) for ?topic= matching. Clicking prefills the message.",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
@@ -129,7 +150,7 @@
                 "class": "",
                 "id": ""
             },
-            "layout": "block",
+            "layout": "table",
             "pagination": 0,
             "min": 0,
             "max": 0,
@@ -147,7 +168,7 @@
                     "required": 1,
                     "conditional_logic": 0,
                     "wrapper": {
-                        "width": "40",
+                        "width": "60",
                         "class": "",
                         "id": ""
                     },
@@ -169,7 +190,7 @@
                     "required": 1,
                     "conditional_logic": 0,
                     "wrapper": {
-                        "width": "30",
+                        "width": "40",
                         "class": "",
                         "id": ""
                     },
@@ -180,66 +201,6 @@
                     "prepend": "",
                     "append": "",
                     "parent_repeater": "field_6b8c4a7f01a06"
-                },
-                {
-                    "key": "field_6b8c4a7f01a09",
-                    "label": "Color",
-                    "name": "color",
-                    "aria-label": "",
-                    "type": "select",
-                    "instructions": "",
-                    "required": 1,
-                    "conditional_logic": 0,
-                    "wrapper": {
-                        "width": "30",
-                        "class": "",
-                        "id": ""
-                    },
-                    "choices": {
-                        "blue": "Blue",
-                        "green": "Green",
-                        "orange": "Orange",
-                        "cyan": "Cyan",
-                        "purple": "Purple"
-                    },
-                    "default_value": "blue",
-                    "return_format": "value",
-                    "multiple": 0,
-                    "allow_null": 0,
-                    "allow_in_bindings": 0,
-                    "ui": 0,
-                    "ajax": 0,
-                    "placeholder": "",
-                    "create_options": 0,
-                    "save_options": 0,
-                    "parent_repeater": "field_6b8c4a7f01a06"
-                },
-                {
-                    "key": "field_6b8c4a7f01a0a",
-                    "label": "Icon",
-                    "name": "icon",
-                    "aria-label": "",
-                    "type": "image",
-                    "instructions": "Decorative only; the label is the accessible name.",
-                    "required": 0,
-                    "conditional_logic": 0,
-                    "wrapper": {
-                        "width": "",
-                        "class": "",
-                        "id": ""
-                    },
-                    "return_format": "array",
-                    "library": "all",
-                    "min_width": "",
-                    "min_height": "",
-                    "min_size": "",
-                    "max_width": "",
-                    "max_height": "",
-                    "max_size": "",
-                    "mime_types": "",
-                    "allow_in_bindings": 0,
-                    "preview_size": "thumbnail",
-                    "parent_repeater": "field_6b8c4a7f01a06"
                 }
             ]
         }
@@ -249,7 +210,7 @@
             {
                 "param": "block",
                 "operator": "==",
-                "value": "acf\/section-section-chat-form"
+                "value": "acf/section-section-chat-form"
             }
         ]
     ],
@@ -265,5 +226,5 @@
     "display_title": "",
     "allow_ai_access": false,
     "ai_description": "",
-    "modified": 1793007095
+    "modified": 1796646224
 }

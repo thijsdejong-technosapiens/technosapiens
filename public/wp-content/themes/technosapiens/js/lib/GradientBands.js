@@ -116,7 +116,7 @@ class GradientBands {
         const selector = ($container.getAttribute('data-wait-for') || '').trim()
         if (!selector) return null
 
-        const $scope = $container.closest('[data-bg], .section-cards, .section-content-alt') || document
+        const $scope = $container.closest('[data-bg], .section-cards, .section-content-alt, .section-chat-form') || document
         const $target = $scope.querySelector(selector)
 
         if (!$target || $target === $container) return null

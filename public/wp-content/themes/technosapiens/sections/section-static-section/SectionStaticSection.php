@@ -29,7 +29,8 @@ class SectionStaticSection extends Singleton {
             $supports
         );
 
-        add_action('wp_enqueue_scripts', [self::class, 'registerEmbeddedStaticBlocksForAssets'], 1);
+        // Priority 2: after archive/search/404 populate $otherPosts at priority 1.
+        add_action('wp_enqueue_scripts', [self::class, 'registerEmbeddedStaticBlocksForAssets'], 2);
         add_filter('allowed_block_types_all', [self::class, 'excludeFromStaticBlockEditor'], 20, 2);
         add_filter('acf/location/rule_match/block', [self::class, 'hideSectionSettingsForThisBlock'], 10, 4);
         add_filter('acf/fields/post_object/query/name=' . self::FIELD_STATIC_BLOCK, [self::class, 'filterStaticBlockQuery'], 10, 1);
@@ -99,6 +100,7 @@ class SectionStaticSection extends Singleton {
 
     /**
      * Push referenced static blocks into $otherPosts before section asset enqueue.
+     * Scans the main query post and any posts already in $otherPosts (404 page, archives, etc.).
      * @return void
      */
     public static function registerEmbeddedStaticBlocksForAssets(): void {
@@ -107,18 +109,32 @@ class SectionStaticSection extends Singleton {
         }
 
         global $post;
-        if (!($post instanceof \WP_Post)) {
-            return;
+        global $otherPosts;
+
+        if (!is_array($otherPosts)) {
+            $otherPosts = [];
         }
 
-        foreach (self::collectStaticBlockIdsFromPost($post) as $staticBlockId) {
-            $staticBlockPost = get_post($staticBlockId);
-            if (
-                $staticBlockPost instanceof \WP_Post
-                && $staticBlockPost->post_type === StaticBlockPostType::TYPE
-                && $staticBlockPost->post_status === 'publish'
-            ) {
-                StaticBlockPostType::addPostToOtherPosts($staticBlockPost);
+        $postsToScan = [];
+        if ($post instanceof \WP_Post) {
+            $postsToScan[] = $post;
+        }
+        foreach ($otherPosts as $otherPost) {
+            if ($otherPost instanceof \WP_Post) {
+                $postsToScan[] = $otherPost;
+            }
+        }
+
+        foreach ($postsToScan as $postToScan) {
+            foreach (self::collectStaticBlockIdsFromPost($postToScan) as $staticBlockId) {
+                $staticBlockPost = get_post($staticBlockId);
+                if (
+                    $staticBlockPost instanceof \WP_Post
+                    && $staticBlockPost->post_type === StaticBlockPostType::TYPE
+                    && $staticBlockPost->post_status === 'publish'
+                ) {
+                    StaticBlockPostType::addPostToOtherPosts($staticBlockPost);
+                }
             }
         }
     }

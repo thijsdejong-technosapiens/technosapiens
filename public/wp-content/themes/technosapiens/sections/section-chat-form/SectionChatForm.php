@@ -11,8 +11,6 @@ class SectionChatForm extends Singleton {
     public const SECTION_ID = 'section_section_chat_form';
     public const SECTION_SLUG = 'section-chat-form';
 
-    private const ALLOWED_TOPIC_COLORS = ['blue', 'green', 'orange', 'cyan', 'purple'];
-
     protected function __construct() {
         $supports = [];
         $postTypes = [];
@@ -38,6 +36,19 @@ class SectionChatForm extends Singleton {
     }
 
     /**
+     * Intro copy shown inside the chat card next to the AI stars.
+     */
+    public function getGreeting(): string {
+        $greeting = get_field('greeting') ?? '';
+
+        if (!is_string($greeting) || $greeting === '') {
+            return '';
+        }
+
+        return $greeting;
+    }
+
+    /**
      * Validated active Gravity Form ID, or 0 when missing/inactive.
      */
     public function getValidatedGravityFormId(): int {
@@ -59,7 +70,7 @@ class SectionChatForm extends Singleton {
     /**
      * Topic pills for the chat UI.
      *
-     * @return array<int, array{label: string, slug: string, color: string, iconId: int}>
+     * @return array<int, array{label: string, slug: string}>
      */
     public function getTopics(): array {
         $items = get_field('topics') ?? [];
@@ -77,23 +88,14 @@ class SectionChatForm extends Singleton {
 
             $label = trim((string) ($item['label'] ?? ''));
             $slug = sanitize_title((string) ($item['slug'] ?? ''));
-            $color = (string) ($item['color'] ?? 'blue');
-            $icon = $item['icon'] ?? [];
-            $iconId = (!empty($icon['ID'])) ? (int) $icon['ID'] : 0;
 
             if (!$label || !$slug) {
                 continue;
             }
 
-            if (!in_array($color, self::ALLOWED_TOPIC_COLORS, true)) {
-                $color = 'blue';
-            }
-
             $topics[] = [
                 'label' => $label,
                 'slug' => $slug,
-                'color' => $color,
-                'iconId' => $iconId,
             ];
         }
 

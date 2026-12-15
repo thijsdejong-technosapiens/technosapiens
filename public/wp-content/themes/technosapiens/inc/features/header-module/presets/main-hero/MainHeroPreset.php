@@ -119,11 +119,18 @@ class MainHeroPreset extends Singleton {
             }
         }
 
+        if ($data->headingText) {
+            $data->headingText = do_shortcode($data->headingText);
+        }
+
         //handle heading tag
         $data->headingTag = get_field('hm_heading_tag', $acfKey) ?: 'h1';
 
         //handle sub heading
         $data->subHeading = get_field('hm_sub_heading', $acfKey) ?: '';
+        if ($data->subHeading) {
+            $data->subHeading = do_shortcode($data->subHeading);
+        }
 
         //handle content
         $data->content = Formatting::toHtml(get_field('hm_content', $acfKey) ?: '');

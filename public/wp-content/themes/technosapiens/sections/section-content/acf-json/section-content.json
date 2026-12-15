@@ -90,12 +90,12 @@
             "save_options": 0
         },
         {
-            "key": "field_6a4ac67bc9b6f",
-            "label": "Text",
-            "name": "content_text",
+            "key": "field_6a4ac67bc9b74",
+            "label": "Content blocks",
+            "name": "content_blocks",
             "aria-label": "",
-            "type": "wysiwyg",
-            "instructions": "",
+            "type": "repeater",
+            "instructions": "Each block can have its own indent. Background and margins apply to the whole section.",
             "required": 1,
             "conditional_logic": 0,
             "wrapper": {
@@ -103,12 +103,68 @@
                 "class": "",
                 "id": ""
             },
-            "default_value": "",
-            "allow_in_bindings": 0,
-            "tabs": "all",
-            "toolbar": "full",
-            "media_upload": 1,
-            "delay": 0
+            "layout": "block",
+            "pagination": 0,
+            "min": 1,
+            "max": 0,
+            "collapsed": "field_6a4ac67bc9b76",
+            "button_label": "Add content block",
+            "rows_per_page": 20,
+            "sub_fields": [
+                {
+                    "key": "field_6a4ac67bc9b75",
+                    "label": "Indent",
+                    "name": "content_indent",
+                    "aria-label": "",
+                    "type": "select",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "30",
+                        "class": "",
+                        "id": ""
+                    },
+                    "choices": {
+                        "1": "Level 1",
+                        "2": "Level 2",
+                        "3": "Level 3"
+                    },
+                    "default_value": "1",
+                    "return_format": "value",
+                    "multiple": 0,
+                    "allow_null": 0,
+                    "allow_in_bindings": 0,
+                    "ui": 0,
+                    "ajax": 0,
+                    "placeholder": "",
+                    "create_options": 0,
+                    "save_options": 0,
+                    "parent_repeater": "field_6a4ac67bc9b74"
+                },
+                {
+                    "key": "field_6a4ac67bc9b76",
+                    "label": "Text",
+                    "name": "content_text",
+                    "aria-label": "",
+                    "type": "wysiwyg",
+                    "instructions": "",
+                    "required": 1,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "allow_in_bindings": 0,
+                    "tabs": "all",
+                    "toolbar": "full",
+                    "media_upload": 1,
+                    "delay": 0,
+                    "parent_repeater": "field_6a4ac67bc9b74"
+                }
+            ]
         }
     ],
     "location": [
@@ -132,5 +188,5 @@
     "display_title": "",
     "allow_ai_access": false,
     "ai_description": "",
-    "modified": 1791746418
+    "modified": 1765828200
 }
