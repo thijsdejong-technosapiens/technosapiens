@@ -9,6 +9,7 @@ class FloatingHexagons {
     ROOT_CLASS = 'floating-hexagons'
     HEX_CLASS = 'floating-hexagon'
     HEX_GLITCHING_CLASS = 'floating-hexagon--glitching'
+    MOUSE_CLASS = 'floating-hexagon__mouse'
     SPIN_CLASS = 'floating-hexagon__spin'
     SHAPE_CLASS = 'floating-hexagon__shape'
     GLITCH_CLASS = 'floating-hexagon__glitch'
@@ -31,6 +32,14 @@ class FloatingHexagons {
     GLITCH_INTERVAL_MS = 9000
     GLITCH_DURATION_MS = 220
     RESIZE_DEBOUNCE_MS = 180
+    // Subtle horizontal follow: realtime while moving, soft settle when idle
+    MOUSE_FOLLOW_X = 10
+    MOUSE_LERP_ACTIVE_MIN = 0.28
+    MOUSE_LERP_ACTIVE_MAX = 0.48
+    MOUSE_LERP_SETTLE_MIN = 0.045
+    MOUSE_LERP_SETTLE_MAX = 0.09
+    POINTER_IDLE_MS = 120
+    MOUSE_SETTLE_EPSILON = 0.05
     COLORS = ['primary', 'secondary']
 
     /**
@@ -42,15 +51,22 @@ class FloatingHexagons {
             hexes: [],
             desktopMq: window.matchMedia(this.DESKTOP_MQ),
             resizeTimer: null,
+            pointerIdleTimer: null,
             ticking: false,
+            mouseLoopActive: false,
             scrollY: window.scrollY || 0,
             maxScroll: 1,
+            pointerNormX: 0,
+            pointerActive: false,
         }
 
         this.onScroll = this.onScroll.bind(this)
+        this.onPointerMove = this.onPointerMove.bind(this)
+        this.onPointerLeave = this.onPointerLeave.bind(this)
         this.onResize = this.onResize.bind(this)
         this.onDesktopChange = this.onDesktopChange.bind(this)
-        this.flushScroll = this.flushScroll.bind(this)
+        this.flushPaint = this.flushPaint.bind(this)
+        this.tickMouse = this.tickMouse.bind(this)
 
         this.init()
     }
@@ -65,6 +81,8 @@ class FloatingHexagons {
         document.body.appendChild(this.state.$root)
 
         window.addEventListener('scroll', this.onScroll, {passive: true})
+        window.addEventListener('pointermove', this.onPointerMove, {passive: true})
+        document.documentElement.addEventListener('pointerleave', this.onPointerLeave)
         window.addEventListener('resize', this.onResize, {passive: true})
 
         if (this.state.desktopMq.addEventListener) {
@@ -103,19 +121,96 @@ class FloatingHexagons {
      */
     onScroll() {
         this.state.scrollY = window.scrollY || 0
-        if (this.state.ticking || this.state.hexes.length === 0) return
-
-        this.state.ticking = true
-        window.requestAnimationFrame(this.flushScroll)
+        this.queuePaint()
     }
 
     /**
-     * Apply parallax transforms
+     * Track pointer X as normalized -1…1 from viewport center
+     * @param {PointerEvent} event
      */
-    flushScroll() {
+    onPointerMove(event) {
+        const width = window.innerWidth || 1
+        this.state.pointerNormX = this.clamp((event.clientX / width) * 2 - 1, -1, 1)
+        this.state.pointerActive = true
+        window.clearTimeout(this.state.pointerIdleTimer)
+        this.state.pointerIdleTimer = window.setTimeout(() => {
+            this.state.pointerActive = false
+            this.startMouseLoop()
+        }, this.POINTER_IDLE_MS)
+        this.startMouseLoop()
+    }
+
+    /**
+     * Ease hexes back when the pointer leaves the document
+     */
+    onPointerLeave() {
+        this.state.pointerNormX = 0
+        this.state.pointerActive = false
+        window.clearTimeout(this.state.pointerIdleTimer)
+        this.startMouseLoop()
+    }
+
+    /**
+     * Coalesce scroll updates into one rAF paint
+     */
+    queuePaint() {
+        if (this.state.ticking || this.state.hexes.length === 0) return
+
+        this.state.ticking = true
+        window.requestAnimationFrame(this.flushPaint)
+    }
+
+    /**
+     * Apply scroll transforms (mouse is handled by its own settle loop)
+     */
+    flushPaint() {
         this.state.ticking = false
         this.updateMaxScroll()
-        this.state.hexes.forEach((hex) => this.applyParallax(hex))
+        this.state.hexes.forEach((hex) => this.applyScrollTransform(hex))
+    }
+
+    /**
+     * Keep a rAF loop running while hexes chase / settle toward the pointer
+     */
+    startMouseLoop() {
+        if (this.state.mouseLoopActive || this.state.hexes.length === 0) return
+
+        this.state.mouseLoopActive = true
+        window.requestAnimationFrame(this.tickMouse)
+    }
+
+    /**
+     * Realtime chase while moving; softer ease-out when the pointer idles
+     */
+    tickMouse() {
+        if (this.state.hexes.length === 0) {
+            this.state.mouseLoopActive = false
+            return
+        }
+
+        let stillMoving = false
+
+        this.state.hexes.forEach((hex) => {
+            const targetX = this.state.pointerNormX * this.MOUSE_FOLLOW_X * hex.mouseFactor
+            const lerp = this.state.pointerActive ? hex.mouseLerpActive : hex.mouseLerpSettle
+            hex.mouseX += (targetX - hex.mouseX) * lerp
+
+            if (Math.abs(targetX - hex.mouseX) > this.MOUSE_SETTLE_EPSILON) {
+                stillMoving = true
+            } else {
+                hex.mouseX = targetX
+            }
+
+            this.applyMouseTransform(hex)
+            this.applyScrollTransform(hex)
+        })
+
+        if (stillMoving || this.state.pointerActive) {
+            window.requestAnimationFrame(this.tickMouse)
+            return
+        }
+
+        this.state.mouseLoopActive = false
     }
 
     /**
@@ -167,7 +262,8 @@ class FloatingHexagons {
 
         this.state.hexes.forEach((hex) => {
             this.state.$root.appendChild(hex.$el)
-            this.applyParallax(hex)
+            this.applyScrollTransform(hex)
+            this.applyMouseTransform(hex)
             this.scheduleGlitch(hex)
         })
     }
@@ -178,6 +274,8 @@ class FloatingHexagons {
     clearHexes() {
         this.state.hexes.forEach((hex) => this.clearGlitchTimers(hex))
         this.state.hexes = []
+        this.state.mouseLoopActive = false
+        window.clearTimeout(this.state.pointerIdleTimer)
         if (this.state.$root) this.state.$root.replaceChildren()
     }
 
@@ -266,6 +364,9 @@ class FloatingHexagons {
         $el.style.width = `${width}px`
         $el.style.height = `${height}px`
 
+        const $mouse = document.createElement('div')
+        $mouse.className = this.MOUSE_CLASS
+
         const $spin = document.createElement('div')
         $spin.className = this.SPIN_CLASS
         $spin.style.setProperty('--floating-hexagon-idle-direction', idleDirection)
@@ -282,10 +383,12 @@ class FloatingHexagons {
         $spin.appendChild($shape)
         $spin.appendChild($glitchA)
         $spin.appendChild($glitchB)
-        $el.appendChild($spin)
+        $mouse.appendChild($spin)
+        $el.appendChild($mouse)
 
         return {
             $el,
+            $mouse,
             $spin,
             $shape,
             $glitchA,
@@ -297,6 +400,10 @@ class FloatingHexagons {
             baseY,
             travelY: 0,
             rotateAmount: 0,
+            mouseFactor: this.randomFloat(0.65, 1),
+            mouseLerpActive: this.MOUSE_LERP_ACTIVE_MIN,
+            mouseLerpSettle: this.MOUSE_LERP_SETTLE_MIN,
+            mouseX: 0,
             color: null,
             glitchStartTimer: null,
             glitchInterval: null,
@@ -341,17 +448,21 @@ class FloatingHexagons {
     }
 
     /**
-     * Give each hex clearly different scroll travel, scroll-rotate, and idle spin speeds
+     * Give each hex clearly different scroll travel, scroll-rotate, idle spin, and mouse chase rates
      */
     assignIndependentSpeeds() {
         const count = this.state.hexes.length
         const travelMagnitudes = this.spreadMagnitudes(count, this.TRAVEL_MIN, this.TRAVEL_MAX)
         const rotateMagnitudes = this.spreadMagnitudes(count, this.ROTATE_TOTAL_MIN, this.ROTATE_TOTAL_MAX)
         const idleDurations = this.spreadMagnitudes(count, this.IDLE_DURATION_MIN, this.IDLE_DURATION_MAX)
+        const mouseLerpActive = this.spreadMagnitudes(count, this.MOUSE_LERP_ACTIVE_MIN, this.MOUSE_LERP_ACTIVE_MAX)
+        const mouseLerpSettle = this.spreadMagnitudes(count, this.MOUSE_LERP_SETTLE_MIN, this.MOUSE_LERP_SETTLE_MAX)
 
         this.state.hexes.forEach((hex, index) => {
             hex.travelY = travelMagnitudes[index] * (Math.random() > 0.5 ? 1 : -1)
             hex.rotateAmount = rotateMagnitudes[index] * (Math.random() > 0.5 ? 1 : -1)
+            hex.mouseLerpActive = mouseLerpActive[index]
+            hex.mouseLerpSettle = mouseLerpSettle[index]
             hex.$spin.style.setProperty('--floating-hexagon-idle-duration', `${idleDurations[index]}s`)
         })
     }
@@ -460,13 +571,19 @@ class FloatingHexagons {
     /**
      * @param {{$el: HTMLElement, baseX: number, baseY: number, travelY: number, rotateAmount: number}} hex
      */
-    applyParallax(hex) {
+    applyScrollTransform(hex) {
         const progress = this.getScrollProgress()
         const dy = hex.travelY * progress
         const rotate = hex.rotateAmount * progress
 
-        // Translate first so rotation stays around the hex center in place
         hex.$el.style.transform = `translate3d(${hex.baseX}px, ${hex.baseY + dy}px, 0) rotate(${rotate}deg)`
+    }
+
+    /**
+     * @param {{$mouse: HTMLElement, mouseX: number}} hex
+     */
+    applyMouseTransform(hex) {
+        hex.$mouse.style.transform = `translate3d(${hex.mouseX}px, 0, 0)`
     }
 
     /**

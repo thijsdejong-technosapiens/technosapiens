@@ -712,7 +712,7 @@
         text-align: center;
         font-size: 0.875rem;
         line-height: 1.4;
-        color: var(--ts-color-text, black);
+        color: var(--ts-color-text-inverse, white);
         opacity: 0.7;
 
         &[hidden] {
