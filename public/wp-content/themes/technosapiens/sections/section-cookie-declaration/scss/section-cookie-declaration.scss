@@ -3,11 +3,97 @@
 
 .section-cookie-declaration {
     $self: &;
+    color: var(--ts-color-text-inverse, white);
 
     &__container {
         z-index: 2;
         width: 100%;
         max-width: 100%;
         min-width: 0;
+    }
+
+    a {
+        color: var(--ts-color-text-inverse, white);
+        text-decoration: underline;
+        text-underline-offset: 0.15em;
+        transition: opacity var(--ts-duration-base, 0.25s) var(--ts-easing-standard, ease);
+
+        &:hover,
+        &:focus-visible {
+            opacity: 0.7;
+        }
+    }
+
+    p,
+    li,
+    td,
+    th,
+    span,
+    div {
+        color: inherit;
+    }
+
+    ul,
+    ol {
+        padding-left: 1.5rem;
+        margin: 0 0 var(--ts-space-4, 1rem);
+    }
+
+    ul {
+        list-style: disc outside;
+    }
+
+    ol {
+        list-style: decimal outside;
+    }
+
+    li {
+        padding-left: 0.25rem;
+
+        &::marker {
+            color: inherit;
+        }
+
+        + li {
+            margin-top: 0.75rem;
+        }
+    }
+
+    hr {
+        border: 0;
+        border-top: 1px solid var(--ts-color-border, lightgrey);
+        margin: var(--ts-space-4, 1rem) 0;
+    }
+
+    // Cookiebot injects its own stylesheet; higher specificity overrides border/text defaults.
+    .CookieDeclaration {
+        color: inherit;
+    }
+
+    .CookieDeclarationType {
+        border-color: var(--ts-color-border, lightgrey);
+        overflow-x: auto;
+    }
+
+    .CookieDeclarationTypeHeader,
+    .CookieDeclarationTableHeader {
+        color: var(--ts-color-text-inverse, white);
+    }
+
+    .CookieDeclarationTableHeader,
+    .CookieDeclarationTableCell {
+        border-bottom-color: var(--ts-color-border, lightgrey);
+        color: inherit;
+    }
+
+    .CookieDeclarationTable {
+        color: inherit;
+        max-width: 100%;
+    }
+
+    #CookieDeclarationChangeConsent,
+    #CookieDeclarationUserStatusPanel,
+    #CookieDeclarationDoNotSell {
+        color: inherit;
     }
 }

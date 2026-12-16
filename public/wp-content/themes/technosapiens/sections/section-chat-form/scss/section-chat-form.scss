@@ -3,8 +3,16 @@
 .section-chat-form {
     $self: &;
 
+    // Keep decorative card frames from expanding page scroll width on mobile
+    overflow-x: clip;
+
     // Shared horizontal inset for composer + transcript (fixed L/R, not margin auto).
-    --section-chat-form-chat-inline: 5.5rem;
+    // Mobile: flush with card-body so the input stays usable; desktop keeps the inset.
+    --section-chat-form-chat-inline: 0rem;
+
+    @include mixins.mq-up(md) {
+        --section-chat-form-chat-inline: 5.5rem;
+    }
 
     &__container {
         display: flex;
@@ -27,7 +35,8 @@
         flex-direction: column;
         width: 100%;
         max-width: 79rem;
-        padding: 2.5rem 1rem 2rem;
+        // Horizontal padding must cover card-line negative offsets (pink right: -2.3rem)
+        padding: 2.5rem 2.5rem 2rem;
         margin: 0 auto;
     }
 
@@ -704,7 +713,12 @@
     }
 
     &__topic-label {
-        white-space: nowrap;
+        white-space: normal;
+        text-align: left;
+
+        @include mixins.mq-up(md) {
+            white-space: nowrap;
+        }
     }
 
     &__hint {

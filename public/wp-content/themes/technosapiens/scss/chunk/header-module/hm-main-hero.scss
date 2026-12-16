@@ -8,11 +8,10 @@
     align-items: flex-start;
     width: 100%;
     min-height: auto;
-    margin: 0 auto var(--ts-space-8, 2rem) auto;
+    margin: 0 auto;
 
     @include mixins.mq-up(md) {
         min-height: 27.3rem;
-        margin-bottom: 0;
     }
 
     &__background {

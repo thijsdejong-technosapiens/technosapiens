@@ -1,6 +1,11 @@
 @use "../util/util-variables" as vars;
 @use "../util/util-mixins" as mixins;
 
+// Above .floating-hexagons (999) and .ts-header (1000); badge is injected on body
+.grecaptcha-badge {
+    z-index: var(--ts-z-index-toast, 1100);
+}
+
 .gform_wrapper {
     display: block !important;
 
@@ -542,6 +547,23 @@
         body & {
             grid-column-gap: calc((var(--ts-space-8, 2rem) / 3) * 2);
             grid-row-gap: calc((var(--ts-space-8, 2rem) / 3) * 2);
+        }
+    }
+
+    // Stack all field widths full-bleed below md (GF half/third/etc. only from md up)
+    @include mixins.mq-down(md) {
+        &.gravity-theme .gform_fields {
+            body & {
+                .gfield {
+                    grid-column: 1 / -1;
+                    width: 100%;
+                }
+            }
+        }
+
+        .ginput_complex > * {
+            min-width: 100%;
+            width: 100%;
         }
     }
 

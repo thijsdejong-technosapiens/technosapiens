@@ -4,8 +4,16 @@
     $hoverEasing: cubic-bezier(0.23, 1, 0.32, 1);
     $returnEasing: cubic-bezier(0.445, 0.05, 0.55, 0.95);
 
+    // Keep decorative card frames / 3D hover from expanding page scroll width
+    overflow-x: clip;
+
     .container {
-        padding-inline: var(--ts-space-8, 2rem);
+        // Match default .container gutter on mobile; extra room for frames lives on card-wrap
+        padding-inline: calc(var(--ts-space-8, 2rem) / 2);
+
+        @include mixins.mq-up(md) {
+            padding-inline: var(--ts-space-8, 2rem);
+        }
     }
 
     &__title {
@@ -20,7 +28,12 @@
 
     &__grid {
         padding-top: calc(1rem + var(--section-cards-ladder-offset, 0rem));
+        padding-inline: 1rem;
         row-gap: var(--ts-space-8, 2rem);
+
+        @include mixins.mq-up(md) {
+            padding-inline: 0;
+        }
     }
 
     &__card-wrap {

@@ -1,7 +1,8 @@
 @use "../util/util-mixins" as mixins;
 
 .site-footer{
-    padding: 2rem 2rem 3rem 2rem;
+    // Horizontal gutters come from .container; avoid stacking extra side padding
+    padding: 2rem 0 3rem;
     padding-bottom: calc(3rem + var(--ts-mobile-navigation-clearance, 0rem));
     margin-top: auto;
     color: var(--ts-font-color-cream, #F6F3EB);
@@ -10,7 +11,8 @@
 
     @include mixins.mq-up(xl) {
         text-align: left;
-        padding: 4rem 2rem;
+        padding: 4rem 0;
+        padding-bottom: calc(4rem + var(--ts-mobile-navigation-clearance, 0rem));
     }
 
     &__row {        
