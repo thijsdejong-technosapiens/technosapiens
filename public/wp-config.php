@@ -115,9 +115,13 @@ define('DISABLE_WP_CRON', false);
 /** Prevent concatenate scripts in the admin **/
 define('CONCATENATE_SCRIPTS', false);
 
-/** Disable auto-update **/
-define('AUTOMATIC_UPDATER_DISABLED', true);
-define('WP_AUTO_UPDATE_CORE', false);
+/** Auto-updates: AUTO_UPDATE_CORE=false|minor|true in .env */
+$autoUpdateCore = getenv('AUTO_UPDATE_CORE') ?: 'false';
+define('AUTOMATIC_UPDATER_DISABLED', $autoUpdateCore === 'false');
+define(
+    'WP_AUTO_UPDATE_CORE',
+    $autoUpdateCore === 'minor' ? 'minor' : ($autoUpdateCore === 'true')
+);
 
 /** Set default theme **/
 define('WP_DEFAULT_THEME', getenv('THEME'));

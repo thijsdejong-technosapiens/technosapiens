@@ -89,8 +89,7 @@ class ThemeOptimization extends Singleton {
             //remove site status tests which should not be tested within our theme
             add_filter('site_status_tests', [$this, 'filterSiteStatusTests']);
 
-            //remove update core, theme and plugin notices
-            add_filter('pre_site_transient_update_core', [$this, 'removeUpdateNotices']);
+            // Keep plugin/theme update notices hidden; core checks stay enabled for minor auto-updates
             add_filter('pre_site_transient_update_themes', [$this, 'removeUpdateNotices']);
             add_filter('pre_site_transient_update_plugins', [$this, 'removeUpdateNotices']);
 
