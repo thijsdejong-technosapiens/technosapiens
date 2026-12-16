@@ -28,6 +28,7 @@ class ThemeSettings extends Singleton {
                 'menu_title' => __("Theme settings", Theme::TEXT_DOMAIN),
                 'redirect' => false,
                 'menu_slug' => self::MENU_SLUG,
+                'capability' => 'manage_options',
             ]);
         }
     }

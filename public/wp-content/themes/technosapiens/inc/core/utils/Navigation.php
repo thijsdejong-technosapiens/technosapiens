@@ -65,10 +65,9 @@ class Navigation {
         //build the menu (hierarchy) from flat $rows traversable
         foreach ($rows as $index => $row) {
 
-            //prevent logged-in users from seeing private pages in menu
-            if (!is_user_logged_in() && $row->object_id) {
-                $post = get_post($row->object_id);
-                if (is_a($post, '\WP_Post') && in_array($post->post_status, ['private', 'pending', 'draft'])) {
+            //hide menu items the current user cannot read (anonymous and low-privilege alike)
+            if (!empty($row->object_id) && isset($row->type) && $row->type === 'post_type') {
+                if (!current_user_can('read_post', (int) $row->object_id)) {
                     unset($rows[$index]);
                     continue;
                 }

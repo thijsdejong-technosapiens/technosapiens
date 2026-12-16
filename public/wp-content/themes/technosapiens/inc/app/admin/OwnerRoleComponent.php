@@ -31,6 +31,7 @@ class OwnerRoleComponent extends Singleton {
         //don't allow any plugin-related actions
         'activate_plugins',
         'delete_plugins',
+        'edit_plugins',
         'install_plugins',
         'update_plugins',
 
@@ -149,7 +150,7 @@ class OwnerRoleComponent extends Singleton {
      * @return array Modified capabilities.
      */
     public function disableEditRemoveAdminUsers(array $caps, string $cap, int $userId, array $args): array {
-        if (is_admin() && in_array($cap, ['edit_user', 'delete_user']) && isset($args[0]) && self::isOwner()) {
+        if (in_array($cap, ['edit_user', 'delete_user'], true) && isset($args[0]) && self::isOwner()) {
             $otherUser = get_userdata($args[0]);
             if (is_a($otherUser, '\WP_User') && in_array('administrator', $otherUser->roles)) $caps[] = 'do_not_allow';
         }

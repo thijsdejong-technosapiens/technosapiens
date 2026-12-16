@@ -761,12 +761,12 @@ abstract class PostTypeFactory extends Singleton {
         $data->date = date_i18n(get_option('date_format', 'j F Y'), strtotime(get_the_date('Y-m-d', $postId)));
 
         //handle title
-        $data->title = html_entity_decode($post->post_title);
+        $data->title = $post->post_title;
 
         //handle excerpt
         $limit = static::SETTINGS_CLASS && method_exists(static::SETTINGS_CLASS, 'getExcerptLimit') ? static::SETTINGS_CLASS::getExcerptLimit() : 15;
-        $data->excerpt = html_entity_decode(wp_trim_words(do_blocks($post->post_excerpt), $limit));
-        if (empty($data->excerpt)) $data->excerpt = html_entity_decode(wp_trim_words(do_shortcode($post->post_content), $limit));
+        $data->excerpt = wp_trim_words(do_blocks($post->post_excerpt), $limit);
+        if (empty($data->excerpt)) $data->excerpt = wp_trim_words(do_shortcode($post->post_content), $limit);
 
         //handle link
         $data->link = static::featureEnabled('enableSingle') ? get_the_permalink($postId) : '';

@@ -97,6 +97,7 @@ abstract class PostTypeSettingsFactory extends Singleton {
             'menu_slug' => self::menuSlug(),
             'post_id' => self::menuSlug(),
             'parent_slug' => sprintf('edit.php?post_type=%s', self::type()),
+            'capability' => 'manage_options',
         ]);
     }
 

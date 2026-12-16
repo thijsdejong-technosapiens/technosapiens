@@ -25,7 +25,8 @@ class GFMailSettings extends Singleton {
             'menu_title' => __("Mail templates", Theme::TEXT_DOMAIN),
             'menu_slug' => self::MENU_SLUG,
             'post_id' => self::MENU_SLUG,
-            'parent_slug' => 'gf_edit_forms'
+            'parent_slug' => 'gf_edit_forms',
+            'capability' => 'manage_options',
         ]);
     }
 

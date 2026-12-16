@@ -55,7 +55,12 @@ final class StaticBlockPostType extends PostTypeFactory {
 
         $blockHtml = '';
         $post = get_post($postId);
-        if ($post instanceof \WP_Post && $post->post_type === self::TYPE) {
+        if (
+            $post instanceof \WP_Post
+            && $post->post_type === self::TYPE
+            && $post->post_status === 'publish'
+            && !post_password_required($post)
+        ) {
             self::addPostToOtherPosts($post);
             $blockHtml = self::getBlockHtml($post);
         }

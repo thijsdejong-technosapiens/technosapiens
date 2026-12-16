@@ -68,14 +68,14 @@ $triggerIconHref = apply_filters('ts_tcwc_level2_trigger_icon_href', ICON_PATH .
                             data-mm-item="<?php echo $levelOneLink->id; ?>"
                             <?php if ($levelOneLink->hasChildren): ?>data-mm-has-submenu="true"<?php endif; ?>>
 
-                            <a href="<?php echo $levelOneLink->link; ?>"
+                            <a href="<?php echo esc_url($levelOneLink->link); ?>"
                                class="tcwc-preset__link<?php if (!empty($levelOneLink->isCurrent)): ?> tcwc-preset__link--current<?php endif; ?>"
-                               <?php if ($levelOneLink->target !== '_self'): ?>target="<?php echo $levelOneLink->target; ?>" <?php endif; ?>
-                               <?php if (!empty($levelOneLink->rel)): ?>rel="<?php echo $levelOneLink->rel; ?>" <?php endif; ?>
+                               <?php if ($levelOneLink->target !== '_self'): ?>target="<?php echo esc_attr($levelOneLink->target); ?>" <?php endif; ?>
+                               <?php if (!empty($levelOneLink->rel)): ?>rel="<?php echo esc_attr($levelOneLink->rel); ?>" <?php endif; ?>
                                <?php if (!empty($levelOneLink->isCurrent)): ?>aria-current="page" <?php endif; ?>>
 
                                     <span class="tcwc-preset__link-text">
-                                        <?php echo $levelOneLink->label; ?>
+                                        <?php echo esc_html($levelOneLink->label); ?>
                                         <?php if ($levelOneLink->target === '_blank'): ?>
                                             <?php echo WcagComponent::getSrLinkOpensInNewTabHtml(); ?>
                                         <?php endif; ?>
@@ -126,8 +126,8 @@ $triggerIconHref = apply_filters('ts_tcwc_level2_trigger_icon_href', ICON_PATH .
                             <?php if ($parentLevelOneLink->link && $parentLevelOneLink->link !== '#'): ?>
                                 <a href="<?php echo esc_url($parentLevelOneLink->link); ?>"
                                    class="tcwc-preset__parent-title-link tcwc-preset__link<?php if (!empty($parentLevelOneLink->isCurrent)): ?> tcwc-preset__link--current<?php endif; ?>"
-                                   <?php if ($parentLevelOneLink->target !== '_self'): ?>target="<?php echo $parentLevelOneLink->target; ?>" <?php endif; ?>
-                                   <?php if (!empty($parentLevelOneLink->rel)): ?>rel="<?php echo $parentLevelOneLink->rel; ?>" <?php endif; ?>
+                                   <?php if ($parentLevelOneLink->target !== '_self'): ?>target="<?php echo esc_attr($parentLevelOneLink->target); ?>" <?php endif; ?>
+                                   <?php if (!empty($parentLevelOneLink->rel)): ?>rel="<?php echo esc_attr($parentLevelOneLink->rel); ?>" <?php endif; ?>
                                    <?php if (!empty($parentLevelOneLink->isCurrent)): ?>aria-current="page" <?php endif; ?>>
                                     <span class="tcwc-preset__parent-title-text h5">
                                         <?php echo esc_html($parentLevelOneLink->label); ?>
@@ -168,14 +168,14 @@ $triggerIconHref = apply_filters('ts_tcwc_level2_trigger_icon_href', ICON_PATH .
 
                             <li class="<?php echo implode(' ', $levelTwoItemClasses); ?>">
 
-                                <a href="<?php echo $levelTwoItem->link; ?>"
+                                <a href="<?php echo esc_url($levelTwoItem->link); ?>"
                                    class="tcwc-preset__link<?php if (!empty($levelTwoItem->isCurrent)): ?> tcwc-preset__link--current<?php endif; ?>"
-                                   <?php if ($levelTwoItem->target !== '_self'): ?>target="<?php echo $levelTwoItem->target; ?>" <?php endif; ?>
-                                   <?php if (!empty($levelTwoItem->rel)): ?>rel="<?php echo $levelTwoItem->rel; ?>" <?php endif; ?>
+                                   <?php if ($levelTwoItem->target !== '_self'): ?>target="<?php echo esc_attr($levelTwoItem->target); ?>" <?php endif; ?>
+                                   <?php if (!empty($levelTwoItem->rel)): ?>rel="<?php echo esc_attr($levelTwoItem->rel); ?>" <?php endif; ?>
                                    <?php if (!empty($levelTwoItem->isCurrent)): ?>aria-current="page" <?php endif; ?>>
 
                                     <span class="tcwc-preset__link-text">
-                                        <?php echo $levelTwoItem->label; ?>
+                                        <?php echo esc_html($levelTwoItem->label); ?>
                                         <?php if ($levelTwoItem->target === '_blank'): ?>
                                             <?php echo WcagComponent::getSrLinkOpensInNewTabHtml(); ?>
                                         <?php endif; ?>

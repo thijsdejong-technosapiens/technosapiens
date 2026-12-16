@@ -158,11 +158,11 @@ class SearchComponent extends Singleton {
         $data->id = $postId;
 
         //add post title
-        $data->title = html_entity_decode(get_the_title($postId));
+        $data->title = get_the_title($postId);
 
         //add slug
         $post = get_post($postId);
-        $data->slug = html_entity_decode($post->post_name);
+        $data->slug = $post->post_name;
 
         //get post type
         $postType = get_post_type($postId);
@@ -183,14 +183,14 @@ class SearchComponent extends Singleton {
 
         //handle excerpt
         $excerptLimit = SearchSettings::getInstance()->getExcerptLimit();
-        $data->excerpt = html_entity_decode(wp_trim_words(do_blocks(get_the_excerpt($postId)), $excerptLimit));
+        $data->excerpt = wp_trim_words(do_blocks(get_the_excerpt($postId)), $excerptLimit);
 
         //if no excerpt was set, use a part of the post body as excerpt
         if (empty($data->excerpt)) {
             $content = get_the_content($postId);
             $excludedBlocks = apply_filters('ts_search_excerpt_excluded_blocks', ['acf/block-form']);
             $content = Gutenberg::excludeBlocksFromPostContent($content, $excludedBlocks);
-            $data->excerpt = html_entity_decode(wp_trim_words(do_shortcode(do_blocks($content)), $excerptLimit));
+            $data->excerpt = wp_trim_words(do_shortcode(do_blocks($content)), $excerptLimit);
         }
 
         //add link
@@ -325,7 +325,7 @@ class SearchComponent extends Singleton {
      * @return string
      */
     public static function filterSearchLink(string $link, string $search = ''): string {
-        return trailingslashit(Link::getHomePageUrl()) . '?' . self::getSearchQueryParam() . '=' . $search;
+        return trailingslashit(Link::getHomePageUrl()) . '?' . self::getSearchQueryParam() . '=' . rawurlencode($search);
     }
 
     /**

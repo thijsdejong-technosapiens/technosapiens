@@ -24,6 +24,9 @@ if (in_array($rawActiveType, array_merge(SearchComponent::getInstance()->searcha
 //bail if not enabled or no results
 if (!SearchSettings::getInstance()->isFilterByPostTypeEnabled() || $resultCountsPerType['all'] === 0) return false;
 
+$searchHomeUrl = trailingslashit(Link::getHomePageUrl());
+$allResultsUrl = esc_url(add_query_arg(SearchComponent::getSearchQueryParam(), $query, $searchHomeUrl) . '#search-results');
+
 ?>
 
 <div class="archive-filters container">
@@ -38,15 +41,22 @@ if (!SearchSettings::getInstance()->isFilterByPostTypeEnabled() || $resultCounts
                     id="category-filter">
 
                 <option
-                    value="<?php echo Link::getHomePageUrl() . '/?' . SearchComponent::getSearchQueryParam() . '=' . $query ?>#search-results"<?php echo($activeType !== 'search' ? ' selected' : ''); ?>>
+                    value="<?php echo $allResultsUrl; ?>"<?php echo($activeType !== 'search' ? ' selected' : ''); ?>>
                     <?php echo sprintf(__("Show all (%1d)", SearchPlugin::TEXT_DOMAIN), $resultCountsPerType['all']); ?>
                 </option>
 
                 <?php foreach (SearchComponent::getInstance()->searchablePostTypes as $type) : ?>
                     <?php if (isset($resultCountsPerType[$type]) && $resultCountsPerType[$type] > 0): ?>
+                        <?php
+                        $typeResultsUrl = esc_url(add_query_arg([
+                            SearchComponent::getSearchQueryParam() => $query,
+                            SearchComponent::getSearchTypeParam() => $type,
+                            'ccAC' => '1',
+                        ], $searchHomeUrl) . '#search-results');
+                        ?>
                         <option
-                            value="<?php echo Link::getHomePageUrl() . '/?' . SearchComponent::getSearchQueryParam() . '=' . $query . '&' . SearchComponent::getSearchTypeParam() . '=' . $type . '&ccAC=1#search-results'; ?>"<?php echo $activeType === $type ? ' selected' : ''; ?>>
-                            <?php echo SearchComponent::postTypeToLabel($type, true) . ' (' . $resultCountsPerType[$type] . ')'; ?>
+                            value="<?php echo $typeResultsUrl; ?>"<?php echo $activeType === $type ? ' selected' : ''; ?>>
+                            <?php echo esc_html(SearchComponent::postTypeToLabel($type, true) . ' (' . $resultCountsPerType[$type] . ')'); ?>
                         </option>
                     <?php endif; ?>
                 <?php endforeach; ?>
@@ -61,12 +71,12 @@ if (!SearchSettings::getInstance()->isFilterByPostTypeEnabled() || $resultCounts
 
                 <li class="archive-filters__item">
 
-                    <a href="<?php echo Link::getHomePageUrl() . '/?' . SearchComponent::getSearchQueryParam() . '=' . $query . '#search-results' ?>"
+                    <a href="<?php echo $allResultsUrl; ?>"
                        class="archive-filters__button archive-filters__button--all <?php echo($activeType === 'search' ? 'archive-filters__button--active' : ''); ?>"
                        <?php echo($activeType === 'search' ? 'aria-current="page"' : ''); ?>>
                         <span
                             class="archive-filters__button-label"><?php _e('Show all', SearchPlugin::TEXT_DOMAIN); ?></span>
-                        <small class="archive-filters__button-count"><?php echo $resultCountsPerType['all']; ?></small>
+                        <small class="archive-filters__button-count"><?php echo esc_html((string) $resultCountsPerType['all']); ?></small>
                     </a>
 
                 </li>
@@ -74,17 +84,24 @@ if (!SearchSettings::getInstance()->isFilterByPostTypeEnabled() || $resultCounts
                 <?php foreach (SearchComponent::getInstance()->searchablePostTypes as $type) : ?>
 
                     <?php if (isset($resultCountsPerType[$type]) && $resultCountsPerType[$type] > 0): ?>
+                        <?php
+                        $typeResultsUrl = esc_url(add_query_arg([
+                            SearchComponent::getSearchQueryParam() => $query,
+                            SearchComponent::getSearchTypeParam() => $type,
+                            'ccAC' => '1',
+                        ], $searchHomeUrl) . '#search-results');
+                        ?>
 
                         <li class="archive-filters__item">
 
-                            <a href="<?php echo Link::getHomePageUrl() . '/?' . SearchComponent::getSearchQueryParam() . '=' . $query . '&' . SearchComponent::getSearchTypeParam() . '=' . $type . '&ccAC=1#search-results'; ?>"
+                            <a href="<?php echo $typeResultsUrl; ?>"
                                class="archive-filters__button <?php echo($activeType === $type ? 'archive-filters__button--active' : ''); ?>"
                                <?php echo($activeType === $type ? 'aria-current="page"' : ''); ?>>
                                 <span class="archive-filters__button-label">
-                                    <?php echo SearchComponent::postTypeToLabel($type); ?>
+                                    <?php echo esc_html(SearchComponent::postTypeToLabel($type)); ?>
                                 </span>
                                 <small class="archive-filters__button-count">
-                                    <?php echo $resultCountsPerType[$type]; ?>
+                                    <?php echo esc_html((string) $resultCountsPerType[$type]); ?>
                                 </small>
                             </a>
 

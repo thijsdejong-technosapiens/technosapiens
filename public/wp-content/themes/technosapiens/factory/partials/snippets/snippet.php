@@ -66,16 +66,16 @@ if ($data->imageId) $imageHtml = Image::render([
 
                 <span class="snippet-default__title h5">
                     <?php if ($data->link): ?>
-                        <a href="<?php echo $data->link; ?>"
+                        <a href="<?php echo esc_url($data->link); ?>"
                        <?php echo($is_preview ? 'onclick="return false"' : ''); ?>
                            draggable="false"
                            target="_self"
                            class="snippet-default__link"
                            data-role="primary-link">
-                        <?php echo $data->title; ?>
+                        <?php echo esc_html($data->title); ?>
                     </a>
                     <?php else: ?>
-                        <?php echo $data->title; ?>
+                        <?php echo esc_html($data->title); ?>
                     <?php endif; ?>
                 </span>
 
@@ -85,7 +85,7 @@ if ($data->imageId) $imageHtml = Image::render([
 
                 <?php if ($data->date && $factoryClass::featureEnabled('enableVisiblePostDates')): ?>
                     <time class="snippet-default__date">
-                        <?php echo $data->date; ?>
+                        <?php echo esc_html($data->date); ?>
                     </time>
                 <?php endif; ?>
 
@@ -95,7 +95,7 @@ if ($data->imageId) $imageHtml = Image::render([
 
                 <?php if ($data->excerpt): ?>
                     <p class="snippet-default__excerpt">
-                        <?php echo $data->excerpt; ?>
+                        <?php echo esc_html($data->excerpt); ?>
                     </p>
                 <?php endif; ?>
 

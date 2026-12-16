@@ -96,10 +96,6 @@ class MainHeroPreset extends Singleton {
 
         //handle heading text
         $data->headingText = get_field('hm_heading_text', $acfKey) ?: '';
-        preg_match_all('/\{\{(.*?)\}\}/m', $data->headingText, $matches, PREG_SET_ORDER, 0);
-        if ($matches && count($matches) > 0) {
-            foreach ($matches as $match) $data->headingText = str_replace($match[0], '<span class="text-color-primary">' . $match[1] . '</span>', $data->headingText);
-        }
 
         //handle option to remove bottom spacing
         $data->removeAutomaticHeading = get_field('hm_disable_automatic_heading', $acfKey) ?: false;
@@ -120,16 +116,28 @@ class MainHeroPreset extends Singleton {
         }
 
         if ($data->headingText) {
-            $data->headingText = do_shortcode($data->headingText);
+            $highlights = [];
+            $highlightIndex = 0;
+            $data->headingText = preg_replace_callback('/\{\{(.*?)\}\}/m', function ($match) use (&$highlights, &$highlightIndex) {
+                $token = "\0HM{$highlightIndex}\0";
+                $highlights[$token] = '<span class="text-color-primary">' . esc_html($match[1]) . '</span>';
+                $highlightIndex++;
+                return $token;
+            }, $data->headingText);
+            $data->headingText = esc_html($data->headingText);
+            if ($highlights) {
+                $data->headingText = str_replace(array_keys($highlights), array_values($highlights), $data->headingText);
+            }
         }
 
         //handle heading tag
-        $data->headingTag = get_field('hm_heading_tag', $acfKey) ?: 'h1';
+        $headingTag = get_field('hm_heading_tag', $acfKey) ?: 'h1';
+        $data->headingTag = in_array($headingTag, ['h1', 'h2', 'h3', 'h4', 'h5', 'h6'], true) ? $headingTag : 'h1';
 
         //handle sub heading
         $data->subHeading = get_field('hm_sub_heading', $acfKey) ?: '';
         if ($data->subHeading) {
-            $data->subHeading = do_shortcode($data->subHeading);
+            $data->subHeading = esc_html($data->subHeading);
         }
 
         //handle content

@@ -2,7 +2,6 @@
 
 namespace TechnoSapiens;
 
-use TechnoSapiens\Core\Formatting;
 use TechnoSapiens\Core\Partial;
 use TechnoSapiens\Core\Singleton;
 
@@ -107,8 +106,9 @@ class GravityFormMailComponent extends Singleton {
     public static function filterGravityFormMail(array $email, string $messageFormat, array $notification, array $lead): array {
         $template = $notification['email_template'] ?? '';
         $disableAllFields = $notification['disableTemplateAllFields'] ?? '0' === '1';
+        $allowedTemplates = ['admin', 'customer'];
 
-        if ($template && $template !== 'default') {
+        if ($template && in_array($template, $allowedTemplates, true)) {
 
             //get form by id
             $form = \GFAPI::get_form($lead['form_id']);
@@ -163,7 +163,7 @@ class GravityFormMailComponent extends Singleton {
                     $emailHtml = Partial::render('email/php/gf-' . $template, [
                         'formTitle' => $form['title'],
                         'formSubject' => $email['subject'] ?: '',
-                        'formMessage' => Formatting::toHtml(\GFCommon::replace_variables(str_replace('{all_fields}', '', $notification['message']), $form, $lead, false, true, false)),
+                        'formMessage' => wp_kses_post(\GFCommon::replace_variables(str_replace('{all_fields}', '', $notification['message']), $form, $lead, false, true, false)),
                         'formValues' => $formValues,
                         'showAllFields' => !$disableAllFields
                     ], false);

@@ -36,6 +36,13 @@ class RobotsTxtComponent extends Singleton {
      * @return string
      */
     public static function filterRobotsTxtOutput(string $output = '', bool $public = true): string {
+        if (!$public) {
+            return self::renderLines([
+                'User-agent: *',
+                'Disallow: /',
+            ]);
+        }
+
         //reset robots.txt
         $output = '';
 
@@ -103,22 +110,12 @@ class RobotsTxtComponent extends Singleton {
      * @return string
      */
     public static function getSitemap(): string {
-        $homeUrls = [];
+        $homeUrl = get_home_url();
 
-        if (is_multisite()) {
-            $sites = get_sites();
-            foreach ($sites as $site) $homeUrls[] = get_home_url($site->blog_id);
-        } else {
-            $homeUrls[] = get_home_url();
-        }
-
-        $sitemapLines = ["# Sitemaps",];
-
-        foreach ($homeUrls as $homeUrl) {
-            $sitemapLines[] = "Sitemap: $homeUrl/sitemap_index.xml";
-        }
-
-        return self::renderLines($sitemapLines);
+        return self::renderLines([
+            '# Sitemaps',
+            "Sitemap: $homeUrl/sitemap_index.xml",
+        ]);
     }
 
     /**

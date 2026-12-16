@@ -116,7 +116,7 @@ class MegaMenuUsageResolver extends Singleton {
     /**
      * Check if a mega menu post is visible on the frontend
      * - publish: visible to everyone
-     * - private: visible to logged-in users
+     * - private: visible when the current user can read that post
      * @param int $mmId
      * @return bool
      */
@@ -124,7 +124,7 @@ class MegaMenuUsageResolver extends Singleton {
         if ($mmId <= 0) return false;
         $status = get_post_status($mmId);
         if ($status === 'publish') return true;
-        if ($status === 'private') return is_user_logged_in();
+        if ($status === 'private') return current_user_can('read_post', $mmId);
         return false;
     }
 }

@@ -21,12 +21,17 @@ if (!$hasPrimaryItems && !$hasSecondaryItems) return false;
     <ul class="admin-bar-light__list">
         <?php if ($hasPrimaryItems): ?>
             <?php foreach ($primaryItems as $primaryItem): ?>
-                <?php $label = !empty($primaryItem->label) ? $primaryItem->label : __('N/A', Core::TEXT_DOMAIN); ?>
+                <?php
+                $label = !empty($primaryItem->label) ? $primaryItem->label : __('N/A', Core::TEXT_DOMAIN);
+                $title = !empty($primaryItem->title) ? $primaryItem->title : $label;
+                $href = !empty($primaryItem->href) ? $primaryItem->href : '#';
+                $target = (!empty($primaryItem->target) && in_array($primaryItem->target, ['_self', '_blank'], true)) ? $primaryItem->target : '_self';
+                ?>
                 <li class="admin-bar-light__item">
                     <a class="admin-bar-light__link admin-bar-light__link--style-primary"
-                       title="<?php echo !empty($primaryItem->title) ? $primaryItem->title : $label; ?>"
-                       href="<?php echo !empty($primaryItem->href) ? $primaryItem->href : '#'; ?>"
-                       target="<?php echo !empty($primaryItem->target) ? $primaryItem->target : '_self'; ?>">
+                       title="<?php echo esc_attr($title); ?>"
+                       href="<?php echo esc_url($href); ?>"
+                       target="<?php echo esc_attr($target); ?>">
                         <?php if (!empty($primaryItem->icon_data)): ?>
                             <span class="admin-bar-light__link-icon-container" role="presentation">
                                 <?php if ($primaryItem->icon_data['type'] === 'dashicon'): ?>
@@ -40,12 +45,12 @@ if (!$hasPrimaryItems && !$hasSecondaryItems) return false;
                         <?php elseif (!empty($primaryItem->icon)): ?>
                             <span class="admin-bar-light__link-icon-container" role="presentation">
                                 <svg class="admin-bar-light__link-icon">
-                                    <use xlink:href="<?php echo WCP_ICON_PATH . $primaryItem->icon; ?>"/>
+                                    <use xlink:href="<?php echo esc_attr(WCP_ICON_PATH . $primaryItem->icon); ?>"/>
                                 </svg>
                             </span>
                         <?php endif; ?>
                         <span class="admin-bar-light__link-text">
-                            <?php echo $label; ?>
+                            <?php echo esc_html($label); ?>
                         </span>
                     </a>
                 </li>
@@ -71,16 +76,21 @@ if (!$hasPrimaryItems && !$hasSecondaryItems) return false;
                         <?php if (!empty($secondaryItem->heading)): ?>
                             <li class="admin-bar-light__item">
                                 <strong class="admin-bar-light__heading admin-bar-light__heading--style-secondary">
-                                    <?php echo $secondaryItem->heading; ?>
+                                    <?php echo esc_html($secondaryItem->heading); ?>
                                 </strong>
                             </li>
                         <?php else: ?>
-                            <?php $label = !empty($secondaryItem->label) ? $secondaryItem->label : __('N/A', Core::TEXT_DOMAIN); ?>
+                            <?php
+                            $label = !empty($secondaryItem->label) ? $secondaryItem->label : __('N/A', Core::TEXT_DOMAIN);
+                            $title = !empty($secondaryItem->title) ? $secondaryItem->title : $label;
+                            $href = !empty($secondaryItem->href) ? $secondaryItem->href : '#';
+                            $target = (!empty($secondaryItem->target) && in_array($secondaryItem->target, ['_self', '_blank'], true)) ? $secondaryItem->target : '_self';
+                            ?>
                             <li class="admin-bar-light__item">
                                 <a class="admin-bar-light__link admin-bar-light__link--style-secondary"
-                                   title="<?php echo !empty($secondaryItem->title) ? $secondaryItem->title : $label; ?>"
-                                   href="<?php echo !empty($secondaryItem->href) ? $secondaryItem->href : '#'; ?>"
-                                   target="<?php echo !empty($secondaryItem->target) ? $secondaryItem->target : '_self'; ?>">
+                                   title="<?php echo esc_attr($title); ?>"
+                                   href="<?php echo esc_url($href); ?>"
+                                   target="<?php echo esc_attr($target); ?>">
                                     <?php if (!empty($secondaryItem->icon_data)): ?>
                                         <span class="admin-bar-light__link-icon-container" role="presentation">
                                             <?php if ($secondaryItem->icon_data['type'] === 'dashicon'): ?>
@@ -94,12 +104,12 @@ if (!$hasPrimaryItems && !$hasSecondaryItems) return false;
                                     <?php elseif (!empty($secondaryItem->icon)): ?>
                                         <span class="admin-bar-light__link-icon-container" role="presentation">
                                         <svg class="admin-bar-light__link-icon">
-                                            <use xlink:href="<?php echo WCP_ICON_PATH . $secondaryItem->icon; ?>"/>
+                                            <use xlink:href="<?php echo esc_attr(WCP_ICON_PATH . $secondaryItem->icon); ?>"/>
                                         </svg>
                                     </span>
                                     <?php endif; ?>
                                     <span class="admin-bar-light__link-text">
-                                    <?php echo $label; ?>
+                                    <?php echo esc_html($label); ?>
                                 </span>
                                 </a>
                             </li>

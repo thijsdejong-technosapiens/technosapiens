@@ -30,11 +30,11 @@ if ($data === false) return false;
         <div class="snippet-search__inner-top">
 
             <span class="snippet-search__title h4">
-                <a href="<?php echo $data->link; ?>"
+                <a href="<?php echo esc_url($data->link); ?>"
                    target="_self"
                    class="snippet-search__link"
                    data-role="primary-link">
-                    <?php echo(!empty($data->title) ? $data->title : $data->slug); ?>
+                    <?php echo esc_html(!empty($data->title) ? $data->title : $data->slug); ?>
                 </a>
             </span>
 
@@ -45,7 +45,7 @@ if ($data === false) return false;
                     <?php foreach ($data->labels as $index => $label): ?>
 
                         <li class="snippet-search__label">
-                            <?php echo $label; ?>
+                            <?php echo esc_html($label); ?>
                         </li>
 
                         <?php if (($index + 1) !== count($data->labels)): ?>
@@ -60,7 +60,7 @@ if ($data === false) return false;
 
             <?php if ($data->excerpt): ?>
                 <p class="snippet-search__excerpt">
-                    <?php echo $data->excerpt; ?>
+                    <?php echo esc_html($data->excerpt); ?>
                 </p>
             <?php endif; ?>
 

@@ -58,6 +58,7 @@ class SearchSettings extends Singleton {
                 'menu_slug' => self::MENU_SLUG,
                 'post_id' => self::MENU_SLUG,
                 'parent_slug' => ThemeSettings::MENU_SLUG,
+                'capability' => 'manage_options',
             ]);
         }
 
