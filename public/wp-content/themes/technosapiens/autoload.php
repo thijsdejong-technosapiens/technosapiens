@@ -91,12 +91,27 @@ foreach ($directoriesToRequire as $directory) {
 
     $directoryFiles = scandir($directory);
     if ($directoryFiles) {
+        $phpFiles = [];
         foreach ($directoryFiles as $directoryFile) {
             $filePath = $directory . '/' . $directoryFile;
-            $fileExtension = pathinfo($filePath, PATHINFO_EXTENSION);
-            if ($fileExtension === 'php') {
-                require_once($filePath);
+            if (pathinfo($filePath, PATHINFO_EXTENSION) === 'php') {
+                $phpFiles[] = $directoryFile;
             }
+        }
+
+        // Traits must load before classes that use them (scandir is alphabetical).
+        usort($phpFiles, static function (string $a, string $b): int {
+            $aIsTrait = str_ends_with($a, 'Trait.php');
+            $bIsTrait = str_ends_with($b, 'Trait.php');
+            if ($aIsTrait !== $bIsTrait) {
+                return $aIsTrait ? -1 : 1;
+            }
+
+            return strcmp($a, $b);
+        });
+
+        foreach ($phpFiles as $directoryFile) {
+            require_once($directory . '/' . $directoryFile);
         }
     }
 }
