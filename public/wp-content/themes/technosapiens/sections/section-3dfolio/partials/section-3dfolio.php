@@ -10,7 +10,7 @@ use TechnoSapiens\Theme;
 
 $section3dfolio = Section3dfolio::getInstance();
 $cases = $section3dfolio->getCases();
-$casesJson = wp_json_encode($cases) ?: '[]';
+$casesJson = wp_json_encode($cases, JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE) ?: '[]';
 $isEditor = is_admin();
 $popupTitleId = wp_unique_id('section-3dfolio-popup-title-');
 $closeIconHref = ICON_PATH . 'icon-close';

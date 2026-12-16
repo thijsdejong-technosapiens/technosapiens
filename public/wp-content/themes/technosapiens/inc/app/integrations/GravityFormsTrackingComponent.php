@@ -200,7 +200,7 @@ class GravityFormsTrackingComponent extends Singleton {
             <script type="text/javascript">
                 (function () {
                     window.dataLayer = window.dataLayer || [];
-                    var submitEvent = <?php echo json_encode($dataLayerObject); ?>;
+                    var submitEvent = <?php echo wp_json_encode($dataLayerObject, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT); ?>;
                     var eventExists = window.dataLayer.find((event) => JSON.stringify(event) === JSON.stringify(submitEvent));
                     if (!eventExists) window.dataLayer.push(submitEvent);
                 }());

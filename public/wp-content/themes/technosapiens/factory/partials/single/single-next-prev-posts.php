@@ -41,13 +41,13 @@ if (count($prevNextData) < 2) return false;
 
                     <?php if ($hasImages): ?>
                         <img class="single-next-prev-posts__image"
-                             src="<?php echo $prevNextDataItem->image ?>"
-                             srcset="<?php echo $prevNextDataItem->image ?> 1x, <?php echo $prevNextDataItem->imageX2 ?> 2x"
-                             <?php if ($prevNextDataItem->imageWidth): ?>width="<?php echo $prevNextDataItem->imageWidth; ?>px"<?php endif; ?>
-                             <?php if ($prevNextDataItem->imageHeight): ?>height="<?php echo $prevNextDataItem->imageHeight; ?>px"<?php endif; ?>
+                             src="<?php echo esc_url($prevNextDataItem->image); ?>"
+                             srcset="<?php echo esc_url($prevNextDataItem->image); ?> 1x, <?php echo esc_url($prevNextDataItem->imageX2); ?> 2x"
+                             <?php if ($prevNextDataItem->imageWidth): ?>width="<?php echo esc_attr((string) $prevNextDataItem->imageWidth); ?>px"<?php endif; ?>
+                             <?php if ($prevNextDataItem->imageHeight): ?>height="<?php echo esc_attr((string) $prevNextDataItem->imageHeight); ?>px"<?php endif; ?>
                              draggable="false"
                              loading="lazy"
-                             alt="<?php echo $prevNextDataItem->imageAlt; ?>"/>
+                             alt="<?php echo esc_attr($prevNextDataItem->imageAlt); ?>"/>
                     <?php endif; ?>
 
                     <svg class="single-next-prev-posts__icon">
@@ -62,28 +62,28 @@ if (count($prevNextData) < 2) return false;
                  <?php if (!$isArchive): ?>
                      <strong class="single-next-prev-posts__read-more">
                          <?php if ($isPrev): ?>
-                             <?php echo sprintf(__("Previous %1s", FactoryPlugin::TEXT_DOMAIN), $postTypeLabelSingular); ?>
+                             <?php echo esc_html(sprintf(__("Previous %1s", FactoryPlugin::TEXT_DOMAIN), $postTypeLabelSingular)); ?>
                          <?php else: ?>
-                             <?php echo sprintf(__("Next %1s", FactoryPlugin::TEXT_DOMAIN), $postTypeLabelSingular); ?>
+                             <?php echo esc_html(sprintf(__("Next %1s", FactoryPlugin::TEXT_DOMAIN), $postTypeLabelSingular)); ?>
                          <?php endif; ?>
                      </strong>
                  <?php endif; ?>
 
                 <?php if ($prevNextDataItem->title): ?>
-                    <a href="<?php echo $prevNextDataItem->link; ?>"
+                    <a href="<?php echo esc_url($prevNextDataItem->link); ?>"
                        draggable="false"
                        target="_self"
                        class="single-next-prev-posts__title-link"
                        data-role="primary-link">
                         <span class="single-next-prev-posts__title h5">
-                            <?php echo $prevNextDataItem->title; ?>
+                            <?php echo esc_html($prevNextDataItem->title); ?>
                         </span>
                     </a>
                 <?php endif; ?>
 
                 <?php if ($prevNextDataItem->date && $factoryClass::featureEnabled('enableVisiblePostDates')): ?>
                     <time class="single-next-prev-posts__date">
-                        <?php echo $prevNextDataItem->date; ?>
+                        <?php echo esc_html($prevNextDataItem->date); ?>
                     </time>
                 <?php endif; ?>
 
@@ -94,13 +94,13 @@ if (count($prevNextData) < 2) return false;
 
                     <?php if ($hasImages): ?>
                         <img class="single-next-prev-posts__image"
-                             src="<?php echo $prevNextDataItem->image ?>"
-                             srcset="<?php echo $prevNextDataItem->image ?> 1x, <?php echo $prevNextDataItem->imageX2 ?> 2x"
-                             <?php if ($prevNextDataItem->imageWidth): ?>width="<?php echo $prevNextDataItem->imageWidth; ?>px"<?php endif; ?>
-                             <?php if ($prevNextDataItem->imageHeight): ?>height="<?php echo $prevNextDataItem->imageHeight; ?>px"<?php endif; ?>
+                             src="<?php echo esc_url($prevNextDataItem->image); ?>"
+                             srcset="<?php echo esc_url($prevNextDataItem->image); ?> 1x, <?php echo esc_url($prevNextDataItem->imageX2); ?> 2x"
+                             <?php if ($prevNextDataItem->imageWidth): ?>width="<?php echo esc_attr((string) $prevNextDataItem->imageWidth); ?>px"<?php endif; ?>
+                             <?php if ($prevNextDataItem->imageHeight): ?>height="<?php echo esc_attr((string) $prevNextDataItem->imageHeight); ?>px"<?php endif; ?>
                              draggable="false"
                              loading="lazy"
-                             alt="<?php echo $prevNextDataItem->imageAlt; ?>"/>
+                             alt="<?php echo esc_attr($prevNextDataItem->imageAlt); ?>"/>
                     <?php endif; ?>
 
                     <svg class="single-next-prev-posts__icon">

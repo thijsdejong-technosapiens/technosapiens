@@ -423,13 +423,14 @@ $gfMailBorder = $mailStyles->getMailVariable('gf-mail-border', '1px solid #eeeee
                                                                     <tbody>
                                                                     <tr>
                                                                         <td style="font-size:0;height:35px;vertical-align:middle;width:35px;">
-                                                                            <a href="<?php echo $gfSocialLink->link; ?>"
+                                                                            <a href="<?php echo esc_url($gfSocialLink->link); ?>"
                                                                                target="_blank">
 
                                                                                 <img height="35"
-                                                                                     src="<?php echo $gfSocialLink->icon; ?>"
+                                                                                     src="<?php echo esc_url($gfSocialLink->icon); ?>"
                                                                                      style="border-radius:3px;display:block;"
-                                                                                     width="35">
+                                                                                     width="35"
+                                                                                     alt="">
                                                                             </a>
                                                                         </td>
                                                                     </tr>

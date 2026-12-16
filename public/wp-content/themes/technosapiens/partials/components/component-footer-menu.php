@@ -39,11 +39,11 @@ if ($depth > 1) {
         }
         ?>
         <li class="<?php echo esc_attr($itemClasses); ?>">
-            <a href="<?php echo $menuItem->link; ?>"
+            <a href="<?php echo esc_url($menuItem->link); ?>"
                class="site-footer__links-menu-item-link"
-               target="<?php echo $menuItem->target; ?>"
-               <?php if ($menuItem->rel): ?>rel="<?php echo $menuItem->rel; ?>"<?php endif; ?>>
-                <?php echo $menuItem->label; ?>
+               target="<?php echo esc_attr($menuItem->target); ?>"
+               <?php if ($menuItem->rel): ?>rel="<?php echo esc_attr($menuItem->rel); ?>"<?php endif; ?>>
+                <?php echo esc_html($menuItem->label); ?>
                 <?php if ($menuItem->target === '_blank'): ?>
                     <?php echo WcagComponent::getSrLinkOpensInNewTabHtml(); ?>
                 <?php endif; ?>
