@@ -26,6 +26,9 @@ class FrontendScripts extends Singleton {
     public static function initFrontendScripts() {
         if (SearchSettings::getInstance()->isSearchEnabled()) {
 
+            // Search overlay uses native <dialog class="ts-dialog">
+            GlobalScripts::getInstance()->enqueueCoreDialogAssets();
+
             //enqueue search overlay CSS
             if (!is_search()) {
                 $overlayCss = Enqueue::getWebpackAssetUrlByKey(MANIFEST_PATH, 'search-trigger-overlay.css');

@@ -25,8 +25,8 @@ class GlobalScripts extends Singleton {
      */
     protected function __construct() {
 
-        //maybe globally init dialog assets
-        $globallyEnableDialogAssets = apply_filters('ts_global_enable_core_dialog_assets', true);
+        // Dialog assets are opt-in globally; search overlay enqueues them when search is enabled
+        $globallyEnableDialogAssets = apply_filters('ts_global_enable_core_dialog_assets', false);
         if ($globallyEnableDialogAssets) $this->initCoreDialogAssets();
 
         //maybe globally init video modal assets

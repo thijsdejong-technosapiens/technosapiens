@@ -27,25 +27,21 @@ $htmlClasses = apply_filters('ts_html_classes', [
 
         <title><?php wp_title('|', true, 'right'); ?></title>
         
-        <link rel="prefetch" as="font"
+        <link rel="preload" as="font" type="font/woff2" crossorigin
               href="<?php echo get_stylesheet_directory_uri() . '/fonts/plus-jakarta-sans-latin-regular/plus-jakarta-sans-latin-regular.woff2'; ?>"/>
-        <link rel="prefetch" as="font"
+        <link rel="preload" as="font" type="font/woff2" crossorigin
               href="<?php echo get_stylesheet_directory_uri() . '/fonts/plus-jakarta-sans-latin-500/plus-jakarta-sans-latin-500.woff2'; ?>"/>
-        <link rel="prefetch" as="font"
+        <link rel="preload" as="font" type="font/woff2" crossorigin
               href="<?php echo get_stylesheet_directory_uri() . '/fonts/plus-jakarta-sans-latin-700/plus-jakarta-sans-latin-700.woff2'; ?>"/>
         <?php wp_head(); ?>
     </head>
 
-    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-57QBDZXW"></script>
-    <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    </script>    
-
 <body <?php body_class(); ?>>
 
-<?php do_action('body_open'); ?>
+<?php wp_body_open(); ?>
+<?php // Metronet Tag Manager outputs GTM in wp_head; its body field is kses-stripped on WP 7.2, so noscript lives here. ?>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-57QBDZXW"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     <?php Partial::render('components/component-skip-link', [
         'hash' => 'ts-main',
