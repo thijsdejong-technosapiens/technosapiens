@@ -17,6 +17,10 @@ class OpcacheComponent extends Singleton {
     protected function __construct() {
         if (function_exists('\opcache_reset') && PHP_SAPI !== 'cli') {
             add_action('admin_init', function () {
+                if (!current_user_can('manage_options')) {
+                    return;
+                }
+
                 if (get_option('queue_opcache_flush', '0') === '1') {
                     try {
                         if (opcache_reset()) {

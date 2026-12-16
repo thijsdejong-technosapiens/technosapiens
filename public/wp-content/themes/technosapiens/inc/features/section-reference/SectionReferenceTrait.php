@@ -71,16 +71,8 @@ trait SectionReferenceTrait {
         SectionReferencePartial::registerSectionIcon(self::SECTION_SLUG, $icon);
 
         add_action('wp_enqueue_scripts', function () use ($hasScript) {
-            global $otherPosts;
-            global $post;
-            if (!is_array($otherPosts)) {
-                $otherPosts = [];
-            }
-            foreach (array_merge([$post], $otherPosts) as $pagePost) {
-                if ($pagePost && has_block('acf/section-' . self::SECTION_SLUG, $pagePost)) {
-                    $this->initReferenceSectionFrontendAssets($hasScript);
-                    break;
-                }
+            if (SectionBlockPresence::pageHasSection(self::SECTION_SLUG)) {
+                $this->initReferenceSectionFrontendAssets($hasScript);
             }
         });
 

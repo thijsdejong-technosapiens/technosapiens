@@ -2,7 +2,6 @@
 
 namespace TechnoSapiens;
 
-use TechnoSapiens\Core\Formatting;
 use TechnoSapiens\Core\Singleton;
 
 /**
@@ -98,25 +97,22 @@ class GravityFormsTrackingComponent extends Singleton {
     }
 
     /**
-     * Create an HMAC token bound to an entry ID so redirect tracking cannot be guessed.
+     * Create a time-limited HMAC token bound to an entry ID so redirect tracking cannot be guessed.
      * @param int $entryId
      * @return string
      */
     public static function createTrackingToken(int $entryId): string {
-        return hash_hmac('sha256', (string)$entryId, wp_salt('auth'));
+        return FormTrackingToken::create($entryId, wp_salt('auth'));
     }
 
     /**
-     * Verify a tracking token for the given entry ID.
+     * Verify a tracking token for the given entry ID (signature + expiry).
      * @param int $entryId
      * @param string $token
      * @return bool
      */
     public static function verifyTrackingToken(int $entryId, string $token): bool {
-        if ($entryId < 1 || $token === '') {
-            return false;
-        }
-        return hash_equals(self::createTrackingToken($entryId), $token);
+        return FormTrackingToken::verify($entryId, $token, wp_salt('auth'));
     }
 
     /**
@@ -152,48 +148,50 @@ class GravityFormsTrackingComponent extends Singleton {
             $dataLayerObject->entryUrl = (string)rgar($entry, 'source_url');
             $dataLayerObject->entryIsSpam = rgar($entry, 'status') === 'spam';;
 
-            //define array of field types which should not be tracked
+            // Non-PII only: field types/ids and consent flags — never email, phone, name, or message text
             $doNotTrackTypes = ['section', 'honeypot', 'captcha', 'html', 'password', 'page', 'post_image', 'post_title', 'post_content', 'post_tags', 'post_custom_field', 'singleproduct', 'singleshipping', 'total', 'row_start', 'row_end'];
+            $piiFieldTypes = ['email', 'phone', 'name', 'text', 'textarea', 'address', 'website', 'list'];
 
-            //set up entry values
-            $dataLayerObject->entryValuesFlat = [];
-            $dataLayerObject->entryValues = [];
+            $dataLayerObject->fieldSummary = [];
+            $dataLayerObject->consentFlags = [];
             foreach ($form['fields'] as $field) {
+                if (\GFCommon::is_product_field($field->type) || \GFCommon::is_post_field($field)) {
+                    continue;
+                }
 
-                //bail if product or post fields
-                if (\GFCommon::is_product_field($field->type) || \GFCommon::is_post_field($field)) continue;
+                $inputType = $field->get_input_type();
+                if (in_array($inputType, $doNotTrackTypes, true)) {
+                    continue;
+                }
 
-                //ensure the top level repeater has the right nesting level so the label is not duplicated.
-                if (is_array($field->fields)) $field->nestingLevel = 0;
+                $fieldId = (int)rgar($field, 'id');
+                $fieldType = (string)rgar($field, 'type');
+                $dataLayerObject->fieldSummary[] = [
+                    'id' => $fieldId,
+                    'type' => $fieldType,
+                ];
 
-                if (!in_array($field->get_input_type(), $doNotTrackTypes)) {
-                    $entryValueItem = new \stdClass();
-                    $entryValueItem->id = (int)rgar($field, 'id') ?: '';
-                    $entryValueItem->type = (string)rgar($field, 'type') ?: '';
-                    $entryValueItem->label = (string)rgar($field, 'label') ?: $entryValueItem->id;
-                    $entryValueItem->labelSlug = Formatting::slugify($entryValueItem->label);
-                    $entryValueItem->value = '';
-
-                    //handle value parsing
+                if ($fieldType === 'consent' || $inputType === 'consent') {
                     $parsedValue = \RGFormsModel::get_lead_field_value($entry, $field);
-                    if (is_serialized($parsedValue)) $parsedValue = unserialize($parsedValue, ['allowed_classes' => false]);
-                    if ($entryValueItem->type === 'consent' && is_array($parsedValue)) {
-                        $entryValueItem->value = trim(strip_tags($parsedValue[array_key_first($parsedValue)]));
-                    } elseif (is_array($parsedValue)) {
-                        $values = [];
-                        foreach ($parsedValue as $valueItem) {
-                            if ($valueItem) $values[] = trim(strip_tags((string)($valueItem)));
-                        }
-                        $entryValueItem->value = implode(',', $values);
-                    } elseif (is_string($parsedValue)) {
-                        $entryValueItem->value = trim(strip_tags($parsedValue));
+                    if (is_serialized($parsedValue)) {
+                        $parsedValue = unserialize($parsedValue, ['allowed_classes' => false]);
                     }
+                    $granted = false;
+                    if (is_array($parsedValue)) {
+                        $first = $parsedValue[array_key_first($parsedValue)] ?? '';
+                        $granted = is_string($first) && $first !== '';
+                    } elseif (is_string($parsedValue)) {
+                        $granted = $parsedValue !== '';
+                    }
+                    $dataLayerObject->consentFlags[] = [
+                        'id' => $fieldId,
+                        'granted' => $granted,
+                    ];
+                    continue;
+                }
 
-                    //add flat values as alternative solution for online marketeers
-                    $dataLayerObject->entryValuesFlat[$entryValueItem->labelSlug] = $entryValueItem->value;
-
-                    //add entry value as object
-                    $dataLayerObject->entryValues[] = $entryValueItem;
+                if (in_array($inputType, $piiFieldTypes, true) || in_array($fieldType, $piiFieldTypes, true)) {
+                    continue;
                 }
             }
 

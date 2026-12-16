@@ -63,7 +63,6 @@ class Theme extends Singleton {
             self::initComponents();
             self::initHeaderModule();
             self::initMegaMenuPlugin();
-            self::initRestEndpoints();
             self::initPostTypes();
         });
 
@@ -217,14 +216,6 @@ class Theme extends Singleton {
         if (class_exists('\Polylang')) {
             PolylangComponent::getInstance();
         }
-    }
-
-    /**
-     * Init REST endpoints
-     * @return void
-     */
-    public static function initRestEndpoints(): void {
-        GetItemsRestRoute::getInstance();
     }
 
     /**

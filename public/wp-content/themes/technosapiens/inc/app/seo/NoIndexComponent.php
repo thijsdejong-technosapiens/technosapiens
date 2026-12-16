@@ -13,13 +13,27 @@ class NoIndexComponent extends Singleton {
      * NoIndexComponent constructor.
      */
     protected function __construct() {
-        //handle noindex checkbox in read settings
-        $indexableSettings = get_option('blog_public', '') === '1';
-        $indexableDotEnv = self::isIndexable();
-        if ($indexableSettings !== $indexableDotEnv) update_option('blog_public', ($indexableDotEnv ? '1' : '0'));
+        // Sync INDEXABLE from .env only for admins in wp-admin — never on public requests
+        add_action('admin_init', [$this, 'syncBlogPublicFromEnv']);
 
         //add button in admin bar
         add_action('admin_bar_menu', [$this, 'addNoIndexStatusButton'], 100);
+    }
+
+    /**
+     * Align WP "Search engine visibility" with INDEXABLE when an admin loads wp-admin.
+     * @return void
+     */
+    public static function syncBlogPublicFromEnv(): void {
+        if (!current_user_can('manage_options')) {
+            return;
+        }
+
+        $indexableSettings = get_option('blog_public', '') === '1';
+        $indexableDotEnv = self::isIndexable();
+        if ($indexableSettings !== $indexableDotEnv) {
+            update_option('blog_public', ($indexableDotEnv ? '1' : '0'));
+        }
     }
 
     /**

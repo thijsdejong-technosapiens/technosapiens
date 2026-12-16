@@ -1,3 +1,5 @@
+import ChatSpeech from './chat-speech'
+
 /**
  * SectionChatForm
  * Progressive enhancement for the Gravity Forms chatbot UI.
@@ -71,6 +73,7 @@ class SectionChatForm {
         this.handleFormSubmit = this.handleFormSubmit.bind(this)
         this.handleComposerKeydown = this.handleComposerKeydown.bind(this)
         this.handleSkipPhoneClick = this.handleSkipPhoneClick.bind(this)
+        this.speech = new ChatSpeech(this)
 
         this.init()
     }
@@ -82,11 +85,15 @@ class SectionChatForm {
         this.state.$section.classList.add(this.ENHANCED_CLASS)
         this.bindForm()
         this.initTopics()
-        this.initMic()
+        this.speech.initMic()
         this.initSkipPhone()
         this.bindGformPostRender()
         this.bindGformConditionalLogic()
         this.syncChatStep()
+    }
+
+    syncMicVisibility() {
+        this.speech.syncMicVisibility()
     }
 
     /**
@@ -766,23 +773,6 @@ class SectionChatForm {
         $activeField.appendChild($footer)
     }
 
-    syncMicVisibility() {
-        const {$mic, chatStep} = this.state
-
-        if (!($mic instanceof HTMLElement)) {
-            return
-        }
-
-        if (chatStep !== this.STEP_MESSAGE) {
-            $mic.setAttribute('hidden', '')
-            return
-        }
-
-        if (this.state.recognition) {
-            $mic.removeAttribute('hidden')
-        }
-    }
-
     syncTopicsVisibility() {
         const {$section, chatStep} = this.state
         const $topics = $section.querySelector('.section-chat-form__topics')
@@ -1119,149 +1109,6 @@ class SectionChatForm {
         const label = $selected ? ($selected.getAttribute('data-topic-label') || '') : ''
         $topicInput.value = label
         $topicInput.dispatchEvent(new Event('input', {bubbles: true}))
-    }
-
-    /**
-     * Web Speech mic — hidden when unsupported.
-     */
-    initMic() {
-        const {$mic} = this.state
-        const SpeechRecognitionApi = window.SpeechRecognition || window.webkitSpeechRecognition
-
-        if (!($mic instanceof HTMLElement) || !SpeechRecognitionApi) {
-            if ($mic instanceof HTMLElement) {
-                $mic.setAttribute('hidden', '')
-            }
-
-            return
-        }
-
-        const recognition = new SpeechRecognitionApi()
-        recognition.continuous = false
-        recognition.interimResults = false
-        recognition.lang = document.documentElement.lang || 'nl-NL'
-
-        recognition.addEventListener('start', this.handleSpeechStart.bind(this))
-        recognition.addEventListener('end', this.handleSpeechEnd.bind(this))
-        recognition.addEventListener('error', this.handleSpeechError.bind(this))
-        recognition.addEventListener('result', this.handleSpeechResult.bind(this))
-
-        this.state.recognition = recognition
-        this.syncMicVisibility()
-        $mic.addEventListener('click', this.handleMicClick.bind(this))
-    }
-
-    /**
-     * @param {Event} event
-     */
-    handleMicClick(event) {
-        event.preventDefault()
-
-        const {recognition, isListening} = this.state
-
-        if (!recognition) {
-            return
-        }
-
-        if (isListening) {
-            recognition.stop()
-            return
-        }
-
-        try {
-            recognition.start()
-        } catch (error) {
-            this.setMicStatus('Kon microfoon niet starten.')
-        }
-    }
-
-    handleSpeechStart() {
-        this.state.isListening = true
-
-        if (this.state.$mic) {
-            this.state.$mic.setAttribute('aria-pressed', 'true')
-        }
-
-        this.setMicStatus('Luisteren...')
-    }
-
-    handleSpeechEnd() {
-        this.state.isListening = false
-
-        if (this.state.$mic) {
-            this.state.$mic.setAttribute('aria-pressed', 'false')
-        }
-
-        this.setMicStatus('Gestopt')
-    }
-
-    /**
-     * @param {SpeechRecognitionErrorEvent} event
-     */
-    handleSpeechError(event) {
-        this.state.isListening = false
-
-        if (this.state.$mic) {
-            this.state.$mic.setAttribute('aria-pressed', 'false')
-        }
-
-        const errorCode = event && event.error ? event.error : ''
-
-        if (errorCode === 'not-allowed') {
-            this.setMicStatus('Geen toestemming voor de microfoon.')
-            return
-        }
-
-        if (errorCode === 'network') {
-            this.setMicStatus('Geen netwerk voor spraakherkenning.')
-            return
-        }
-
-        if (errorCode === 'aborted' || errorCode === 'no-speech') {
-            this.setMicStatus('Gestopt')
-            return
-        }
-
-        this.setMicStatus('Spraakherkenning mislukt.')
-    }
-
-    /**
-     * @param {SpeechRecognitionEvent} event
-     */
-    handleSpeechResult(event) {
-        const {$messageInput} = this.state
-
-        if (!($messageInput instanceof HTMLTextAreaElement || $messageInput instanceof HTMLInputElement)) {
-            return
-        }
-
-        if (this.state.chatStep !== this.STEP_MESSAGE) {
-            return
-        }
-
-        const transcript = Array.from(event.results || [])
-            .map((result) => (result[0] && result[0].transcript) ? result[0].transcript : '')
-            .join(' ')
-            .trim()
-
-        if (!transcript) {
-            return
-        }
-
-        const current = $messageInput.value
-        const needsSpace = current.length > 0 && !/\s$/.test(current)
-        $messageInput.value = current + (needsSpace ? ' ' : '') + transcript
-        $messageInput.dispatchEvent(new Event('input', {bubbles: true}))
-        this.syncSubmitGate()
-    }
-
-    /**
-     * @param {string} message
-     */
-    setMicStatus(message) {
-        if (this.state.$micLive) {
-            this.state.$micLive.textContent = message
-        }
     }
 
     /**

@@ -36,9 +36,6 @@ class AcfComponent extends Singleton {
             }
         });
 
-        //register your Google API key
-        add_filter('acf/fields/google_map/api', [$this, 'handleAcfApiKey'], 100);
-
         // ACF's acf_parse_save_blocks() stripslashes block JSON before re-serializing.
         // When post content reaches content_save_pre unslashed (wp_insert_post without
         // wp_slash, or some editor paths), that destroys Gutenberg unicode escapes
@@ -74,15 +71,6 @@ class AcfComponent extends Singleton {
     public static function filterAcfTaxonomies(array $taxonomies): array {
         if (!in_array('nav_menu', $taxonomies)) $taxonomies[] = 'nav_menu';
         return $taxonomies;
-    }
-
-    /**
-     * Handle ACF Google maps API key
-     * @param array $api
-     * @return array
-     */
-    public static function handleAcfApiKey(array $api): array {
-        return $api;
     }
 
     /**
