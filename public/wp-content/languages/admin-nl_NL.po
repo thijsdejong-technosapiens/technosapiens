@@ -2,7 +2,7 @@
 # This file is distributed under the same license as the WordPress - 7.2.x - Development - Administration package.
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2026-12-14 10:54:00+0000\n"
+"PO-Revision-Date: 2026-12-15 15:43:31+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -1953,7 +1953,7 @@ msgstr "<strong>Permanent verwijderen</strong> zal het bestand verwijderen uit d
 
 #: wp-admin/upload.php:388
 msgid "<strong>Edit</strong> takes you to a simple screen to edit that individual file&#8217;s metadata. You can also reach that screen by clicking on the media file name or thumbnail."
-msgstr "<strong>Bewerken</strong> brengt je naar een eenvoudig scherm waar je de metagegevens van dat afzonderlijke bestand kunt bewerken. Je kunt dit scherm ook bereiken door op de naam van het mediabestand of de thumbnail te klikken."
+msgstr "<strong>Bewerken</strong> brengt je naar een eenvoudig scherm waar je de metadata van dat afzonderlijke bestand kunt bewerken. Je kunt dit scherm ook bereiken door op de naam van het mediabestand of de thumbnail te klikken."
 
 #: wp-admin/upload.php:386
 msgid "Hovering over a row reveals action links that allow you to manage media items. You can perform the following actions:"
@@ -1978,7 +1978,7 @@ msgstr "Met een blokthema kan je blokken plaatsen en bewerken zonder je content 
 
 #: wp-admin/theme-install.php:144
 msgid "A block theme is a theme that uses blocks for all parts of a site including navigation menus, header, content, and site footer. These themes are built for the features that allow you to edit and customize all parts of your site."
-msgstr "Een blokthema is een thema dat blokken gebruikt voor alle delen van een site, inclusief navigatiemenu's, header, content en sitefooter. Deze thema's zijn gebouwd voor de functies waarmee je alle delen van je site kunt bewerken en aanpassen."
+msgstr "Een blokthema is een thema dat blokken gebruikt voor alle delen van een site, inclusief navigatiemenu's, header, content en sitefooter. Deze thema's zijn gebouwd voor de functies die je de mogelijkheid geven, om alle delen van je site te bewerken en aan te passen."
 
 #: wp-admin/site-health.php:277
 msgid "Recommended items are considered beneficial to your site, although not as important to prioritize as a critical issue. They may include improvements in areas such as security, performance, and user experience."
@@ -2927,7 +2927,7 @@ msgstr "<strong>Media</strong> &mdash; Een lijst van URL's voor alle uploads van
 
 #: wp-admin/erase-personal-data.php:40 wp-admin/export-personal-data.php:40
 msgid "<strong>Session Tokens</strong> &mdash; User login information, IP Addresses, Expiration Date, User Agent (Browser/OS), and Last Login."
-msgstr "<strong>Sessie tokens</strong> &mdash; Inloggegevens van gebruikers, IP-adressen, vervaldatum, gebruikersagent (browser/besturingssysteem) en laatste login."
+msgstr "<strong>Sessie tokens</strong> &mdash; logingegevens van gebruikers, IP-adressen, vervaldatum, gebruikersagent (browser/besturingssysteem) en laatste login."
 
 #: wp-admin/erase-personal-data.php:39
 msgid "<strong>Community Events Location</strong> &mdash; The IP Address of the user which is used for the Upcoming Community Events shown in the dashboard widget."
@@ -2957,7 +2957,7 @@ msgstr "Wil je meer evenementen? <a href=\"%s\">Help mee met het organiseren van
 #. translators: %s: User's display name.
 #: wp-admin/includes/ajax-actions.php:5654
 msgid "A password reset link was emailed to %s."
-msgstr "Er is een link voor het opnieuw instellen van het wachtwoord per e-mail verzonden naar %s​."
+msgstr "Er is een link voor het resetten van het wachtwoord per e-mail verzonden naar %s​."
 
 #: wp-admin/includes/ajax-actions.php:5644
 msgid "Cannot send password reset, permission denied."
@@ -4437,7 +4437,7 @@ msgstr "<a href=\"https://wordpress.org/documentation/article/tools-import-scree
 
 #: wp-admin/tools.php:56
 msgid "<a href=\"https://wordpress.org/documentation/article/tools-screen/\">Documentation on Tools</a>"
-msgstr "<a href=\"https://wordpress.org/documentation/article/tools-screen/\">Documentatie over gereedschappen</a>"
+msgstr "<a href=\"https://wordpress.org/documentation/article/tools-screen/\">Documentatie over tools</a>"
 
 #: wp-admin/options.php:393
 msgid "This page allows direct access to your site settings. You can break things here. Please be cautious!"
@@ -5622,15 +5622,15 @@ msgstr "Kon geen lijst van checksums voor WordPress %s ophalen."
 
 #: wp-admin/includes/class-wp-site-health-auto-updates.php:314
 msgid "Your installation of WordPress does not require FTP credentials to perform updates."
-msgstr "Je installatie van WordPress heeft geen FTP-gegevens nodig om updates uit te voeren."
+msgstr "Je installatie van WordPress heeft geen FTP referenties nodig om updates uit te voeren."
 
 #: wp-admin/includes/class-wp-site-health-auto-updates.php:305
 msgid "(Your site is performing updates over FTP due to file ownership. Talk to your hosting company.)"
-msgstr "(Je site voert updates uit via FTP wegens bestandsrechten. Neem contact op met je hosting provider.)"
+msgstr "(Je site voert updates uit via FTP wegens bestandseigendom. Neem contact op met je hosting bedrijf.)"
 
 #: wp-admin/includes/class-wp-site-health-auto-updates.php:304
 msgid "Your installation of WordPress prompts for FTP credentials to perform updates."
-msgstr "Je WordPress installatie vraagt om FTP-gegevens om updates uit te voeren."
+msgstr "Je WordPress installatie vraagt om FTP referenties om updates uit te voeren."
 
 #: wp-admin/includes/class-wp-site-health-auto-updates.php:282
 msgid "No version control systems were detected."
@@ -7419,15 +7419,15 @@ msgstr "<strong>Instellingen</strong> &mdash; Deze pagina toont een lijst van al
 #. translators: %s: URL to Network Themes screen.
 #: wp-admin/includes/ms.php:1201
 msgid "<strong>Themes</strong> &mdash; This area shows themes that are not already enabled across the network. Enabling a theme in this menu makes it accessible to this site. It does not activate the theme, but allows it to show in the site&#8217;s Appearance menu. To enable a theme for the entire network, see the <a href=\"%s\">Network Themes</a> screen."
-msgstr "<strong>Thema's</strong> &mdash; Dit gebied toont thema's die nog niet ingeschakeld zijn in het netwerk. Een thema inschakelen in dit menu maakt het toegankelijk voor deze site. Het activeert het thema niet, maar maakt het mogelijk te worden getoond in het Weergave menu van de site. Om een thema in te schakelen voor het hele netwerk, bekijk het <a href=\"%s\">Netwerk thema's</a> scherm."
+msgstr "<strong>Thema's</strong> &mdash; Dit gebied toont thema's die nog niet ingeschakeld zijn in het netwerk. Een thema inschakelen in dit menu maakt het toegankelijk voor deze site. Het activeert het thema niet, maar geeft je de mogelijkheid om te worden getoond in het Weergave menu van de site. Om een thema in te schakelen voor het hele netwerk, bekijk het <a href=\"%s\">Netwerk thema's</a> scherm."
 
 #: wp-admin/includes/ms.php:1198
 msgid "<strong>Users</strong> &mdash; This displays the users associated with this site. You can also change their role, reset their password, or remove them from the site. Removing the user from the site does not remove the user from the network."
-msgstr "<strong>Gebruikers</strong> &mdash; Dit toont de gebruikers geassocieerd met deze site. Je kan ook hun rol aanpassen, hun wachtwoord wijzigen of ze verwijderen van de site. Een gebruiker van de site verwijderen, verwijdert deze niet uit het netwerk."
+msgstr "<strong>Gebruikers</strong> &mdash; Dit toont de gebruikers geassocieerd met deze site. Je kan ook hun rol aanpassen, hun wachtwoord te resetten of ze verwijderen van de site. Een gebruiker van de site verwijderen, verwijdert deze niet uit het netwerk."
 
 #: wp-admin/includes/ms.php:1197
 msgid "<strong>Info</strong> &mdash; The site URL is rarely edited as this can cause the site to not work properly. The Registered date and Last Updated date are displayed. Network admins can mark a site as archived, spam, deleted and mature, to remove from public listings or disable."
-msgstr "<strong>Info</strong> &mdash; De site URL wordt bijna nooit gewijzigd, omdat dit ervoor kan zorgen dat de site niet meer goed werkt. De aanmaakdatum en laatste wijzigingsdatum worden getoond. Netwerkbeheerders kunnen een site archiveren, als spam markeren, verwijderen of laten vervallen om deze uit publieke lijsten te halen."
+msgstr "<strong>Info</strong> &mdash; De site URL wordt bijna nooit bewerkt, omdat dit ervoor kan zorgen dat de site niet meer goed werkt. De aanmaakdatum en laatste wijzigingsdatum worden getoond. Netwerkbeheerders kunnen een site archiveren, als spam markeren, verwijderen of laten vervallen om deze uit publieke lijsten te halen."
 
 #: wp-admin/includes/ms.php:1196
 msgid "The menu is for editing information specific to individual sites, particularly if the admin area of a site is unavailable."
@@ -8158,7 +8158,7 @@ msgstr "%1$s, %2$s"
 
 #: wp-admin/edit-form-advanced.php:369
 msgid "<strong>Publish</strong> &mdash; You can set the terms of publishing your post in the Publish box. For Status, Visibility, and Publish (immediately), click on the Edit link to reveal more options. Visibility includes options for password-protecting a post or making it stay at the top of your blog indefinitely (sticky). The Password protected option allows you to set an arbitrary password for each post. The Private option hides the post from everyone except editors and administrators. Publish (immediately) allows you to set a future or past date and time, so you can schedule a post to be published in the future or backdate a post."
-msgstr "<strong>Publiceren</strong> &mdash; Je kunt de voorwaarden voor publicatie van je bericht instellen in het Publiceren vak. Voor Status, Zichtbaarheid en (onmiddellijk) publiceren klik je op de Bewerken link om meer opties te tonen. Zichtbaarheid bevat opties om je bericht te beschermen met een wachtwoord of om het op de voorpagina van je site te plakken (sticky). (Onmiddellijk) publiceren laat je toe om een datum en tijdstip in de toekomst of in het verleden in te stellen, zodat je de publicatie op een later tijdstip kunt plannen of een bericht kunt terugdateren. Het met een wachtwoord beschermen biedt de mogelijkheid om een wachtwoord in te stellen voor elk bericht. De privé-optie verbergt het bericht voor iedereen met uitzondering van redacteurs of beheerders."
+msgstr "<strong>Publiceren</strong> &mdash; Je kunt de voorwaarden voor publicatie van je bericht instellen in het Publiceren vak. Voor Status, Zichtbaarheid en (onmiddellijk) publiceren klik je op de Bewerken link om meer opties te tonen. Zichtbaarheid bevat opties om je bericht te beschermen met een wachtwoord of om het op de voorpagina van je site te plakken (sticky). (Onmiddellijk) publiceren geeft je de mogelijkheid om een datum en tijdstip in de toekomst of in het verleden in te stellen, zodat je de publicatie op een later tijdstip kunt plannen of een bericht kunt terugdateren. Het met een wachtwoord beschermen biedt de mogelijkheid om een wachtwoord in te stellen voor elk bericht. De privé-optie verbergt het bericht voor iedereen met uitzondering van redacteurs of beheerders."
 
 #. translators: %s: New email.
 #: wp-admin/user-edit.php:606
@@ -9820,7 +9820,7 @@ msgstr "<strong>Verwijderen</strong> brengt je naar het Gebruikers verwijderen s
 
 #: wp-admin/users.php:67
 msgid "<strong>Remove</strong> allows you to remove a user from your site. It does not delete their content. You can also remove multiple users at once by using bulk actions."
-msgstr "<strong>Verwijderen</strong> laat je een gebruiker verwijderen van je site. Dit verwijdert niet hun content. Je kunt ook meerdere gebruikers tegelijk verwijderen door gebruik te maken van bulkacties."
+msgstr "<strong>Verwijderen</strong> geeft je de mogelijkheid om een gebruiker te verwijderen van je site. Dit verwijdert niet hun content. Je kunt ook meerdere gebruikers tegelijk verwijderen door gebruik te maken van bulkacties."
 
 #: wp-admin/theme-install.php:394 wp-admin/theme-install.php:396
 msgctxt "theme"
@@ -10048,11 +10048,11 @@ msgstr "Kan dit formulier niet indienen, verversen en opnieuw proberen."
 
 #: wp-admin/index.php:92
 msgid "<strong>Quick Draft</strong> &mdash; Allows you to create a new post and save it as a draft. Also displays links to the 3 most recent draft posts you've started."
-msgstr "<strong>Snel een concept maken</strong> &mdash; Hiermee kan je een nieuw bericht maken en deze opslaan als concept. Ook toont het een overzicht van de 3 meest recente concepten die je gestart bent."
+msgstr "<strong>Snel een concept maken</strong> &mdash; Geeft je de mogelijkheid om een nieuw bericht maken en deze opslaan als concept. Ook toont het een overzicht van de 3 meest recente concepten die je gestart bent."
 
 #: wp-admin/index.php:89
 msgid "<strong>Activity</strong> &mdash; Shows the upcoming scheduled posts, recently published posts, and the most recent comments on your posts and allows you to moderate them."
-msgstr "<strong>Activiteit</strong> &mdash; Toont de komende ingeplande berichten, recent gepubliceerde berichten en de meest recente reacties op je berichten en stelt je in staat om deze te modereren."
+msgstr "<strong>Activiteit</strong> &mdash; Toont de komende ingeplande berichten, recent gepubliceerde berichten en de meest recente reacties op je berichten en geeft je de mogelijkheid om deze te modereren."
 
 #: wp-admin/index.php:63
 msgid "<strong>Screen Options</strong> &mdash; Use the Screen Options tab to choose which Dashboard boxes to show."
@@ -10393,8 +10393,8 @@ msgstr[1] "%s pagina's permanent verwijderd."
 #: wp-admin/edit.php:375
 msgid "%s page not updated, somebody is editing it."
 msgid_plural "%s pages not updated, somebody is editing them."
-msgstr[0] "%s pagina niet geüpdatet, iemand is aan het updaten."
-msgstr[1] "%s pagina's niet geüpdatet, iemand is ze aan het updaten."
+msgstr[0] "%s pagina niet geüpdatet, iemand is aan het bewerken."
+msgstr[1] "%s pagina's niet geüpdatet, iemand is ze aan het bewerken."
 
 #. translators: %s: Number of pages.
 #: wp-admin/edit.php:372
@@ -10428,8 +10428,8 @@ msgstr[1] "%s berichten permanent verwijderd."
 #: wp-admin/edit.php:362
 msgid "%s post not updated, somebody is editing it."
 msgid_plural "%s posts not updated, somebody is editing them."
-msgstr[0] "%s bericht niet geüpdatet, iemand is het aan het updaten."
-msgstr[1] "%s berichten niet geüpdatet, iemand is ze aan het updaten."
+msgstr[0] "%s bericht niet geüpdatet, iemand is het aan het bewerken."
+msgstr[1] "%s berichten niet geüpdatet, iemand is ze aan het bewerken."
 
 #: wp-admin/includes/edit-tag-messages.php:39
 msgid "Tags deleted."
@@ -12044,7 +12044,7 @@ msgstr "<strong>Verwijderen</strong> verwijdert je bericht van deze lijst en pla
 
 #: wp-admin/edit.php:279
 msgid "<strong>Quick Edit</strong> provides inline access to the metadata of your post, allowing you to update post details without leaving this screen."
-msgstr "<strong>Snel bewerken</strong> geeft toegang tot de metadata van je bericht en laat je de berichtdetails updaten zonder dit scherm te verlaten."
+msgstr "<strong>Snel bewerken</strong> geeft toegang tot de metadata van je bericht en geeft je de mogelijkheid om berichtdetails te updaten zonder dit scherm te verlaten."
 
 #: wp-admin/edit.php:278
 msgid "<strong>Edit</strong> takes you to the editing screen for that post. You can also reach that screen by clicking on the post title."
@@ -12188,7 +12188,7 @@ msgstr "<strong>Fout:</strong> kon niet verbinden met de server, controleer of d
 
 #: wp-admin/index.php:64
 msgid "<strong>Drag and Drop</strong> &mdash; To rearrange the boxes, drag and drop by clicking on the title bar of the selected box and releasing when you see a gray dotted-line rectangle appear in the location you want to place the box."
-msgstr "<strong>Verslepen</strong> &mdash; om de vakken opnieuw te rangschikken, verslepen door op de titelbalk van het geselecteerde vak te klikken en laat los wanneer je een grijze gestippelde rechthoek ziet verschijnen op de plek waar je het vak wil plaatsen."
+msgstr "<strong>Verslepen</strong> &mdash; om de vakken opnieuw te rangschikken, verslepen door op de titelbalk van het geselecteerde vak te klikken en laat los wanneer je een grijze gestippelde rechthoek ziet verschijnen op de locatie waar je het vak wil plaatsen."
 
 #: wp-admin/index.php:62
 msgid "You can use the following controls to arrange your Dashboard screen to suit your workflow. This is true on most other administration screens as well."
@@ -13003,11 +13003,11 @@ msgstr "<strong>Volgorde</strong> - Pagina's zijn meestal op alfabetische volgor
 
 #: wp-admin/includes/file.php:2581
 msgid "If you do not remember your credentials, you should contact your web host."
-msgstr "Wanneer je deze gegevens niet meer weet, kun je contact opnemen met je webhost."
+msgstr "Wanneer je je referenties niet meer weet, kun je contact opnemen met je webhost."
 
 #: wp-admin/includes/file.php:2575
 msgid "Please enter your FTP credentials to proceed."
-msgstr "Geef je FTP inloggegevens op om verder te gaan."
+msgstr "Voer je FTP referenties in om verder te gaan."
 
 #: wp-admin/includes/file.php:2571
 msgid "Please enter your FTP or SSH credentials to proceed."
@@ -13211,7 +13211,7 @@ msgstr "<strong>Template</strong> - Sommige thema's hebben aangepaste templates 
 
 #: wp-admin/edit-form-advanced.php:405
 msgid "<strong>Parent</strong> &mdash; You can arrange your pages in hierarchies. For example, you could have an &#8220;About&#8221; page that has &#8220;Life Story&#8221; and &#8220;My Dog&#8221; pages under it. There are no limits to how many levels you can nest pages."
-msgstr "<strong>Hoofd</strong> &mdash; je kunt je pagina's in hiërarchieën indelen. Je kunt bijvoorbeeld een &#8220;Over&#8221; pagina hebben met daaronder &#8220;Levensverhaal&#8221; en &#8220;Mijn hond&#8221; pagina's. Er zijn geen niveaus waarop je pagina's kunt nesten. Er zijn geen grenzen aan het aantal niveaus waarop je pagina's kunt nesten."
+msgstr "<strong>Hoofd</strong> &mdash; je kunt je pagina's in hiërarchieën indelen. Je kunt bijvoorbeeld een &#8220;Over&#8221; pagina hebben met daaronder &#8220;Levensverhaal&#8221; en &#8220;Mijn hond&#8221; pagina's. Er zijn geen niveaus waarop je pagina's kunt nesten. Er zijn geen limieten aan het aantal niveaus waarop je pagina's kunt nesten."
 
 #: wp-admin/includes/class-bulk-upgrader-skin.php:68
 msgid "All updates have been completed."
@@ -13306,11 +13306,11 @@ msgstr "<strong>Discussie</strong> &mdash; Je kunt reacties en pings aan- en uit
 #. translators: %s: Featured image.
 #: wp-admin/edit-form-advanced.php:379
 msgid "<strong>%s</strong> &mdash; This allows you to associate an image with your post without inserting it. This is usually useful only if your theme makes use of the image as a post thumbnail on the home page, a custom header, etc."
-msgstr "<strong>%s</strong> &mdash; Dit stelt je in staat om een afbeelding te associëren met je bericht zonder het in te voegen. Dit is alleen nuttig wanneer een thema geschikt is om een uitgelichte afbeelding als een thumbnail te tonen op de homepage, een aangepaste header enz."
+msgstr "<strong>%s</strong> &mdash; Dit geeft je de mogelijkheid om een afbeelding te associëren met je bericht zonder het in te voegen. Dit is alleen nuttig wanneer een thema geschikt is om een uitgelichte afbeelding als een thumbnail te tonen op de homepage, een aangepaste header enz."
 
 #: wp-admin/edit-form-advanced.php:285
 msgid "<strong>Title</strong> &mdash; Enter a title for your post. After you enter a title, you&#8217;ll see the permalink below, which you can edit."
-msgstr "<strong>Titel</strong> - Voer een titel in voor je bericht. Nadat je een titel in hebt gevuld, zie je de permalink hieronder die je kunt wijzigen."
+msgstr "<strong>Titel</strong> - Voer een titel in voor je bericht. Nadat je een titel in hebt gevuld, zie je de permalink hieronder die je kunt bewerken."
 
 #: wp-admin/edit.php:276
 msgid "Hovering over a row in the posts list will display action links that allow you to manage your post. You can perform the following actions:"
@@ -16090,12 +16090,12 @@ msgstr "Verbinden mislukt met FTP-server %s"
 #: wp-admin/includes/class-wp-filesystem-ftpext.php:105
 #: wp-admin/includes/class-wp-filesystem-ftpsockets.php:97
 msgid "FTP password is required"
-msgstr "FTP-wachtwoord is vereist"
+msgstr "FTP wachtwoord is vereist"
 
 #: wp-admin/includes/class-wp-filesystem-ftpext.php:99
 #: wp-admin/includes/class-wp-filesystem-ftpsockets.php:91
 msgid "FTP username is required"
-msgstr "FTP-gebruikersnaam is vereist"
+msgstr "FTP gebruikersnaam is vereist"
 
 #: wp-admin/includes/class-wp-filesystem-ftpext.php:92
 #: wp-admin/includes/class-wp-filesystem-ftpsockets.php:84

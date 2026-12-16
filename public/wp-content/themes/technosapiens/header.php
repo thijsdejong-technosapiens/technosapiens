@@ -36,6 +36,13 @@ $htmlClasses = apply_filters('ts_html_classes', [
         <?php wp_head(); ?>
     </head>
 
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-57QBDZXW"></script>
+    <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    </script>    
+
 <body <?php body_class(); ?>>
 
 <?php do_action('body_open'); ?>

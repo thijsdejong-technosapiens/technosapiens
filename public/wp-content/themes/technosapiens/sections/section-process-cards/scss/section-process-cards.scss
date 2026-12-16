@@ -47,6 +47,19 @@
         width: 100%;
         max-width: 100%;
         min-width: 0;
+        transition: transform var(--ts-duration-base, 0.3s) var(--ts-easing-standard, ease);
+
+        @include mixins.mq-up(lg) {
+            @media (hover: hover) {
+                &:hover {
+                    transform: translateY(-0.3rem);
+
+                    #{$self}__card::after {
+                        opacity: 1;
+                    }
+                }
+            }
+        }
     }
 
     &:not(.is-ready) &__card {
@@ -55,6 +68,7 @@
     }
 
     &__card {
+        position: relative;
         padding: 1.25rem;
         background-color: var(--ts-color-surface-muted, #F5F5F5); //border-radius: var(--radius-sm);
         background: var(--ts-color-plum-800, #261629);
@@ -64,6 +78,17 @@
         gap: 1rem;
         height: 100%;
         min-width: 0;
+
+        &::after {
+            content: '';
+            position: absolute;
+            inset: -0.5rem;
+            border: 2px solid var(--ts-color-tertiary, #A89685);
+            border-radius: inherit;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity var(--ts-duration-base, 0.3s) var(--ts-easing-standard, ease);
+        }
 
         @include mixins.mq-up(md) {
             padding: 2rem;
@@ -94,6 +119,18 @@
     .section-process-cards:not(.is-ready) .section-process-cards__card {
         opacity: 1;
         transform: none;
+    }
+
+    .section-process-cards__card-wrap {
+        transition: none;
+
+        &:hover {
+            transform: none;
+        }
+    }
+
+    .section-process-cards__card::after {
+        transition: none;
     }
 }
 
